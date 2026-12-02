@@ -35,7 +35,7 @@
 
       <div class="pdp-main-media">
         {%- if product.featured_media -%}
-          {{ product.featured_media | image_url: width: 1200 | image_tag: data-pdp-main-img: '', alt: product.title, loading: 'eager' }}
+          {{ product.featured_media | image_url: width: 1200 | image_tag: id: 'PdpMainImg', alt: product.title, loading: 'eager' }}
         {%- else -%}
           {{ 'product-1' | placeholder_svg_tag }}
         {%- endif -%}
@@ -104,7 +104,8 @@
         <div class="delivery-box__note">&#9889; Up to 85% of POD orders arrive 2 days earlier than estimated.</div>
       </div>
 
-      {%- form 'product', product, data-pdp-form: '', data-title: product.title, data-price: current_variant.price -%}
+      <div data-pdp-meta data-title="{{ product.title | escape }}" data-price="{{ current_variant.price }}">
+      {%- form 'product', product, id: 'PdpProductForm' -%}
         <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id-input>
 
         <div style="display:flex;flex-direction:column;gap:16px;">
@@ -207,6 +208,7 @@
           </div>
         </div>
       {%- endform -%}
+      </div>
 
       <div class="safe-checkout">
         <div class="safe-checkout__label">&#128274; Guaranteed Safe &amp; Encrypted Checkout</div>

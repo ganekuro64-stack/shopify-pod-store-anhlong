@@ -166,7 +166,7 @@
   });
 
   /* ---------- PDP Gallery, Variant Pickers, Coupon & Delivery Estimator ---------- */
-  const mainImg = document.querySelector('[data-pdp-main-img]');
+  const mainImg = document.querySelector('[data-pdp-main-img], #PdpMainImg');
   document.querySelectorAll('[data-pdp-thumb]').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (mainImg && btn.dataset.src) mainImg.src = btn.dataset.src;
@@ -449,7 +449,8 @@
   });
 
   // Bind PDP Form submit
-  const pdpForm = document.querySelector('[data-pdp-form]');
+  const pdpForm = document.querySelector('[data-pdp-form], #PdpProductForm');
+  const pdpMeta = document.querySelector('[data-pdp-meta]');
   pdpForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     const qty = Number(pdpForm.querySelector('[name="quantity"]')?.value || 1);
@@ -461,9 +462,9 @@
     const props = customText ? { 'Custom Text': customText } : {};
     addItemToCart({
       id,
-      title: pdpForm.dataset.title || document.querySelector('.pdp-title')?.textContent?.trim(),
+      title: pdpForm.dataset.title || pdpMeta?.dataset.title || document.querySelector('.pdp-title')?.textContent?.trim(),
       variant: `${style} / ${color} / ${size}${customText ? ` • "${customText}"` : ''}`,
-      price: Number(pdpForm.dataset.price || 3695),
+      price: Number(pdpForm.dataset.price || pdpMeta?.dataset.price || 3695),
       image: mainImg?.src || '',
       quantity: qty,
       properties: props

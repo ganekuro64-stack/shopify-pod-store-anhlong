@@ -1,57 +1,37 @@
-# LOOM & INK — Shopify OS 2.0 POD Apparel Store & Publisher Kit
+# LOOM & INK — Shopify OS 2.0 POD Apparel Theme & Publisher Kit
 
-Dự án Shopify độc lập cho store **Print-on-Demand (POD)** bán áo Graphic Tees, Heavyweight Hoodies, Sweatshirts và 3D Embroidery — thiết kế lấy cảm hứng chuyển đổi từ `petloverscustom.com`, tối ưu GitHub và upload trực tiếp lên Shopify Admin.
+Shopify Online Store 2.0 Theme cho store **Print-on-Demand (POD)** bán áo Graphic Tees, Heavyweight Hoodies, Sweatshirts và 3D Embroidery — đặt chuẩn cấu trúc Shopify ngay tại thư mục gốc để hỗ trợ **Connect from GitHub** trực tiếp trên Shopify Admin.
 
-## Cấu trúc dự án
+## Cấu trúc thư mục
 
 ```text
-shopify-store-new/
-├─ .env                     # Credential riêng của store này (KHÔNG commit — đã có trong .gitignore)
-├─ .env.example             # Mẫu cấu hình .env
-├─ .gitignore
-├─ shopify-publish.mjs      # Script test auth & đăng sản phẩm lên Shopify (Node 18+)
-├─ shopify-pod-theme.zip    # Gói Theme Shopify OS 2.0 đóng gói sẵn để upload lên Shopify Admin
-├─ theme/                   # Mã nguồn Theme Shopify OS 2.0 (chỉnh sửa & quản lý bằng Git)
-│  ├─ assets/               # theme.css, theme.js
-│  ├─ config/               # settings_schema.json, settings_data.json
-│  ├─ layout/               # theme.liquid
-│  ├─ locales/              # en.default.json
-│  ├─ sections/             # 17 sections (Homepage, PDP, Collection, Cart Drawer, Footer...)
-│  ├─ snippets/             # product-card, size-guide-modal, brand-logo, icon
-│  └─ templates/            # index, product, collection, cart, search, page, 404, list-collections
-├─ preview/                 # Bản xem trước HTML tương tác chạy local (dùng chung CSS/JS với theme/)
-│  ├─ index.html            # Trang chủ đầy đủ
-│  ├─ product.html          # Trang chi tiết sản phẩm POD (swatch, size guide, delivery estimator...)
-│  └─ assets/               # Ảnh mockup áo POD mẫu để test giao diện
-└─ catalog/                 # Dữ liệu sản phẩm dùng cho shopify-publish.mjs
+shopify-pod-store-anhlong/
+├─ assets/                  # theme.css, theme.js
+├─ config/                  # settings_schema.json, settings_data.json
+├─ layout/                  # theme.liquid, password.liquid
+├─ locales/                 # en.default.json
+├─ sections/                # 17 Shopify OS 2.0 sections
+├─ snippets/                # product-card, size-guide-modal, brand-logo, icon
+├─ templates/               # index, product, collection, cart, search, page, 404, list-collections
+├─ preview/                 # Bản HTML Preview chạy local kèm ảnh mockup POD mẫu
+├─ catalog/                 # Thư mục sản phẩm dùng cho shopify-publish.mjs
+├─ scripts/package-theme.ps1
+├─ shopify-publish.mjs      # Script kết nối API & đăng sản phẩm (Node 18+)
+└─ .shopifyignore           # Giữ Shopify GitHub sync chỉ đồng bộ 7 thư mục theme chuẩn
 ```
 
-## 1. Xem trước giao diện local (HTML Preview)
+## 1. Kết nối trực tiếp Shopify Admin (Connect from GitHub)
 
-Mở trực tiếp [preview/index.html](preview/index.html) hoặc chạy server local:
+1. Vào **Shopify Admin → Online Store → Themes → Add theme → Connect from GitHub**.
+2. Chọn repo `ganekuro64-stack/shopify-pod-store-anhlong` và branch **`main`**.
+3. Bấm **Customize** để chọn ảnh Hero, gán Collection, chỉnh ngưỡng Free Shipping, mã giảm giá và màu sắc.
 
-```powershell
-npx serve .
-# Truy cập http://localhost:3000/preview/index.html
-# và http://localhost:3000/preview/product.html
-```
+## 2. Xem trước giao diện local (HTML Preview)
 
-## 2. Upload Theme lên Shopify (`s1yaiz-1w.myshopify.com`)
+Mở trực tiếp `preview/index.html` và `preview/product.html` trên trình duyệt.
 
-1. Vào **Shopify Admin → Online Store → Themes → Add theme → Upload zip file**.
-2. Chọn file `shopify-pod-theme.zip`.
-3. Bấm **Customize** để chọn ảnh Hero, gán Collection cho Best Sellers / 3D Embroidered / Graphic Tees, chỉnh ngưỡng Free Shipping, mã giảm giá và màu sắc.
-
-Sau khi chỉnh sửa code trong thư mục `theme/`, đóng gói lại `.zip` bằng:
+## 3. Đóng gói lại file ZIP (nếu muốn Upload zip thủ công)
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/package-theme.ps1
-```
-
-## 3. Kết nối API & Đăng sản phẩm
-
-```powershell
-node shopify-publish.mjs --test-auth
-node shopify-publish.mjs --all --dry-run
-node shopify-publish.mjs --all
 ```

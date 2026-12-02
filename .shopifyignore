@@ -1,0 +1,10 @@
+.env
+.env.*
+.env.example
+.gitignore
+README.md
+preview/
+catalog/
+scripts/
+shopify-publish.mjs
+shopify-pod-theme.zip
