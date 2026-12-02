@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": { "enable_personalization": true }
+    },
+    "how_it_works": {
+      "type": "how-it-works",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "title": "Pick Silhouette & Color", "text": "Select your blank style, size, and studio-washed colorway." } },
+        "s2": { "type": "step", "settings": { "title": "DTF Print or 3D Stitch", "text": "300 DPI color-calibrated print or dense Madeira thread embroidery." } },
+        "s3": { "type": "step", "settings": { "title": "Crafted On Demand", "text": "Made to order in 2–4 business days with zero deadstock waste." } },
+        "s4": { "type": "step", "settings": { "title": "Quality Checked & Shipped", "text": "Hand-inspected and dispatched with worldwide tracked delivery." } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4"],
+      "settings": {}
+    },
+    "proof": {
+      "type": "likeness-proof",
+      "blocks": {
+        "p1": { "type": "pair", "settings": { "title": "Ginger Cat Coffee Emblem", "spec": "14,200 Stitches • 84mm" } },
+        "p2": { "type": "pair", "settings": { "title": "Sunday Ritual Collage", "spec": "28,400 Stitches • 180mm" } },
+        "p3": { "type": "pair", "settings": { "title": "Studio Crest Badge", "spec": "16,800 Stitches • 95mm" } }
+      },
+      "block_order": ["p1", "p2", "p3"],
+      "settings": {}
+    },
+    "reviews": {
+      "type": "reviews-carousel",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "author": "Hannah M.", "quote": "Thick 240 GSM cotton and super crisp stitch edges." } },
+        "r2": { "type": "review", "settings": { "author": "Marcus D.", "quote": "Bought 3 tees for the bundle discount — zero fade after washes." } },
+        "r3": { "type": "review", "settings": { "author": "Chloe R.", "quote": "The vintage cream colorway is gorgeous and fits true to the size chart." } },
+        "r4": { "type": "review", "settings": { "author": "Devon T.", "quote": "Arrived 2 days earlier than estimated with full tracking." } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4"],
+      "settings": { "heading": "Customer Reviews" }
+    }
+  },
+  "order": ["main", "how_it_works", "proof", "reviews"]
+}

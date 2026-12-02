@@ -1,0 +1,59 @@
+<div class="announcement-bar" role="region" aria-label="Store promotions">
+  <div class="announcement-bar__inner">
+    <button type="button" class="announcement-nav announcement-nav--prev" data-announcement-prev aria-label="Previous announcement">
+      {% render 'icon', name: 'chevron-left' %}
+    </button>
+
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        <div class="announcement-slide{% if forloop.first %} is-active{% endif %}" data-announcement-slide {{ block.shopify_attributes }}>
+          {{ block.settings.text }}
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      <div class="announcement-slide is-active" data-announcement-slide>
+        <strong>10% OFF</strong> with code <strong>{{ settings.promo_code | default: 'FIRST10' }}</strong> + Free Shipping on orders ${{ settings.free_shipping_threshold | default: 59 }}+
+      </div>
+      <div class="announcement-slide" data-announcement-slide>
+        <strong>Save More:</strong> {{ settings.bundle_tier_text | default: 'Buy 2 get 15% off • Buy 3 get 18% off • Buy 4+ get 20% off' }}
+      </div>
+      <div class="announcement-slide" data-announcement-slide>
+        Printed &amp; Embroidered to Order • Worldwide Tracked Delivery
+      </div>
+    {%- endif -%}
+
+    <button type="button" class="announcement-nav announcement-nav--next" data-announcement-next aria-label="Next announcement">
+      {% render 'icon', name: 'chevron-right' %}
+    </button>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Announcement",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Message",
+          "default": "<strong>10% OFF</strong> with code <strong>FIRST10</strong> + Free Shipping on orders $59+"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar",
+      "blocks": [
+        { "type": "message", "settings": { "text": "<strong>10% OFF</strong> with code <strong>FIRST10</strong> + Free Shipping on orders $59+" } },
+        { "type": "message", "settings": { "text": "Save More: <strong>15% Off 2+</strong> | <strong>18% Off 3+</strong> | <strong>20% Off 4+</strong>" } },
+        { "type": "message", "settings": { "text": "Printed &amp; 3D Embroidered to Order • Worldwide Tracked Shipping" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

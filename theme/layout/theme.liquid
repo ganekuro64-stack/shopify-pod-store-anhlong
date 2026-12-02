@@ -1,0 +1,108 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="{{ settings.color_announcement_bg | default: '#728C4A' }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+
+  {%- assign brand_name = settings.brand_name | default: shop.name -%}
+  <title>
+    {%- if template.name == 'index' -%}
+      {{ brand_name }} &ndash; {{ settings.brand_tagline | default: 'Print-on-Demand Graphic Tees, Hoodies & Embroidered Apparel' }}
+    {%- else -%}
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains brand_name %} &ndash; {{ brand_name }}{% endunless -%}
+    {%- endif -%}
+  </title>
+
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- endif -%}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  {{ content_for_header }}
+
+  <style>
+    :root {
+      --bg: {{ settings.color_background | default: '#F7F5F2' }};
+      --surface: {{ settings.color_surface | default: '#FFFFFF' }};
+      --surface-soft: #EFECE6;
+      --ink: {{ settings.color_ink | default: '#202020' }};
+      --ink-75: rgba(32, 32, 32, 0.75);
+      --ink-60: rgba(32, 32, 32, 0.60);
+      --muted: {{ settings.color_muted | default: '#6B6A67' }};
+      --border: #E6E6E6;
+      --border-strong: #D2CFC8;
+      --olive: {{ settings.color_announcement_bg | default: '#728C4A' }};
+      --olive-dark: #5D743B;
+      --olive-soft: rgba(114, 140, 74, 0.12);
+      --sale: {{ settings.color_sale_price | default: '#EB391B' }};
+      --blush: {{ settings.color_blush_bg | default: '#FDF2F0' }};
+      --blush-border: #F5D5CE;
+      --tan: {{ settings.color_tan_accent | default: '#C69C6D' }};
+      --btn-bg: {{ settings.color_btn_primary | default: '#202020' }};
+      --footer-bg: {{ settings.color_footer_bg | default: '#1F1F1F' }};
+      --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-pill: 9999px;
+      --container: 1400px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-soft: 0 6px 24px rgba(0, 0, 0, 0.06);
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+  </style>
+
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+</head>
+<body class="template-{{ template.name | handle }}" data-free-shipping="{{ settings.free_shipping_threshold | default: 59 }}" data-currency="{{ cart.currency.iso_code | default: 'USD' }}">
+  <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
+
+  <main id="MainContent" class="main-content" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+  {% section 'cart-drawer' %}
+  {% render 'size-guide-modal' %}
+
+  <button type="button" class="scroll-top-btn" data-scroll-top aria-label="Back to top" hidden>
+    {% render 'icon', name: 'arrow-up' %}
+  </button>
+
+  <script>
+    window.POD_THEME = {
+      routes: {
+        cart_url: '{{ routes.cart_url }}',
+        cart_add_url: '{{ routes.cart_add_url }}',
+        cart_change_url: '{{ routes.cart_change_url }}',
+        cart_update_url: '{{ routes.cart_update_url }}',
+        predictive_search_url: '{{ routes.predictive_search_url }}'
+      },
+      freeShippingThreshold: {{ settings.free_shipping_threshold | default: 59 | times: 100 }},
+      estMinDays: {{ settings.est_min_days | default: 6 }},
+      estMaxDays: {{ settings.est_max_days | default: 10 }},
+      moneyFormat: {{ shop.money_format | json }}
+    };
+  </script>
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+</body>
+</html>

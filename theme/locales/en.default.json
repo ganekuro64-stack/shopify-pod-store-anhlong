@@ -1,0 +1,34 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "menu": "Menu",
+      "search": "Search",
+      "cart": "Cart"
+    },
+    "search": {
+      "placeholder": "Search graphic tees, hoodies, embroidered crewnecks...",
+      "submit": "Search",
+      "no_results": "No products found matching your search."
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "buy_now": "Buy now",
+      "sold_out": "Sold out",
+      "size_guide": "Size Guide",
+      "quantity": "Quantity",
+      "from_price": "From"
+    }
+  },
+  "cart": {
+    "title": "Your Bag",
+    "empty": "Your bag is currently empty.",
+    "continue_shopping": "Continue shopping",
+    "subtotal": "Subtotal",
+    "checkout": "Proceed to Checkout",
+    "note_placeholder": "Add order note or gift message..."
+  }
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Loom & Ink POD",
+    "theme_version": "1.0.0",
+    "theme_author": "Loom & Ink Studio",
+    "theme_documentation_url": "https://shopify.dev/docs/themes",
+    "theme_support_url": "https://shopify.dev/docs/themes"
+  },
+  {
+    "name": "Brand & Identity",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Brand name",
+        "default": "LOOM & INK"
+      },
+      {
+        "type": "text",
+        "id": "brand_tagline",
+        "label": "Brand tagline",
+        "default": "Custom Graphic Tees, Heavyweight Hoodies & 3D Embroidered Apparel"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo width (px)",
+        "min": 80,
+        "max": 260,
+        "step": 10,
+        "default": 160
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Page background",
+        "default": "#F7F5F2"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Card surface",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Primary text & headings",
+        "default": "#202020"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Muted text",
+        "default": "#6B6A67"
+      },
+      {
+        "type": "color",
+        "id": "color_announcement_bg",
+        "label": "Announcement bar & olive accent",
+        "default": "#728C4A"
+      },
+      {
+        "type": "color",
+        "id": "color_sale_price",
+        "label": "Sale / highlight price",
+        "default": "#EB391B"
+      },
+      {
+        "type": "color",
+        "id": "color_blush_bg",
+        "label": "Promo & trust pill tint",
+        "default": "#FDF2F0"
+      },
+      {
+        "type": "color",
+        "id": "color_tan_accent",
+        "label": "Warm tan accent",
+        "default": "#C69C6D"
+      },
+      {
+        "type": "color",
+        "id": "color_btn_primary",
+        "label": "Primary button background",
+        "default": "#202020"
+      },
+      {
+        "type": "color",
+        "id": "color_footer_bg",
+        "label": "Footer background",
+        "default": "#1F1F1F"
+      }
+    ]
+  },
+  {
+    "name": "POD Promos & Shipping",
+    "settings": [
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold ($)",
+        "default": 59
+      },
+      {
+        "type": "text",
+        "id": "promo_code",
+        "label": "Featured coupon code",
+        "default": "FIRST10"
+      },
+      {
+        "type": "text",
+        "id": "promo_code_label",
+        "label": "Coupon ticket headline",
+        "default": "10% OFF"
+      },
+      {
+        "type": "text",
+        "id": "bundle_tier_text",
+        "label": "Tiered volume discount copy",
+        "default": "Buy 2 get 15% off • Buy 3 get 18% off • Buy 4+ get 20% off"
+      },
+      {
+        "type": "text",
+        "id": "production_origin_badge",
+        "label": "Origin trust pill",
+        "default": "Printed & Stitched in USA & UK"
+      },
+      {
+        "type": "text",
+        "id": "shipping_trust_badge",
+        "label": "Shipping trust pill",
+        "default": "Duty Free & Over $59 FREE SHIPPING"
+      },
+      {
+        "type": "number",
+        "id": "est_min_days",
+        "label": "Standard delivery min business days",
+        "default": 6
+      },
+      {
+        "type": "number",
+        "id": "est_max_days",
+        "label": "Standard delivery max business days",
+        "default": 10
+      },
+      {
+        "type": "collection",
+        "id": "cart_upsell_collection",
+        "label": "Cart drawer upsell collection"
+      }
+    ]
+  },
+  {
+    "name": "Social Links",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok URL"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest",
+        "label": "Pinterest URL"
+      }
+    ]
+  }
+]

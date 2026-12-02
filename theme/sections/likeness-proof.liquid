@@ -1,0 +1,67 @@
+<section class="section-pad" id="quality-proof" style="background:var(--surface);border-block:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">{{ section.settings.heading | default: 'The Stitch & Print Proof' }}</h2>
+        <p class="section-sub">{{ section.settings.subheading | default: 'Drag the handle to compare original studio artwork against our actual 3D embroidery output.' }}</p>
+      </div>
+    </div>
+
+    <div class="compare-grid">
+      {%- for block in section.blocks -%}
+        <div class="compare-card" {{ block.shopify_attributes }}>
+          <div class="compare-slider" data-compare-slider style="--pos: 50%;">
+            {%- if block.settings.before_img != blank -%}
+              {{ block.settings.before_img | image_url: width: 800 | image_tag: class: 'compare-slider__before', loading: 'lazy', alt: 'Original artwork' }}
+            {%- endif -%}
+            {%- if block.settings.after_img != blank -%}
+              {{ block.settings.after_img | image_url: width: 800 | image_tag: class: 'compare-slider__after', loading: 'lazy', alt: '3D stitch finish' }}
+            {%- endif -%}
+            <div class="compare-slider__divider"></div>
+            <div class="compare-slider__handle" aria-hidden="true">&#8596;</div>
+            <span class="compare-label compare-label--before">{{ block.settings.before_label | default: 'Artwork' }}</span>
+            <span class="compare-label compare-label--after">{{ block.settings.after_label | default: '3D Stitch' }}</span>
+          </div>
+          <div class="compare-card__meta">
+            <span>{{ block.settings.title }}</span>
+            <span class="compare-card__spec">{{ block.settings.spec }}</span>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Before / after proof",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The Stitch & Print Proof" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Drag the handle to compare original studio artwork against our actual 3D embroidery output." }
+  ],
+  "blocks": [
+    {
+      "type": "pair",
+      "name": "Comparison pair",
+      "settings": [
+        { "type": "image_picker", "id": "before_img", "label": "Before image (Artwork)" },
+        { "type": "image_picker", "id": "after_img", "label": "After image (Finished Stitch / Print)" },
+        { "type": "text", "id": "before_label", "label": "Before label", "default": "Artwork" },
+        { "type": "text", "id": "after_label", "label": "After label", "default": "3D Stitch" },
+        { "type": "text", "id": "title", "label": "Caption title", "default": "Left-Chest Emblem" },
+        { "type": "text", "id": "spec", "label": "Spec tag", "default": "14,200 Stitches • 84mm" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Before / after proof",
+      "blocks": [
+        { "type": "pair", "settings": { "title": "Ginger Cat Coffee", "spec": "14,200 Stitches • 84mm" } },
+        { "type": "pair", "settings": { "title": "Sunday Ritual Collage", "spec": "28,400 Stitches • 180mm" } },
+        { "type": "pair", "settings": { "title": "Studio Crest Emblem", "spec": "16,800 Stitches • 95mm" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

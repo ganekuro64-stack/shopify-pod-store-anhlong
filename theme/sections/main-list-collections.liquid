@@ -1,0 +1,28 @@
+<section class="container section-pad">
+  <h1 class="section-title" style="text-align:center;margin-bottom:28px;">All Collections</h1>
+  <div class="product-grid">
+    {%- for collection in collections -%}
+      <article class="product-card">
+        <a href="{{ collection.url }}" class="product-card__media">
+          {%- assign c_img = collection.featured_image | default: collection.products.first.featured_image -%}
+          {%- if c_img -%}
+            {{ c_img | image_url: width: 700 | image_tag: class: 'product-card__img product-card__img--primary', loading: 'lazy', alt: collection.title }}
+          {%- else -%}
+            {{ 'collection-1' | placeholder_svg_tag: 'product-card__img product-card__img--primary' }}
+          {%- endif -%}
+        </a>
+        <div class="product-card__body">
+          <a href="{{ collection.url }}" class="product-card__title" style="font-weight:600;">{{ collection.title }}</a>
+          <span style="font-size:12.5px;color:var(--muted);">{{ collection.products_count }} items</span>
+        </div>
+      </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "List collections",
+  "settings": []
+}
+{% endschema %}

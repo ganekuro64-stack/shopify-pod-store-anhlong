@@ -1,0 +1,74 @@
+{%- comment -%}
+  POD Product Card — 1:1 square photo, hover 2nd image swap, quick-size add bar, #EB391B sale price
+  Usage: {% render 'product-card', product: product, show_quick_sizes: true %}
+{%- endcomment -%}
+{%- assign primary_img = product.featured_media | default: product.featured_image -%}
+{%- assign secondary_img = product.media[1] -%}
+{%- assign on_sale = false -%}
+{%- if product.compare_at_price > product.price -%}
+  {%- assign on_sale = true -%}
+{%- endif -%}
+
+<article class="product-card{% if secondary_img %} has-secondary{% endif %}">
+  <div class="product-card__media">
+    <a href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+      {%- if primary_img -%}
+        {{ primary_img | image_url: width: 800 | image_tag: class: 'product-card__img product-card__img--primary', loading: 'lazy', alt: product.title }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'product-card__img product-card__img--primary' }}
+      {%- endif -%}
+      {%- if secondary_img -%}
+        {{ secondary_img | image_url: width: 800 | image_tag: class: 'product-card__img product-card__img--secondary', loading: 'lazy', alt: product.title }}
+      {%- endif -%}
+    </a>
+
+    <div class="product-card__badges">
+      {%- if product.tags contains 'embroidered' or product.tags contains 'Embroidery' -%}
+        <span class="card-badge card-badge--olive">3D Embroidery</span>
+      {%- elsif product.tags contains 'new' -%}
+        <span class="card-badge">New Drop</span>
+      {%- endif -%}
+      {%- if on_sale -%}
+        {%- assign pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+        <span class="card-badge card-badge--sale">-{{ pct }}%</span>
+      {%- endif -%}
+    </div>
+
+    {%- if show_quick_sizes != false and product.available -%}
+      <div class="product-card__quickbar" aria-label="Quick add size">
+        {%- assign shown = 0 -%}
+        {%- for v in product.variants -%}
+          {%- if v.available and shown < 5 -%}
+            <button
+              type="button"
+              class="quick-size-btn"
+              data-quick-add
+              data-variant-id="{{ v.id }}"
+              data-title="{{ product.title | escape }}"
+              data-variant="{{ v.title | escape }}"
+              data-price="{{ v.price }}"
+              data-image="{{ primary_img | image_url: width: 300 }}"
+              title="Quick add {{ v.title | escape }}"
+            >
+              {{ v.option2 | default: v.option1 | truncate: 4, '' }}
+            </button>
+            {%- assign shown = shown | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="product-card__body">
+    <a class="product-card__title" href="{{ product.url }}">{{ product.title }}</a>
+    <div class="product-card__price">
+      {%- if product.price_varies -%}
+        <span class="product-card__from">{{ 'products.product.from_price' | t }}</span>
+      {%- endif -%}
+      <span>{{ product.price | money }}</span>
+      {%- if on_sale -%}
+        <span class="product-card__compare">{{ product.compare_at_price | money }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

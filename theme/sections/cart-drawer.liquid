@@ -1,0 +1,66 @@
+<aside class="cart-drawer" data-cart-drawer aria-label="Shopping bag">
+  <div class="cart-drawer__head">
+    <h2>{{ 'cart.title' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</h2>
+    <button type="button" class="icon-btn" data-close-drawer aria-label="{{ 'general.accessibility.close' | t }}">
+      {% render 'icon', name: 'close' %}
+    </button>
+  </div>
+
+  <div class="shipping-meter">
+    <div data-shipping-text>Add <strong>${{ settings.free_shipping_threshold | default: 59 }}.00</strong> more for <strong>FREE Shipping</strong></div>
+    <div class="shipping-meter__track">
+      <div class="shipping-meter__bar" data-shipping-bar style="width: 0%;"></div>
+    </div>
+  </div>
+
+  <div class="cart-drawer__body">
+    <div data-cart-items></div>
+
+    {%- assign upsell_col = collections[settings.cart_upsell_collection] -%}
+    {%- if upsell_col != blank and upsell_col.products.size > 0 -%}
+      {%- assign up = upsell_col.products.first -%}
+      <div class="cart-upsell">
+        <div class="cart-upsell__label">Complete Your Drop</div>
+        <div class="cart-upsell-card">
+          {%- if up.featured_image -%}
+            {{ up.featured_image | image_url: width: 160 | image_tag: alt: up.title, loading: 'lazy' }}
+          {%- endif -%}
+          <div class="cart-upsell-card__info">
+            <div class="cart-upsell-card__title">{{ up.title }}</div>
+            <div class="cart-upsell-card__price">{{ up.price | money }}</div>
+          </div>
+          <button
+            type="button"
+            class="btn btn-outline"
+            style="min-height:34px;padding:0 12px;font-size:12px;"
+            data-quick-add
+            data-variant-id="{{ up.selected_or_first_available_variant.id }}"
+            data-title="{{ up.title | escape }}"
+            data-variant="{{ up.selected_or_first_available_variant.title | escape }}"
+            data-price="{{ up.price }}"
+            data-image="{{ up.featured_image | image_url: width: 200 }}"
+          >+ Add</button>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="cart-drawer__foot">
+    <div class="cart-subtotal">
+      <span>{{ 'cart.subtotal' | t }}</span>
+      <span data-cart-subtotal>{{ cart.total_price | money }}</span>
+    </div>
+    <p style="font-size:12px;color:var(--muted);">Taxes &amp; bundle discounts calculated at checkout.</p>
+    <a href="{{ routes.cart_url }}" class="btn btn-outline btn-full" style="min-height:42px;">View Full Bag</a>
+    <form action="{{ routes.cart_url }}" method="post">
+      <button type="submit" name="checkout" class="btn btn-primary btn-lg btn-full">{{ 'cart.checkout' | t }}</button>
+    </form>
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

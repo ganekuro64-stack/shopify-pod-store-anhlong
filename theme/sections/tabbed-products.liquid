@@ -1,0 +1,52 @@
+<section class="section-pad" data-tabs-root>
+  <div class="container">
+    <div class="pill-tabs" role="tablist" aria-label="Product collections">
+      <button type="button" class="pill-tab is-active" data-tab-btn="tab1" role="tab">{{ section.settings.tab1_label | default: 'Best Sellers' }}</button>
+      <button type="button" class="pill-tab" data-tab-btn="tab2" role="tab">{{ section.settings.tab2_label | default: 'New Arrivals' }}</button>
+    </div>
+
+    {%- assign col1 = collections[section.settings.collection_1] | default: collections.all -%}
+    {%- assign col2 = collections[section.settings.collection_2] | default: collections.all -%}
+    {%- assign limit = section.settings.products_limit | default: 8 -%}
+
+    <div class="tab-panel is-active" data-tab-panel="tab1">
+      <div class="product-grid">
+        {%- for product in col1.products limit: limit -%}
+          {% render 'product-card', product: product, show_quick_sizes: true %}
+        {%- else -%}
+          <p style="grid-column:1/-1;text-align:center;color:var(--muted);">Assign a collection in Theme Editor to display Best Sellers.</p>
+        {%- endfor -%}
+      </div>
+      <div class="load-more-wrap">
+        <a href="{{ col1.url | default: '/collections/all' }}" class="btn btn-primary">Shop All {{ section.settings.tab1_label | default: 'Best Sellers' }}</a>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab-panel="tab2">
+      <div class="product-grid">
+        {%- for product in col2.products limit: limit -%}
+          {% render 'product-card', product: product, show_quick_sizes: true %}
+        {%- else -%}
+          <p style="grid-column:1/-1;text-align:center;color:var(--muted);">Assign a collection in Theme Editor to display New Arrivals.</p>
+        {%- endfor -%}
+      </div>
+      <div class="load-more-wrap">
+        <a href="{{ col2.url | default: '/collections/all' }}" class="btn btn-primary">Shop All {{ section.settings.tab2_label | default: 'New Arrivals' }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Tabbed products",
+  "settings": [
+    { "type": "text", "id": "tab1_label", "label": "Tab 1 label", "default": "Best Sellers" },
+    { "type": "collection", "id": "collection_1", "label": "Tab 1 collection" },
+    { "type": "text", "id": "tab2_label", "label": "Tab 2 label", "default": "New Arrivals" },
+    { "type": "collection", "id": "collection_2", "label": "Tab 2 collection" },
+    { "type": "range", "id": "products_limit", "label": "Products to show", "min": 4, "max": 12, "step": 4, "default": 8 }
+  ],
+  "presets": [{ "name": "Tabbed products" }]
+}
+{% endschema %}

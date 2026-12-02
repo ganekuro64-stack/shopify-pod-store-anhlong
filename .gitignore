@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+node_modules/
+*.log
+catalog/raw/**/*.jpg
+catalog/raw/**/*.jpeg
+catalog/raw/**/*.png
+catalog/raw/**/*.webp

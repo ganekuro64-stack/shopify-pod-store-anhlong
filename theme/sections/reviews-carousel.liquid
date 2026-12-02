@@ -1,0 +1,65 @@
+<section class="section-pad" style="background:var(--surface);border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="reviews-summary">
+      <h2 class="section-title">{{ section.settings.heading | default: 'Loved By Everyday Wearers' }}</h2>
+      <div class="stars-row" aria-label="4.9 out of 5 stars">
+        {%- for i in (1..5) -%}{% render 'icon', name: 'star' %}{%- endfor -%}
+        <strong style="color:var(--ink);margin-left:6px;font-size:14px;">{{ section.settings.score | default: '4.9' }}</strong>
+        <span style="color:var(--muted);font-size:13px;">({{ section.settings.count | default: '1,284 verified reviews' }})</span>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      {%- for block in section.blocks -%}
+        <article class="review-card" {{ block.shopify_attributes }}>
+          {%- if block.settings.photo != blank -%}
+            <div class="review-card__photo">
+              {{ block.settings.photo | image_url: width: 600 | image_tag: loading: 'lazy', alt: block.settings.author }}
+            </div>
+          {%- endif -%}
+          <div class="review-card__body">
+            <div class="stars-row">{%- for i in (1..5) -%}{% render 'icon', name: 'star' %}{%- endfor -%}</div>
+            <p class="review-card__text">&ldquo;{{ block.settings.quote }}&rdquo;</p>
+            <div class="review-card__author">
+              <strong>{{ block.settings.author }}</strong>
+              <span class="verified-tag">&#10003; Verified Buyer</span>
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer reviews",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Loved By Everyday Wearers" },
+    { "type": "text", "id": "score", "label": "Average score", "default": "4.9" },
+    { "type": "text", "id": "count", "label": "Review count text", "default": "1,284 verified reviews" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review card",
+      "settings": [
+        { "type": "image_picker", "id": "photo", "label": "Customer photo" },
+        { "type": "textarea", "id": "quote", "label": "Review quote", "default": "The cotton weight genuinely surprised me — feels like a $70 boutique tee and the left-chest embroidery is razor sharp." },
+        { "type": "text", "id": "author", "label": "Reviewer name", "default": "Hannah M." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer reviews",
+      "blocks": [
+        { "type": "review", "settings": { "author": "Hannah M.", "quote": "The cotton weight genuinely surprised me — feels like a $70 boutique tee and the embroidery is razor sharp." } },
+        { "type": "review", "settings": { "author": "Marcus D.", "quote": "Ordered 3 tees with the bundle discount. Washed four times already and zero cracking or shrinkage." } },
+        { "type": "review", "settings": { "author": "Chloe R.", "quote": "Color matches the studio photos spot-on. The vintage cream shade goes with everything in my closet." } },
+        { "type": "review", "settings": { "author": "Devon T.", "quote": "Fast US tracking, neat packaging, and the 3D stitch depth looks way better in person than online." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

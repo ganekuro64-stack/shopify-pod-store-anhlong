@@ -1,0 +1,118 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slideshow",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "DROP 01 • PRINT & STITCH STUDIO",
+            "heading": "Heavyweight Tees, Beautifully Crafted",
+            "subheading": "240 GSM ring-spun cotton graphic tees, brushed fleece hoodies, and 25,000+ stitch 3D embroidery — made to order.",
+            "cta_label": "Shop New Drop",
+            "cta_link": "/collections/all",
+            "cta2_label": "Explore Embroidery",
+            "cta2_link": "/collections/embroidered"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "3D EMBROIDERY COLLECTION",
+            "heading": "Tactile Threadwork Built To Last",
+            "subheading": "Crisp Madeira colorfast embroidery stitched onto heavyweight fleece hoodies, crewnecks, and structured caps.",
+            "cta_label": "Shop Embroidered",
+            "cta_link": "/collections/embroidered",
+            "cta2_label": "See Stitch Proof",
+            "cta2_link": "#quality-proof"
+          }
+        }
+      },
+      "block_order": ["slide_1", "slide_2"],
+      "settings": { "show_tier_bar": true }
+    },
+    "timeline": {
+      "type": "timeline-strip",
+      "settings": {}
+    },
+    "tabbed": {
+      "type": "tabbed-products",
+      "settings": {
+        "tab1_label": "Best Sellers",
+        "tab2_label": "New Arrivals",
+        "products_limit": 8
+      }
+    },
+    "craft": {
+      "type": "craft-showcase",
+      "settings": {}
+    },
+    "how_it_works": {
+      "type": "how-it-works",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "title": "Pick Silhouette & Color", "text": "Choose between 240 GSM tees, brushed hoodies, crewnecks, or caps in studio-washed tones." } },
+        "s2": { "type": "step", "settings": { "title": "DTF Print or 3D Stitch", "text": "Select bold full-chest graphic prints or tactile multi-color thread embroidery." } },
+        "s3": { "type": "step", "settings": { "title": "Crafted On Demand", "text": "Our studio prints or stitches your garment individually using color-calibrated production files." } },
+        "s4": { "type": "step", "settings": { "title": "Quality Checked & Shipped", "text": "Each piece passes manual stitch/print inspection before shipping with end-to-end tracking." } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4"],
+      "settings": {}
+    },
+    "carousel_embroidery": {
+      "type": "collection-carousel",
+      "settings": {
+        "heading": "3D Embroidered Apparel",
+        "limit": 8
+      }
+    },
+    "carousel_print": {
+      "type": "collection-carousel",
+      "settings": {
+        "heading": "Heavyweight Graphic Tees & Hoodies",
+        "limit": 8
+      }
+    },
+    "proof": {
+      "type": "likeness-proof",
+      "blocks": {
+        "p1": { "type": "pair", "settings": { "title": "Ginger Cat Coffee Emblem", "spec": "14,200 Stitches • 84mm" } },
+        "p2": { "type": "pair", "settings": { "title": "Sunday Ritual Collage", "spec": "28,400 Stitches • 180mm" } },
+        "p3": { "type": "pair", "settings": { "title": "Studio Crest Badge", "spec": "16,800 Stitches • 95mm" } }
+      },
+      "block_order": ["p1", "p2", "p3"],
+      "settings": {}
+    },
+    "marquee": {
+      "type": "marquee-banner",
+      "settings": {}
+    },
+    "story": {
+      "type": "brand-story",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "reviews-carousel",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "author": "Hannah M.", "quote": "The cotton weight genuinely surprised me — feels like a $70 boutique tee and the left-chest embroidery is razor sharp." } },
+        "r2": { "type": "review", "settings": { "author": "Marcus D.", "quote": "Ordered 3 tees with the bundle discount. Washed four times already and zero cracking or shrinkage." } },
+        "r3": { "type": "review", "settings": { "author": "Chloe R.", "quote": "Color matches the studio photos spot-on. The vintage cream shade goes with everything in my closet." } },
+        "r4": { "type": "review", "settings": { "author": "Devon T.", "quote": "Fast US tracking, neat packaging, and the 3D stitch depth looks way better in person than online." } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4"],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "timeline",
+    "tabbed",
+    "craft",
+    "how_it_works",
+    "carousel_embroidery",
+    "carousel_print",
+    "proof",
+    "marquee",
+    "story",
+    "reviews"
+  ]
+}

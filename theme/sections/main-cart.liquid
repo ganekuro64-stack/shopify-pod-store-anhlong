@@ -1,0 +1,50 @@
+<section class="container section-pad">
+  <h1 class="section-title" style="margin-bottom:24px;">{{ 'cart.title' | t }}</h1>
+  {%- if cart.item_count == 0 -%}
+    <div style="text-align:center;padding:56px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);">
+      <p style="margin-bottom:18px;color:var(--muted);">{{ 'cart.empty' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">{{ 'cart.continue_shopping' | t }}</a>
+    </div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      <div style="display:grid;grid-template-columns:1fr minmax(280px,360px);gap:28px;align-items:start;">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          {%- for item in cart.items -%}
+            <div class="cart-item">
+              {%- if item.image -%}
+                {{ item.image | image_url: width: 200 | image_tag: class: 'cart-item__img', alt: item.title }}
+              {%- endif -%}
+              <div>
+                <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <div class="cart-item__variant">{{ item.variant.title }}</div>
+                {%- endunless -%}
+                <div class="cart-item__bottom">
+                  <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" style="width:68px;padding:6px;border:1px solid var(--border-strong);border-radius:4px;">
+                  <span class="cart-item__price">{{ item.final_line_price | money }}</span>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:22px;display:flex;flex-direction:column;gap:14px;">
+          <div class="cart-subtotal">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <textarea name="note" rows="3" class="pod-input" style="height:auto;padding:10px;" placeholder="{{ 'cart.note_placeholder' | t }}">{{ cart.note }}</textarea>
+          <button type="submit" name="update" class="btn btn-outline btn-full">Update Bag</button>
+          <button type="submit" name="checkout" class="btn btn-primary btn-lg btn-full">{{ 'cart.checkout' | t }}</button>
+        </div>
+      </div>
+    </form>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Main cart",
+  "settings": []
+}
+{% endschema %}

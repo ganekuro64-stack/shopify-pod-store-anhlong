@@ -1,0 +1,42 @@
+<section class="timeline-strip" aria-label="Production and delivery timeline">
+  <div class="container">
+    <div class="timeline-grid">
+      <div class="timeline-card">
+        <div class="timeline-card__icon">{% render 'icon', name: 'spark' %}</div>
+        <div>
+          <div class="timeline-card__label">{{ section.settings.step1_title | default: 'Design & Color Check' }}</div>
+          <div class="timeline-card__meta"><span class="timeline-card__badge">{{ section.settings.step1_time | default: 'Within 24 hours' }}</span> &bull; 300 DPI prepress &amp; stitch QC</div>
+        </div>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-card__icon">{% render 'icon', name: 'shield' %}</div>
+        <div>
+          <div class="timeline-card__label">{{ section.settings.step2_title | default: 'Print / Embroidery Production' }}</div>
+          <div class="timeline-card__meta"><span class="timeline-card__badge">{{ section.settings.step2_time | default: '2–4 Business Days' }}</span> &bull; Crafted on demand in USA &amp; UK</div>
+        </div>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-card__icon">{% render 'icon', name: 'truck' %}</div>
+        <div>
+          <div class="timeline-card__label">{{ section.settings.step3_title | default: 'Tracked Shipping' }}</div>
+          <div class="timeline-card__meta"><span class="timeline-card__badge">{{ section.settings.step3_time | default: '4–7 Business Days' }}</span> &bull; Free over ${{ settings.free_shipping_threshold | default: 59 }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Production timeline strip",
+  "settings": [
+    { "type": "text", "id": "step1_title", "label": "Step 1 title", "default": "Design & Color Check" },
+    { "type": "text", "id": "step1_time", "label": "Step 1 duration", "default": "Within 24 hours" },
+    { "type": "text", "id": "step2_title", "label": "Step 2 title", "default": "Print / Embroidery Production" },
+    { "type": "text", "id": "step2_time", "label": "Step 2 duration", "default": "2–4 Business Days" },
+    { "type": "text", "id": "step3_title", "label": "Step 3 title", "default": "Tracked Shipping" },
+    { "type": "text", "id": "step3_time", "label": "Step 3 duration", "default": "4–7 Business Days" }
+  ],
+  "presets": [{ "name": "Production timeline strip" }]
+}
+{% endschema %}

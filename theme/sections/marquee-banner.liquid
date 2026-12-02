@@ -1,0 +1,25 @@
+<section class="marquee-bar" aria-label="Brand highlights">
+  <div class="marquee-track">
+    {%- assign items = section.settings.items | default: '240 GSM Heavyweight Cotton|25,000+ Stitch Density Embroidery|Crack-Free 300 DPI DTF Prints|Free Tracked Shipping $59+|10,000+ Happy Apparel Lovers' | split: '|' -%}
+    {%- for i in (1..2) -%}
+      {%- for item in items -%}
+        <span class="marquee-item"><span>&#10022;</span> {{ item }}</span>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Scrolling marquee",
+  "settings": [
+    {
+      "type": "text",
+      "id": "items",
+      "label": "Items (separated by |)",
+      "default": "240 GSM Heavyweight Cotton|25,000+ Stitch Density Embroidery|Crack-Free 300 DPI DTF Prints|Free Tracked Shipping $59+|10,000+ Happy Apparel Lovers"
+    }
+  ],
+  "presets": [{ "name": "Scrolling marquee" }]
+}
+{% endschema %}

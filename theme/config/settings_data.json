@@ -1,0 +1,25 @@
+{
+  "current": {
+    "brand_name": "LOOM & INK",
+    "brand_tagline": "Custom Graphic Tees, Heavyweight Hoodies & 3D Embroidered Apparel",
+    "logo_width": 160,
+    "color_background": "#F7F5F2",
+    "color_surface": "#FFFFFF",
+    "color_ink": "#202020",
+    "color_muted": "#6B6A67",
+    "color_announcement_bg": "#728C4A",
+    "color_sale_price": "#EB391B",
+    "color_blush_bg": "#FDF2F0",
+    "color_tan_accent": "#C69C6D",
+    "color_btn_primary": "#202020",
+    "color_footer_bg": "#1F1F1F",
+    "free_shipping_threshold": 59,
+    "promo_code": "FIRST10",
+    "promo_code_label": "10% OFF",
+    "bundle_tier_text": "Buy 2 get 15% off • Buy 3 get 18% off • Buy 4+ get 20% off",
+    "production_origin_badge": "Printed & Stitched in USA & UK",
+    "shipping_trust_badge": "Duty Free & Over $59 FREE SHIPPING",
+    "est_min_days": 6,
+    "est_max_days": 10
+  }
+}

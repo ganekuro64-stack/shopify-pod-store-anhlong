@@ -1,0 +1,50 @@
+<div class="modal-overlay" data-size-modal role="dialog" aria-modal="true" aria-labelledby="SizeGuideTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="SizeGuideTitle">Unisex POD Apparel Size Guide</h3>
+      <button type="button" class="icon-btn" data-close-size-guide aria-label="Close size guide">
+        {% render 'icon', name: 'close' %}
+      </button>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+      <p style="font-size:13px;color:var(--muted);">Heavyweight 240 GSM Tees, Sweatshirts &amp; Hoodies (Pre-shrunk, relaxed unisex fit).</p>
+      <div class="unit-toggle" role="group" aria-label="Measurement unit">
+        <button type="button" class="is-active" data-unit-btn="in">IN</button>
+        <button type="button" data-unit-btn="cm">CM</button>
+      </div>
+    </div>
+
+    <table class="size-table">
+      <thead>
+        <tr>
+          <th>Size</th>
+          <th>Chest Width</th>
+          <th>Body Length</th>
+          <th>Sleeve Length</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>S</strong></td><td data-in='18.5"' data-cm="47 cm">18.5"</td><td data-in='28.0"' data-cm="71 cm">28.0"</td><td data-in='8.5"' data-cm="21.5 cm">8.5"</td></tr>
+        <tr><td><strong>M</strong></td><td data-in='20.5"' data-cm="52 cm">20.5"</td><td data-in='29.0"' data-cm="74 cm">29.0"</td><td data-in='9.0"' data-cm="23 cm">9.0"</td></tr>
+        <tr><td><strong>L</strong></td><td data-in='22.5"' data-cm="57 cm">22.5"</td><td data-in='30.0"' data-cm="76 cm">30.0"</td><td data-in='9.5"' data-cm="24 cm">9.5"</td></tr>
+        <tr><td><strong>XL</strong></td><td data-in='24.5"' data-cm="62 cm">24.5"</td><td data-in='31.0"' data-cm="79 cm">31.0"</td><td data-in='10.0"' data-cm="25.5 cm">10.0"</td></tr>
+        <tr><td><strong>2XL</strong></td><td data-in='26.5"' data-cm="67 cm">26.5"</td><td data-in='32.0"' data-cm="81 cm">32.0"</td><td data-in='10.5"' data-cm="26.5 cm">10.5"</td></tr>
+        <tr><td><strong>3XL</strong></td><td data-in='28.5"' data-cm="72 cm">28.5"</td><td data-in='33.0"' data-cm="84 cm">33.0"</td><td data-in='11.0"' data-cm="28 cm">11.0"</td></tr>
+      </tbody>
+    </table>
+
+    <div class="fit-meter">
+      <div style="font-size:12.5px;font-weight:600;">Fit Profile: Relaxed Unisex (Size up 1 for an oversized streetwear drape)</div>
+      <div class="fit-meter__bar">
+        <div class="fit-meter__seg"></div>
+        <div class="fit-meter__seg"></div>
+        <div class="fit-meter__seg is-active"></div>
+        <div class="fit-meter__seg"></div>
+      </div>
+      <div class="fit-meter__labels">
+        <span>Slim</span><span>Regular</span><span><strong>Relaxed</strong></span><span>Boxy Oversized</span>
+      </div>
+    </div>
+  </div>
+</div>

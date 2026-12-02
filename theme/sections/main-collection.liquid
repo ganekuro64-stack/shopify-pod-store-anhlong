@@ -1,0 +1,62 @@
+<section class="collection-hero">
+  <div class="container">
+    <h1 class="section-title">{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}
+      <p class="section-sub" style="max-width:640px;margin-inline:auto;">{{ collection.description }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+<section class="container section-pad-sm">
+  <div class="collection-toolbar">
+    <div class="filter-chips">
+      <a href="{{ collection.url }}" class="filter-chip{% if current_tags == blank %} is-active{% endif %}">All ({{ collection.products_count }})</a>
+      {%- for tag in collection.all_tags limit: 8 -%}
+        {%- if current_tags contains tag -%}
+          <a href="{{ collection.url }}" class="filter-chip is-active">{{ tag }} &times;</a>
+        {%- else -%}
+          <a href="{{ collection.url }}/{{ tag | handle }}" class="filter-chip">{{ tag }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <form method="get" style="display:flex;align-items:center;gap:8px;">
+      <label for="SortBy" style="font-size:12.5px;color:var(--muted);">Sort by:</label>
+      <select id="SortBy" name="sort_by" class="delivery-select" onchange="this.form.submit()">
+        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+        {%- for option in collection.sort_options -%}
+          <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
+        {%- endfor -%}
+      </select>
+    </form>
+  </div>
+
+  {%- paginate collection.products by 16 -%}
+    <div class="product-grid">
+      {%- for product in collection.products -%}
+        {% render 'product-card', product: product, show_quick_sizes: true %}
+      {%- else -%}
+        <p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 0;">No products found in this collection yet.</p>
+      {%- endfor -%}
+    </div>
+
+    {%- if paginate.pages > 1 -%}
+      <div class="load-more-wrap" style="gap:10px;">
+        {%- if paginate.previous -%}
+          <a href="{{ paginate.previous.url }}" class="btn btn-outline">&larr; Previous</a>
+        {%- endif -%}
+        <span style="font-size:13px;color:var(--muted);">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+        {%- if paginate.next -%}
+          <a href="{{ paginate.next.url }}" class="btn btn-primary">Next &rarr;</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Main collection",
+  "settings": []
+}
+{% endschema %}
