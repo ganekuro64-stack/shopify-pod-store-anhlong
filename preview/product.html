@@ -434,6 +434,40 @@
     </div>
   </div>
 
+  <aside
+    class="order-toast"
+    data-order-toast
+    data-min-delay="10"
+    data-max-delay="24"
+    data-duration="6"
+    data-locations="Austin, TX | Seattle, WA | London, UK | Toronto, ON | Chicago, IL | Denver, CO | Portland, OR | Boston, MA | San Diego, CA | Brooklyn, NY"
+    role="status"
+    aria-live="polite"
+    aria-label="Recent order activity"
+  >
+    <a href="product.html" class="order-toast__link" data-order-toast-link>
+      <span class="order-toast__thumb">
+        <img src="assets/prod-ginger-emb-cream.jpg" width="56" height="56" alt="" data-order-toast-img>
+      </span>
+      <span class="order-toast__body">
+        <span class="order-toast__buyer" data-order-toast-buyer>a***s in Austin, TX purchased</span>
+        <span class="order-toast__product" data-order-toast-product>Ginger Cat Coffee, 3D Embroidered Tee</span>
+        <span class="order-toast__time" data-order-toast-time>34 minutes ago</span>
+      </span>
+    </a>
+    <button type="button" class="order-toast__close" data-order-toast-close aria-label="Dismiss notification">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </aside>
+  <script type="application/json" data-order-toast-products>
+    [
+      { "title": "Ginger Cat Coffee, 3D Left-Chest Embroidered Tee", "url": "product.html", "image": "assets/prod-ginger-emb-cream.jpg" },
+      { "title": "Sunday Ritual Collage, 240 GSM Graphic Tee", "url": "product.html", "image": "assets/prod-sunday-dtf-cream.jpg" },
+      { "title": "Ginger Cat Coffee, Washed Olive Embroidered Tee", "url": "product.html", "image": "assets/prod-ginger-emb-olive.jpg" },
+      { "title": "Studio Crest, Burgundy Embroidered Tee", "url": "product.html", "image": "assets/prod-emblem-emb-burgundy.jpg" }
+    ]
+  </script>
+
   <script>
     window.POD_THEME = { previewMode: true, freeShippingThreshold: 5900, estMinDays: 6, estMaxDays: 10 };
   </script>

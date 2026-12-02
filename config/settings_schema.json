@@ -167,6 +167,56 @@
     ]
   },
   {
+    "name": "Recent Purchase Popup",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_recent_order_popup",
+        "label": "Enable recent purchase popup",
+        "default": true
+      },
+      {
+        "type": "collection",
+        "id": "recent_order_collection",
+        "label": "Products collection (defaults to Best Sellers / All)",
+        "info": "Popups rotate randomly through real products from this collection."
+      },
+      {
+        "type": "range",
+        "id": "popup_min_delay",
+        "label": "Minimum gap between popups (seconds)",
+        "min": 6,
+        "max": 40,
+        "step": 2,
+        "default": 12
+      },
+      {
+        "type": "range",
+        "id": "popup_max_delay",
+        "label": "Maximum gap between popups (seconds)",
+        "min": 14,
+        "max": 90,
+        "step": 2,
+        "default": 28
+      },
+      {
+        "type": "range",
+        "id": "popup_duration",
+        "label": "Visible duration (seconds)",
+        "min": 4,
+        "max": 12,
+        "step": 1,
+        "default": 6
+      },
+      {
+        "type": "textarea",
+        "id": "popup_locations",
+        "label": "Locations (comma-separated)",
+        "default": "Austin, TX | Seattle, WA | London, UK | Toronto, ON | Chicago, IL | Denver, CO | Portland, OR | Boston, MA | San Diego, CA | Nashville, TN | Brooklyn, NY | Manchester, UK"
+      }
+    ]
+  },
+  {
     "name": "Social Links",
     "settings": [
       {

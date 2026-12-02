@@ -576,4 +576,109 @@
 
   if (cfg.previewMode) renderCartItems(previewCart);
   else refreshShopifyCart();
+
+  /* ---------- Recent Purchase Social-Proof Popup (Random 30m–1h Rotation) ---------- */
+  const orderToast = document.querySelector('[data-order-toast]');
+  const orderProductsEl = document.querySelector('[data-order-toast-products]');
+  if (orderToast && orderProductsEl && !sessionStorage.getItem('cd_order_toast_closed')) {
+    try {
+      const products = JSON.parse(orderProductsEl.textContent || '[]').filter((p) => p && p.title);
+      const locations = (orderToast.dataset.locations || 'Austin, TX | Seattle, WA | London, UK | Toronto, ON')
+        .split('|')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const maskedBuyers = [
+        'a***s', 'm***n', 'e***a', 'c***e', 'l***m', 's***h', 'd***n', 'k***y', 'j***r', 'r***l', 'h***h', 'n***h'
+      ];
+      const minDelayMs = Math.max(4, Number(orderToast.dataset.minDelay || 12)) * 1000;
+      const maxDelayMs = Math.max(minDelayMs / 1000 + 4, Number(orderToast.dataset.maxDelay || 28)) * 1000;
+      const visibleMs = Math.max(4, Number(orderToast.dataset.duration || 6)) * 1000;
+
+      const linkEl = orderToast.querySelector('[data-order-toast-link]');
+      const imgEl = orderToast.querySelector('[data-order-toast-img]');
+      const buyerEl = orderToast.querySelector('[data-order-toast-buyer]');
+      const prodEl = orderToast.querySelector('[data-order-toast-product]');
+      const timeEl = orderToast.querySelector('[data-order-toast-time]');
+
+      let lastProdIdx = -1;
+      let hideTimer = null;
+      let nextTimer = null;
+      let paused = false;
+      let stopped = false;
+
+      const randInt = (lo, hi) => Math.floor(Math.random() * (hi - lo + 1)) + lo;
+
+      function formatAgo() {
+        // Random between 26 minutes and 65 minutes (displays "28 minutes ago" .. "58 minutes ago" .. "1 hour ago")
+        const mins = randInt(26, 65);
+        if (mins >= 58) return 'about 1 hour ago';
+        return `${mins} minutes ago`;
+      }
+
+      function scheduleNext(firstRun = false) {
+        if (stopped) return;
+        const wait = firstRun ? randInt(3500, 6500) : randInt(minDelayMs, maxDelayMs);
+        clearTimeout(nextTimer);
+        nextTimer = setTimeout(showPopup, wait);
+      }
+
+      function showPopup() {
+        if (stopped || !products.length) return;
+        // Skip if a drawer/modal is open
+        if (cartDrawer?.classList.contains('is-open') || sizeModal?.classList.contains('is-open')) {
+          scheduleNext(false);
+          return;
+        }
+        let idx = randInt(0, products.length - 1);
+        if (products.length > 1 && idx === lastProdIdx) idx = (idx + 1) % products.length;
+        lastProdIdx = idx;
+
+        const p = products[idx];
+        const loc = locations[randInt(0, locations.length - 1)] || 'Austin, TX';
+        const buyer = maskedBuyers[randInt(0, maskedBuyers.length - 1)];
+
+        if (linkEl) linkEl.href = p.url || '#';
+        if (imgEl) {
+          imgEl.src = p.image || p.fallback || '';
+          imgEl.alt = p.title;
+        }
+        if (buyerEl) buyerEl.textContent = `${buyer} in ${loc} purchased`;
+        if (prodEl) prodEl.textContent = p.title;
+        if (timeEl) timeEl.textContent = formatAgo();
+
+        orderToast.classList.add('is-visible');
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (!paused) {
+            orderToast.classList.remove('is-visible');
+            scheduleNext(false);
+          }
+        }, visibleMs);
+      }
+
+      orderToast.addEventListener('mouseenter', () => { paused = true; });
+      orderToast.addEventListener('mouseleave', () => {
+        paused = false;
+        if (orderToast.classList.contains('is-visible')) {
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(() => {
+            orderToast.classList.remove('is-visible');
+            scheduleNext(false);
+          }, 2200);
+        }
+      });
+      orderToast.addEventListener('focusin', () => { paused = true; });
+      orderToast.addEventListener('focusout', () => { paused = false; });
+
+      orderToast.querySelector('[data-order-toast-close]')?.addEventListener('click', () => {
+        stopped = true;
+        clearTimeout(hideTimer);
+        clearTimeout(nextTimer);
+        orderToast.classList.remove('is-visible');
+        sessionStorage.setItem('cd_order_toast_closed', '1');
+      });
+
+      scheduleNext(true);
+    } catch (_) {}
+  }
 })();

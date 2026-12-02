@@ -1,0 +1,50 @@
+{%- if settings.enable_recent_order_popup -%}
+  {%- assign src_col = collections[settings.recent_order_collection] | default: collections['best-sellers'] | default: collections.all -%}
+  {%- if src_col.products.size > 0 -%}
+    <aside
+      class="order-toast"
+      data-order-toast
+      data-min-delay="{{ settings.popup_min_delay | default: 12 }}"
+      data-max-delay="{{ settings.popup_max_delay | default: 28 }}"
+      data-duration="{{ settings.popup_duration | default: 6 }}"
+      data-locations="{{ settings.popup_locations | default: 'Austin, TX | Seattle, WA | London, UK | Toronto, ON | Chicago, IL | Denver, CO | Portland, OR | Boston, MA' | escape }}"
+      role="status"
+      aria-live="polite"
+      aria-label="Recent order activity"
+    >
+      <a href="{{ src_col.products.first.url }}" class="order-toast__link" data-order-toast-link>
+        <span class="order-toast__thumb">
+          <img src="{{ 'customdear-symbol.svg' | asset_url }}" width="56" height="56" alt="" data-order-toast-img>
+        </span>
+        <span class="order-toast__body">
+          <span class="order-toast__buyer" data-order-toast-buyer>Someone in Austin, TX</span>
+          <span class="order-toast__product" data-order-toast-product>{{ src_col.products.first.title }}</span>
+          <span class="order-toast__time" data-order-toast-time>34 minutes ago</span>
+        </span>
+      </a>
+      <button type="button" class="order-toast__close" data-order-toast-close aria-label="Dismiss notification">
+        {% render 'icon', name: 'close' %}
+      </button>
+    </aside>
+
+    <script type="application/json" data-order-toast-products>
+      [
+        {%- for p in src_col.products limit: 16 -%}
+          {
+            "title": {{ p.title | json }},
+            "url": {{ p.url | json }},
+            "image": {% if p.featured_image %}{{ p.featured_image | image_url: width: 160 | json }}{% else %}""{% endif %},
+            "fallback": {{ 'customdear-symbol.svg' | asset_url | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    </script>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Recent purchase popup",
+  "settings": []
+}
+{% endschema %}

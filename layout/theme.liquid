@@ -65,6 +65,9 @@
 
   {% section 'footer' %}
   {% section 'cart-drawer' %}
+  {%- unless template.name == 'cart' -%}
+    {% section 'recent-order-popup' %}
+  {%- endunless -%}
   {% render 'size-guide-modal' %}
 
   <button type="button" class="scroll-top-btn" data-scroll-top aria-label="Back to top" hidden>

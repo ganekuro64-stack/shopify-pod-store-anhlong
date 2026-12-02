@@ -20,6 +20,12 @@
     "production_origin_badge": "Printed and stitched in the USA and UK",
     "shipping_trust_badge": "Duty-free delivery, free shipping over $59",
     "est_min_days": 6,
-    "est_max_days": 10
+    "est_max_days": 10,
+    "enable_recent_order_popup": true,
+    "recent_order_collection": "best-sellers",
+    "popup_min_delay": 12,
+    "popup_max_delay": 28,
+    "popup_duration": 6,
+    "popup_locations": "Austin, TX | Seattle, WA | London, UK | Toronto, ON | Chicago, IL | Denver, CO | Portland, OR | Boston, MA | San Diego, CA | Nashville, TN | Brooklyn, NY | Manchester, UK"
   }
 }
