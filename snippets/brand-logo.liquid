@@ -1,16 +1,9 @@
 {%- if settings.logo != blank -%}
-  <a href="{{ routes.root_url }}" class="brand-logo" aria-label="{{ settings.brand_name | default: shop.name }}">
-    {{ settings.logo | image_url: width: 320 | image_tag: width: settings.logo_width, alt: settings.brand_name | default: shop.name, loading: 'eager' }}
+  <a href="{{ routes.root_url }}" class="brand-logo" aria-label="{{ settings.brand_name | default: 'customdear' }}">
+    {{ settings.logo | image_url: width: 360 | image_tag: width: settings.logo_width, alt: settings.brand_name | default: 'customdear', loading: 'eager' }}
   </a>
 {%- else -%}
-  <a href="{{ routes.root_url }}" class="brand-logo" aria-label="{{ settings.brand_name | default: shop.name }}">
-    <span class="brand-logo__mark">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M4 7.5 8.5 4h7L20 7.5 17.5 11l-1.5-1v10H8V10l-1.5 1L4 7.5Z"/>
-        <circle cx="12" cy="13.5" r="2.2" fill="#728C4A" stroke="none"/>
-      </svg>
-      <span class="wordmark">{{ settings.brand_name | default: shop.name }}</span>
-    </span>
-    <span class="brand-logo__sub">Print and stitch studio</span>
+  <a href="{{ routes.root_url }}" class="brand-logo" aria-label="{{ settings.brand_name | default: 'customdear' }}">
+    <img src="{{ 'customdear-logo-horizontal.svg' | asset_url }}" width="168" height="42" alt="{{ settings.brand_name | default: 'customdear' }}" loading="eager">
   </a>
 {%- endif -%}

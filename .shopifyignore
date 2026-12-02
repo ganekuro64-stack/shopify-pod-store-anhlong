@@ -4,6 +4,7 @@
 .gitignore
 .hallmark/
 README.md
+brand/
 preview/
 catalog/
 scripts/

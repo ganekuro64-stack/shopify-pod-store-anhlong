@@ -9,9 +9,13 @@
 
   {%- if settings.favicon != blank -%}
     <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- else -%}
+    <link rel="icon" href="{{ 'favicon.ico' | asset_url }}" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
+    <link rel="apple-touch-icon" href="{{ 'apple-touch-icon.png' | asset_url }}">
   {%- endif -%}
 
-  {%- assign brand_name = settings.brand_name | default: shop.name -%}
+  {%- assign brand_name = settings.brand_name | default: 'customdear' -%}
   <title>
     {%- if template.name == 'index' -%}
       {{ brand_name }}: {{ settings.brand_tagline | default: 'Heavyweight Graphic Tees, Hoodies and 3D Embroidered Apparel' }}

@@ -1,9 +1,9 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Loom & Ink POD",
-    "theme_version": "1.0.0",
-    "theme_author": "Loom & Ink Studio",
+    "theme_name": "customdear POD",
+    "theme_version": "1.1.0",
+    "theme_author": "customdear Studio",
     "theme_documentation_url": "https://shopify.dev/docs/themes",
     "theme_support_url": "https://shopify.dev/docs/themes"
   },
@@ -14,7 +14,7 @@
         "type": "text",
         "id": "brand_name",
         "label": "Brand name",
-        "default": "LOOM & INK"
+        "default": "customdear"
       },
       {
         "type": "text",

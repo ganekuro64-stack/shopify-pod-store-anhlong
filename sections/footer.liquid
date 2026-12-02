@@ -16,7 +16,9 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-col">
-        <h4>{{ settings.brand_name | default: shop.name }}</h4>
+        <a href="{{ routes.root_url }}" aria-label="{{ settings.brand_name | default: 'customdear' }}" style="display:inline-block;margin-bottom:var(--space-sm);">
+          <img src="{{ 'customdear-logo-white.svg' | asset_url }}" width="152" height="38" alt="{{ settings.brand_name | default: 'customdear' }}" loading="lazy">
+        </a>
         <p>{{ section.settings.about_text | default: 'Independent print-on-demand apparel studio crafting heavyweight 240 GSM graphic tees, fleece hoodies, and high-density 3D embroidery.' }}</p>
       </div>
 
