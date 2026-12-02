@@ -1,6 +1,6 @@
 /* ==========================================================================
-   LOOM & INK — Shopify OS 2.0 POD Apparel Theme Scripts (Vanilla ES6)
-   Works seamlessly on live Shopify Ajax Cart API AND local HTML preview mode
+   customdear — Shopify OS 2.0 POD Apparel Theme Scripts (Vanilla ES6)
+   Full 3-option variant sync + FormData file-upload Cart API + Preview Mode
    ========================================================================== */
 (() => {
   document.documentElement.classList.add('js');
@@ -10,16 +10,6 @@
     estMaxDays: 10,
     previewMode: false
   };
-
-  /* ---------- Marquee Pause Control (Gate 18) ---------- */
-  document.querySelectorAll('[data-marquee-pause]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const bar = btn.closest('.marquee-bar');
-      const paused = bar?.classList.toggle('is-paused');
-      btn.setAttribute('aria-pressed', String(Boolean(paused)));
-      btn.textContent = paused ? 'Resume' : 'Pause';
-    });
-  });
 
   /* ---------- Toast helper ---------- */
   let toastEl = null;
@@ -36,6 +26,16 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('is-open'), 2400);
   }
 
+  /* ---------- Marquee Pause Control (Gate 18) ---------- */
+  document.querySelectorAll('[data-marquee-pause]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const bar = btn.closest('.marquee-bar');
+      const paused = bar?.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', String(Boolean(paused)));
+      btn.textContent = paused ? 'Resume' : 'Pause';
+    });
+  });
+
   /* ---------- Announcement Bar Carousel ---------- */
   const annSlides = [...document.querySelectorAll('[data-announcement-slide]')];
   if (annSlides.length > 1) {
@@ -49,7 +49,7 @@
     setInterval(() => show(idx + 1), 4500);
   }
 
-  /* ---------- Sticky Header + Scroll-to-Top ---------- */
+  /* ---------- Sticky Header + Scroll-to-Top + Mobile Sticky ATC ---------- */
   const header = document.querySelector('[data-site-header]');
   const scrollBtn = document.querySelector('[data-scroll-top]');
   const stickyAtc = document.querySelector('[data-sticky-atc]');
@@ -119,7 +119,7 @@
     })
   );
 
-  /* ---------- Tabbed Product Grid (Best Sellers / New Arrivals) ---------- */
+  /* ---------- Tabbed Product Grid ---------- */
   document.querySelectorAll('[data-tabs-root]').forEach((root) => {
     const tabs = [...root.querySelectorAll('[data-tab-btn]')];
     const panels = [...root.querySelectorAll('[data-tab-panel]')];
@@ -156,7 +156,7 @@
     });
   });
 
-  /* ---------- Interactive Before / After Art-vs-Stitch Drag Sliders ---------- */
+  /* ---------- Interactive Before / After Drag Sliders ---------- */
   document.querySelectorAll('[data-compare-slider]').forEach((slider) => {
     let dragging = false;
     const update = (clientX) => {
@@ -176,7 +176,24 @@
     slider.addEventListener('pointercancel', () => (dragging = false));
   });
 
-  /* ---------- PDP Gallery, Variant Pickers, Coupon & Delivery Estimator ---------- */
+  /* ---------- Pet Photo Upload Live Thumbnail Preview ---------- */
+  const petPhotoInput = document.querySelector('[data-pet-photo-input]');
+  const petPhotoPreview = document.querySelector('[data-pet-photo-preview]');
+  const petPhotoName = document.querySelector('[data-pet-photo-name]');
+  petPhotoInput?.addEventListener('change', () => {
+    const file = petPhotoInput.files?.[0];
+    if (!file) return;
+    if (petPhotoName) petPhotoName.textContent = file.name;
+    if (petPhotoPreview && file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        petPhotoPreview.innerHTML = `<img src="${reader.result}" alt="Selected pet photo">`;
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  /* ---------- PDP Gallery, Full Multi-Option Variant Sync, Coupon & Delivery ---------- */
   const mainImg = document.querySelector('[data-pdp-main-img], #PdpMainImg');
   document.querySelectorAll('[data-pdp-thumb]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -185,7 +202,8 @@
     });
   });
 
-  // Style / Size / Garment Color pill handlers
+  const formatMoney = (cents) => `$${(Number(cents || 0) / 100).toFixed(2)}`;
+
   document.querySelectorAll('[data-option-group]').forEach((group) => {
     const labelOut = group.querySelector('[data-option-selected]');
     const btns = [...group.querySelectorAll('[data-option-btn]')];
@@ -196,6 +214,8 @@
         if (btn.dataset.img && mainImg) mainImg.src = btn.dataset.img;
         if (btn.dataset.price) {
           document.querySelectorAll('[data-pdp-price]').forEach((p) => (p.textContent = `$${btn.dataset.price}`));
+          const submitLbl = document.querySelector('[data-pdp-submit-label]');
+          if (submitLbl) submitLbl.textContent = `Add to cart ($${btn.dataset.price})`;
         }
         syncShopifyVariant();
       });
@@ -208,17 +228,53 @@
     if (!dataEl || !idInput) return;
     try {
       const variants = JSON.parse(dataEl.textContent);
-      const selected = [...document.querySelectorAll('[data-option-group]')].map(
-        (g) => g.querySelector('[data-option-btn].is-active')?.dataset.optionBtn
+      const groups = [...document.querySelectorAll('[data-option-group]')];
+      const selected = groups.map(
+        (g) => g.querySelector('[data-option-btn].is-active')?.dataset.optionBtn || ''
       );
       const match = variants.find((v) =>
         selected.every((val, i) => !val || (v.options[i] || '').toLowerCase() === val.toLowerCase())
       );
-      if (match) {
-        idInput.value = match.id;
-        const priceStr = `$${(match.price / 100).toFixed(2)}`;
-        document.querySelectorAll('[data-pdp-price]').forEach((el) => (el.textContent = priceStr));
-        if (match.featured_image?.src && mainImg) mainImg.src = match.featured_image.src;
+
+      const submitBtn = document.querySelector('[data-pdp-submit]');
+      const submitLbl = document.querySelector('[data-pdp-submit-label]');
+      const compareEl = document.querySelector('[data-pdp-compare]');
+      const saveEl = document.querySelector('[data-pdp-save]');
+
+      if (!match) {
+        if (submitBtn) submitBtn.disabled = true;
+        if (submitLbl) submitLbl.textContent = 'Unavailable combination';
+        return;
+      }
+
+      idInput.value = match.id;
+      const priceStr = formatMoney(match.price);
+      document.querySelectorAll('[data-pdp-price]').forEach((el) => (el.textContent = priceStr));
+
+      if (match.compare_at_price && match.compare_at_price > match.price) {
+        const pct = Math.round(((match.compare_at_price - match.price) * 100) / match.compare_at_price);
+        if (compareEl) {
+          compareEl.textContent = formatMoney(match.compare_at_price);
+          compareEl.hidden = false;
+        }
+        if (saveEl) {
+          saveEl.textContent = `Save ${pct}%`;
+          saveEl.hidden = false;
+        }
+      } else {
+        if (compareEl) compareEl.hidden = true;
+        if (saveEl) saveEl.hidden = true;
+      }
+
+      if (submitBtn) submitBtn.disabled = !match.available;
+      if (submitLbl) submitLbl.textContent = match.available ? `Add to cart (${priceStr})` : 'Sold out';
+
+      if (match.featured_image?.src && mainImg) mainImg.src = match.featured_image.src;
+
+      if (window.history?.replaceState && !cfg.previewMode) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('variant', match.id);
+        window.history.replaceState({}, '', url);
       }
     } catch (_) {}
   }
@@ -265,7 +321,7 @@
       }
       return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     };
-    delivOut.textContent = `${addBizDays(minD)} – ${addBizDays(maxD)}`;
+    delivOut.textContent = `${addBizDays(minD)} to ${addBizDays(maxD)}`;
   }
   delivCountry?.addEventListener('change', updateDeliveryEstimate);
   delivSpeed?.addEventListener('change', updateDeliveryEstimate);
@@ -308,7 +364,7 @@
     });
   });
 
-  /* ---------- Cart Drawer (Live Shopify Ajax + Local Preview Store) ---------- */
+  /* ---------- Cart Drawer (Live Shopify Ajax + FormData Upload + Preview Mode) ---------- */
   const previewCart = [];
 
   function openCartDrawer() {
@@ -336,7 +392,7 @@
     const count = items.reduce((s, it) => s + it.quantity, 0);
     const totalCents = items.reduce((s, it) => s + it.price * it.quantity, 0);
     countEls.forEach((el) => (el.textContent = count));
-    if (subtotalEl) subtotalEl.textContent = `$${(totalCents / 100).toFixed(2)}`;
+    if (subtotalEl) subtotalEl.textContent = formatMoney(totalCents);
 
     const thresh = cfg.freeShippingThreshold || 5900;
     const ratio = Math.min(1, totalCents / thresh);
@@ -345,34 +401,41 @@
       meterText.innerHTML =
         totalCents >= thresh
           ? 'Your order qualifies for <strong>free tracked shipping</strong>.'
-          : `Add <strong>$${((thresh - totalCents) / 100).toFixed(2)}</strong> more for <strong>free shipping</strong>`;
+          : `Add <strong>${formatMoney(thresh - totalCents)}</strong> more for <strong>free shipping</strong>`;
     }
 
     if (!list) return;
     if (!items.length) {
-      list.innerHTML = '<p style="text-align:center;color:var(--muted);padding:36px 0;">Your bag is currently empty.</p>';
+      list.innerHTML = '<p style="text-align:center;color:var(--color-muted);padding:36px 0;">Your bag is currently empty.</p>';
       return;
     }
 
     list.innerHTML = items
-      .map(
-        (it, i) => `
+      .map((it, i) => {
+        const propsHtml = it.properties && Object.keys(it.properties).length
+          ? `<div class="cart-item__props">${Object.entries(it.properties)
+              .filter(([k, v]) => v && !k.startsWith('_'))
+              .map(([k, v]) => `<span><strong>${k}:</strong> ${String(v).includes('/uploads/') ? 'Photo attached' : v}</span>`)
+              .join('')}</div>`
+          : '';
+        return `
       <div class="cart-item">
         <img class="cart-item__img" src="${it.image}" alt="${it.title}">
         <div>
           <div class="cart-item__title">${it.title}</div>
           <div class="cart-item__variant">${it.variant || ''}</div>
+          ${propsHtml}
           <div class="cart-item__bottom">
             <div class="cart-qty">
               <button type="button" data-cart-dec="${it.key || i}" aria-label="Decrease">−</button>
               <span>${it.quantity}</span>
               <button type="button" data-cart-inc="${it.key || i}" aria-label="Increase">+</button>
             </div>
-            <span class="cart-item__price">$${((it.price * it.quantity) / 100).toFixed(2)}</span>
+            <span class="cart-item__price">${formatMoney(it.price * it.quantity)}</span>
           </div>
         </div>
-      </div>`
-      )
+      </div>`;
+      })
       .join('');
 
     list.querySelectorAll('[data-cart-dec]').forEach((b) =>
@@ -394,7 +457,8 @@
           variant: it.variant_title !== 'Default Title' ? it.variant_title : '',
           price: it.final_price,
           quantity: it.quantity,
-          image: it.image || ''
+          image: it.image || '',
+          properties: it.properties || {}
         }))
       );
     } catch (_) {}
@@ -421,20 +485,34 @@
     refreshShopifyCart();
   }
 
-  async function addItemToCart({ id, title, variant, price, image, quantity = 1, properties = {} }) {
+  async function addItemToCart({ id, title, variant, price, image, quantity = 1, properties = {}, formEl = null }) {
     if (cfg.previewMode) {
-      const existing = previewCart.find((x) => x.title === title && x.variant === variant);
+      const propKey = JSON.stringify(properties);
+      const existing = previewCart.find((x) => x.title === title && x.variant === variant && JSON.stringify(x.properties || {}) === propKey);
       if (existing) existing.quantity += quantity;
-      else previewCart.push({ title, variant, price, image, quantity });
+      else previewCart.push({ title, variant, price, image, quantity, properties });
       renderCartItems(previewCart);
       openCartDrawer();
       return;
     }
-    const r = await fetch(`${cfg.routes.cart_add_url}.js`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: Number(id), quantity, properties })
-    });
+
+    let r;
+    if (formEl) {
+      // FormData preserves multipart file uploads (properties[Pet Photo]) + all line item properties natively in Shopify!
+      const fd = new FormData(formEl);
+      // Drop empty file input so Shopify doesn't store an empty filename
+      if (petPhotoInput && (!petPhotoInput.files || !petPhotoInput.files.length)) {
+        fd.delete('properties[Pet Photo]');
+      }
+      r = await fetch(`${cfg.routes.cart_add_url}.js`, { method: 'POST', body: fd });
+    } else {
+      r = await fetch(`${cfg.routes.cart_add_url}.js`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: Number(id), quantity, properties })
+      });
+    }
+
     if (!r.ok) {
       showToast('Unable to add item — please check variant');
       return;
@@ -458,7 +536,7 @@
     });
   });
 
-  // Bind PDP Form submit
+  // Bind PDP Form submit (supports Pet Photo file upload + Pet Name + EST. Year + Custom Text)
   const pdpForm = document.querySelector('[data-pdp-form], #PdpProductForm');
   const pdpMeta = document.querySelector('[data-pdp-meta]');
   pdpForm?.addEventListener('submit', (e) => {
@@ -468,16 +546,26 @@
     const style = document.querySelector('[data-option-group="style"] [data-option-btn].is-active')?.dataset.optionBtn || 'Heavyweight Tee';
     const size = document.querySelector('[data-option-group="size"] [data-option-btn].is-active')?.dataset.optionBtn || 'L';
     const color = document.querySelector('[data-option-group="color"] [data-option-btn].is-active')?.dataset.optionBtn || 'Vintage Cream';
+
+    const properties = {};
+    const petName = pdpForm.querySelector('[name="properties[Pet Name]"]')?.value?.trim();
+    const estYear = pdpForm.querySelector('[name="properties[EST. Year]"]')?.value?.trim();
     const customText = pdpForm.querySelector('[name="properties[Custom Text]"]')?.value?.trim();
-    const props = customText ? { 'Custom Text': customText } : {};
+    const photoFile = petPhotoInput?.files?.[0];
+    if (photoFile) properties['Pet Photo'] = photoFile.name;
+    if (petName) properties['Pet Name'] = petName;
+    if (estYear) properties['EST. Year'] = estYear;
+    if (customText) properties['Custom Text'] = customText;
+
     addItemToCart({
       id,
       title: pdpForm.dataset.title || pdpMeta?.dataset.title || document.querySelector('.pdp-title')?.textContent?.trim(),
-      variant: `${style} / ${color} / ${size}${customText ? ` • "${customText}"` : ''}`,
+      variant: `${style} / ${color} / ${size}`,
       price: Number(pdpForm.dataset.price || pdpMeta?.dataset.price || 3695),
       image: mainImg?.src || '',
       quantity: qty,
-      properties: props
+      properties,
+      formEl: pdpForm
     });
   });
 

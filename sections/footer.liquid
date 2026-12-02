@@ -19,37 +19,39 @@
         <a href="{{ routes.root_url }}" aria-label="{{ settings.brand_name | default: 'customdear' }}" style="display:inline-block;margin-bottom:var(--space-sm);">
           <img src="{{ 'customdear-logo-white.svg' | asset_url }}" width="152" height="38" alt="{{ settings.brand_name | default: 'customdear' }}" loading="lazy">
         </a>
-        <p>{{ section.settings.about_text | default: 'Independent print-on-demand apparel studio crafting heavyweight 240 GSM graphic tees, fleece hoodies, and high-density 3D embroidery.' }}</p>
+        <p>{{ section.settings.about_text | default: 'Custom pet portrait apparel and keepsakes embroidered and printed to order on heavyweight cotton blanks.' }}</p>
       </div>
 
       <div class="footer-col">
         <h4>Shop</h4>
         <ul>
           <li><a href="/collections/best-sellers">Best sellers</a></li>
-          <li><a href="/collections/graphic-tees">Graphic tees</a></li>
-          <li><a href="/collections/embroidered">3D embroidered</a></li>
-          <li><a href="/collections/hoodies">Hoodies and crewnecks</a></li>
+          <li><a href="/collections/whats-new">What's new</a></li>
+          <li><a href="/collections/embroidery">Embroidery</a></li>
+          <li><a href="/collections/printing">Printing</a></li>
+          <li><a href="/collections/sweatshirts">Sweatshirts &amp; hoodies</a></li>
+          <li><a href="/collections/t-shirts">T-Shirts</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Support</h4>
         <ul>
-          <li><a href="/pages/track-order">Track your order</a></li>
-          <li><a href="/pages/shipping-policy">Production and shipping</a></li>
-          <li><a href="/pages/returns">30-day easy exchange</a></li>
-          <li><a href="/pages/size-guide">Size and fit guide</a></li>
+          <li><a href="/pages/how-it-works">How it works</a></li>
+          <li><a href="/pages/faq">FAQs</a></li>
+          <li><a href="/pages/contact">Contact us</a></li>
+          <li><a href="/collections/hats">Hats &amp; gifts</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Studio</h4>
-        <p>{{ section.settings.support_email | default: 'support@yourbrand.example' }}<br>Mon to Fri, 9:00 AM to 6:00 PM EST<br>Printed in USA and UK facilities</p>
+        <p>{{ section.settings.support_email | default: 'support@customdear.com' }}<br>Mon to Fri, 9:00 AM to 6:00 PM EST<br>Printed &amp; stitched in USA and UK facilities</p>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>&copy; {{ 'now' | date: '%Y' }} {{ settings.brand_name | default: shop.name }}.</span>
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ settings.brand_name | default: 'customdear' }}.</span>
       <div class="payment-badges">
         <span class="pay-chip">Visa</span>
         <span class="pay-chip">Mastercard</span>
@@ -66,10 +68,30 @@
 {
   "name": "Footer",
   "settings": [
-    { "type": "text", "id": "newsletter_heading", "label": "Newsletter heading", "default": "Get 10% off your first drop" },
-    { "type": "text", "id": "newsletter_sub", "label": "Newsletter subheading", "default": "Early notice on limited graphic runs, 3D embroidery releases, and seasonal bundles." },
-    { "type": "textarea", "id": "about_text", "label": "Brand summary", "default": "Independent print-on-demand apparel studio crafting heavyweight 240 GSM graphic tees, fleece hoodies, and high-density 3D embroidery." },
-    { "type": "text", "id": "support_email", "label": "Support email", "default": "support@yourbrand.example" }
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Get 10% off your first drop"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_sub",
+      "label": "Newsletter subheading",
+      "default": "Early notice on limited graphic runs, 3D embroidery releases, and seasonal bundles."
+    },
+    {
+      "type": "textarea",
+      "id": "about_text",
+      "label": "Brand summary",
+      "default": "Custom pet portrait apparel and keepsakes embroidered and printed to order on heavyweight cotton blanks."
+    },
+    {
+      "type": "text",
+      "id": "support_email",
+      "label": "Support email",
+      "default": "support@customdear.com"
+    }
   ]
 }
 {% endschema %}

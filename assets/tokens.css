@@ -80,14 +80,26 @@
   --color-backdrop: oklch(14% 0.008 75 / 0.48);
   --color-shadow: oklch(18% 0.010 75 / 0.08);
 
-  /* Garment swatch tokens */
-  --swatch-cream: oklch(92% 0.018 82);
-  --swatch-olive: oklch(54% 0.055 124);
-  --swatch-charcoal: oklch(35% 0.008 260);
-  --swatch-sand: oklch(82% 0.035 76);
-  --swatch-navy: oklch(36% 0.045 256);
-  --swatch-burgundy: oklch(42% 0.075 16);
-  --swatch-sage: oklch(68% 0.030 140);
+  /* All 21 customdear garment swatch tokens (OKLCH) */
+  --swatch-cream: oklch(93% 0.016 82);
+  --swatch-ivory: oklch(95% 0.012 85);
+  --swatch-white: oklch(97.8% 0.006 86);
+  --swatch-oatmeal: oklch(88% 0.018 78);
+  --swatch-sand: oklch(81% 0.032 76);
+  --swatch-khaki: oklch(75% 0.040 82);
+  --swatch-olive: oklch(52% 0.058 124);
+  --swatch-forest: oklch(34% 0.062 148);
+  --swatch-sage: oklch(68% 0.032 140);
+  --swatch-black: oklch(18% 0.006 75);
+  --swatch-pepper: oklch(30% 0.008 75);
+  --swatch-charcoal: oklch(40% 0.008 260);
+  --swatch-navy: oklch(30% 0.052 256);
+  --swatch-light-wash: oklch(72% 0.055 244);
+  --swatch-mid-wash: oklch(52% 0.072 248);
+  --swatch-burgundy: oklch(38% 0.082 16);
+  --swatch-light-pink: oklch(86% 0.048 12);
+  --swatch-red-plaid: oklch(46% 0.145 24);
+  --swatch-green-plaid: oklch(38% 0.078 145);
 
   --color-error: oklch(50% 0.18 27);
   --color-success: oklch(44% 0.11 142);

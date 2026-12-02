@@ -147,11 +147,20 @@ async function publishSlug(slug) {
   }
 
   const media = await uploadImages(specs);
-  const optionName = prod.optionName || 'Color';
+  const optionNames = Array.isArray(prod.options) && prod.options.length
+    ? prod.options
+    : [prod.optionName || 'Color'];
+  const getOpts = (v) => (Array.isArray(v.options) ? v.options : [v.option]);
+  const optKey = (arr) => arr.map((x) => String(x || '').trim().toLowerCase()).join(' || ');
+
+  const productOptions = optionNames.map((name, i) => ({
+    name,
+    values: [...new Set(prod.variants.map((v) => getOpts(v)[i]).filter(Boolean))].map((v) => ({ name: v }))
+  }));
   const status = has('--draft') ? 'DRAFT' : (prod.status || 'ACTIVE');
 
   const c = await gql(
-    `mutation($product:ProductCreateInput!,$media:[CreateMediaInput!]){productCreate(product:$product,media:$media){product{id variants(first:50){nodes{id title}}} userErrors{field message}}}`,
+    `mutation($product:ProductCreateInput!,$media:[CreateMediaInput!]){productCreate(product:$product,media:$media){product{id variants(first:100){nodes{id title selectedOptions{name value}}}} userErrors{field message}}}`,
     {
       product: {
         title: prod.title,
@@ -162,7 +171,7 @@ async function publishSlug(slug) {
         tags: prod.tags || [],
         status,
         seo: prod.seo,
-        productOptions: [{ name: optionName, values: prod.variants.map((v) => ({ name: v.option })) }]
+        productOptions
       },
       media
     }
@@ -179,30 +188,37 @@ async function publishSlug(slug) {
   });
 
   // update variants Shopify already created
+  const specByKey = new Map(prod.variants.map((s) => [optKey(getOpts(s)), s]));
   await gql(
     `mutation($id:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkUpdate(productId:$id,variants:$v){userErrors{message}}}`,
     {
       id: productId,
-      v: created.map((cv) => ({
-        id: cv.id,
-        ...toInput(prod.variants.find((s) => s.option === cv.title) || prod.variants[0])
-      }))
+      v: created.map((cv) => {
+        const k = optKey((cv.selectedOptions || []).map((o) => o.value));
+        return { id: cv.id, ...toInput(specByKey.get(k) || prod.variants[0]) };
+      })
     }
   );
 
-  // create the remaining variants
-  const titles = new Set(created.map((v) => v.title));
-  const missing = prod.variants.filter((s) => !titles.has(s.option));
+  // create the remaining variants (supports 1, 2, or 3 options e.g. Style x Color x Size)
+  const createdKeys = new Set(created.map((cv) => optKey((cv.selectedOptions || []).map((o) => o.value))));
+  const missing = prod.variants.filter((s) => !createdKeys.has(optKey(getOpts(s))));
   if (missing.length) {
-    const bc = await gql(
-      `mutation($id:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkCreate(productId:$id,variants:$v){userErrors{message}}}`,
-      {
-        id: productId,
-        v: missing.map((s) => ({ optionValues: [{ optionName, name: s.option }], ...toInput(s) }))
+    for (let start = 0; start < missing.length; start += 100) {
+      const chunk = missing.slice(start, start + 100);
+      const bc = await gql(
+        `mutation($id:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkCreate(productId:$id,variants:$v){userErrors{message}}}`,
+        {
+          id: productId,
+          v: chunk.map((s) => ({
+            optionValues: optionNames.map((optionName, i) => ({ optionName, name: getOpts(s)[i] })),
+            ...toInput(s)
+          }))
+        }
+      );
+      if (bc.productVariantsBulkCreate.userErrors.length) {
+        console.warn('  [WARN]', JSON.stringify(bc.productVariantsBulkCreate.userErrors));
       }
-    );
-    if (bc.productVariantsBulkCreate.userErrors.length) {
-      console.warn('  [WARN]', JSON.stringify(bc.productVariantsBulkCreate.userErrors));
     }
   }
   console.log(`  [VARIANTS] ${prod.variants.length} synced`);

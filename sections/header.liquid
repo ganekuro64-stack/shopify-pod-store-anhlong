@@ -7,7 +7,7 @@
         </button>
         <button type="button" class="header-search-pill" data-toggle-search aria-label="{{ 'general.accessibility.search' | t }}">
           {% render 'icon', name: 'search' %}
-          <span>Search tees, hoodies...</span>
+          <span>Search catalog</span>
         </button>
       </div>
 
@@ -40,13 +40,15 @@
             </li>
           {%- endfor -%}
         {%- else -%}
-          <li><a href="{{ routes.all_products_collection_url }}" class="header-nav__link">What's New</a></li>
-          <li><a href="/collections/best-sellers" class="header-nav__link">Best Sellers</a></li>
-          <li><a href="/collections/graphic-tees" class="header-nav__link">Graphic Tees</a></li>
-          <li><a href="/collections/embroidered" class="header-nav__link">3D Embroidered</a></li>
-          <li><a href="/collections/hoodies" class="header-nav__link">Hoodies &amp; Crewnecks</a></li>
-          <li><a href="/collections/caps" class="header-nav__link">Caps &amp; Bundles</a></li>
-          <li><a href="#how-it-works" class="header-nav__link">How It Works</a></li>
+          <li><a href="/collections/whats-new" class="header-nav__link">What's new</a></li>
+          <li><a href="/collections/best-sellers" class="header-nav__link">Best sellers</a></li>
+          <li><a href="/collections/embroidery" class="header-nav__link">Embroidery</a></li>
+          <li><a href="/collections/printing" class="header-nav__link">Printing</a></li>
+          <li><a href="/collections/sweatshirts" class="header-nav__link">Sweatshirts</a></li>
+          <li><a href="/collections/hoodies" class="header-nav__link">Hoodies</a></li>
+          <li><a href="/collections/t-shirts" class="header-nav__link">T-Shirts</a></li>
+          <li><a href="/collections/christmas" class="header-nav__link header-nav__link--accent">Christmas</a></li>
+          <li><a href="/pages/how-it-works" class="header-nav__link">How it works</a></li>
         {%- endif -%}
       </ul>
     </div>
@@ -57,7 +59,7 @@
       <form action="{{ routes.search_url }}" method="get" class="search-overlay__form" role="search">
         <input type="hidden" name="type" value="product">
         <input type="search" name="q" class="search-overlay__input" placeholder="{{ 'general.search.placeholder' | t }}" aria-label="{{ 'general.accessibility.search' | t }}">
-        <button type="submit" class="btn btn-primary btn-pill" style="min-height:36px;padding:0 18px;">{{ 'general.search.submit' | t }}</button>
+        <button type="submit" class="btn btn-primary btn-sm">{{ 'general.search.submit' | t }}</button>
       </form>
     </div>
   </div>
@@ -66,7 +68,7 @@
 <div class="drawer-backdrop" data-drawer-backdrop></div>
 <aside class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
   <div class="mobile-drawer__head">
-    <strong>{{ settings.brand_name | default: shop.name }}</strong>
+    <strong>{{ settings.brand_name | default: 'customdear' }}</strong>
     <button type="button" class="icon-btn" data-close-drawer aria-label="{{ 'general.accessibility.close' | t }}">
       {% render 'icon', name: 'close' %}
     </button>
@@ -77,13 +79,16 @@
         <a href="{{ link.url }}">{{ link.title }}</a>
       {%- endfor -%}
     {%- else -%}
-      <a href="{{ routes.all_products_collection_url }}">What's New</a>
-      <a href="/collections/best-sellers">Best Sellers</a>
-      <a href="/collections/graphic-tees">Graphic Tees</a>
-      <a href="/collections/embroidered">3D Embroidered</a>
-      <a href="/collections/hoodies">Hoodies &amp; Crewnecks</a>
-      <a href="/collections/caps">Caps &amp; Bundles</a>
-      <a href="#how-it-works">How It Works</a>
+      <a href="/collections/whats-new">What's new</a>
+      <a href="/collections/best-sellers">Best sellers</a>
+      <a href="/collections/embroidery">Embroidery</a>
+      <a href="/collections/printing">Printing</a>
+      <a href="/collections/sweatshirts">Sweatshirts</a>
+      <a href="/collections/hoodies">Hoodies</a>
+      <a href="/collections/t-shirts">T-Shirts</a>
+      <a href="/collections/hats">Hats &amp; accessories</a>
+      <a href="/collections/christmas">Christmas</a>
+      <a href="/pages/how-it-works">How it works</a>
     {%- endif -%}
   </nav>
 </aside>

@@ -1,6 +1,6 @@
 {%- comment -%}
-  POD Product Card — 1:1 square photo, hover 2nd image swap, quick-size add bar, #EB391B sale price
-  Usage: {% render 'product-card', product: product, show_quick_sizes: true %}
+  POD Product Card — supports 1, 2, or 3 Shopify options (Style / Color / Size)
+  Dynamically detects Size option for Quick-Add bar and Color option for swatches.
 {%- endcomment -%}
 {%- assign primary_img = product.featured_media | default: product.featured_image -%}
 {%- assign secondary_img = product.media[1] -%}
@@ -8,6 +8,17 @@
 {%- if product.compare_at_price > product.price -%}
   {%- assign on_sale = true -%}
 {%- endif -%}
+
+{%- assign size_opt_pos = 0 -%}
+{%- assign color_opt_obj = nil -%}
+{%- for opt in product.options_with_values -%}
+  {%- assign oname = opt.name | downcase -%}
+  {%- if oname contains 'size' -%}
+    {%- assign size_opt_pos = opt.position -%}
+  {%- elsif oname contains 'color' or oname contains 'colour' -%}
+    {%- assign color_opt_obj = opt -%}
+  {%- endif -%}
+{%- endfor -%}
 
 <article class="product-card{% if secondary_img %} has-secondary{% endif %}">
   <div class="product-card__media">
@@ -23,10 +34,12 @@
     </a>
 
     <div class="product-card__badges">
-      {%- if product.tags contains 'embroidered' or product.tags contains 'Embroidery' -%}
-        <span class="card-badge card-badge--olive">3D Embroidery</span>
-      {%- elsif product.tags contains 'new' -%}
-        <span class="card-badge">New Drop</span>
+      {%- if product.tags contains 'embroidery' or product.tags contains 'embroidered' -%}
+        <span class="card-badge card-badge--olive">Embroidery</span>
+      {%- elsif product.tags contains 'whats-new' or product.tags contains 'new' -%}
+        <span class="card-badge">New</span>
+      {%- elsif product.tags contains 'best-sellers' -%}
+        <span class="card-badge">Best seller</span>
       {%- endif -%}
       {%- if on_sale -%}
         {%- assign pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
@@ -34,25 +47,40 @@
       {%- endif -%}
     </div>
 
-    {%- if show_quick_sizes != false and product.available -%}
+    {%- if show_quick_sizes != false and product.available and size_opt_pos > 0 -%}
+      {%- assign default_v = product.selected_or_first_available_variant -%}
+      {%- assign seen_sizes = '|' -%}
+      {%- assign shown = 0 -%}
       <div class="product-card__quickbar" aria-label="Quick add size">
-        {%- assign shown = 0 -%}
         {%- for v in product.variants -%}
-          {%- if v.available and shown < 5 -%}
-            <button
-              type="button"
-              class="quick-size-btn"
-              data-quick-add
-              data-variant-id="{{ v.id }}"
-              data-title="{{ product.title | escape }}"
-              data-variant="{{ v.title | escape }}"
-              data-price="{{ v.price }}"
-              data-image="{{ primary_img | image_url: width: 300 }}"
-              title="Quick add {{ v.title | escape }}"
-            >
-              {{ v.option2 | default: v.option1 | truncate: 4, '' }}
-            </button>
-            {%- assign shown = shown | plus: 1 -%}
+          {%- assign matches_other = true -%}
+          {%- if size_opt_pos == 3 -%}
+            {%- assign sz_label = v.option3 -%}
+            {%- if v.option1 != default_v.option1 or v.option2 != default_v.option2 -%}{%- assign matches_other = false -%}{%- endif -%}
+          {%- elsif size_opt_pos == 2 -%}
+            {%- assign sz_label = v.option2 -%}
+            {%- if v.option1 != default_v.option1 -%}{%- assign matches_other = false -%}{%- endif -%}
+          {%- else -%}
+            {%- assign sz_label = v.option1 -%}
+          {%- endif -%}
+
+          {%- assign sz_key = '|' | append: sz_label | append: '|' -%}
+          {%- if v.available and matches_other and shown < 5 and sz_label.size <= 5 -%}
+            {%- unless seen_sizes contains sz_key -%}
+              <button
+                type="button"
+                class="quick-size-btn"
+                data-quick-add
+                data-variant-id="{{ v.id }}"
+                data-title="{{ product.title | escape }}"
+                data-variant="{{ v.title | escape }}"
+                data-price="{{ v.price }}"
+                data-image="{% if primary_img %}{{ primary_img | image_url: width: 300 }}{% endif %}"
+                title="Quick add {{ v.title | escape }}"
+              >{{ sz_label }}</button>
+              {%- assign seen_sizes = seen_sizes | append: sz_label | append: '|' -%}
+              {%- assign shown = shown | plus: 1 -%}
+            {%- endunless -%}
           {%- endif -%}
         {%- endfor -%}
       </div>
@@ -60,6 +88,38 @@
   </div>
 
   <div class="product-card__body">
+    {%- if color_opt_obj and color_opt_obj.values.size > 1 -%}
+      <div class="product-card__swatches" aria-label="Available colors">
+        {%- for cval in color_opt_obj.values limit: 6 -%}
+          {%- assign cl = cval | downcase -%}
+          {%- assign sc = 'card-swatch--cream' -%}
+          {%- if cl contains 'red plaid' -%}{%- assign sc = 'card-swatch--red-plaid' -%}
+          {%- elsif cl contains 'green plaid' -%}{%- assign sc = 'card-swatch--green-plaid' -%}
+          {%- elsif cl contains 'light pink' or cl contains 'pink' -%}{%- assign sc = 'card-swatch--light-pink' -%}
+          {%- elsif cl contains 'light wash' -%}{%- assign sc = 'card-swatch--light-wash' -%}
+          {%- elsif cl contains 'mid wash' -%}{%- assign sc = 'card-swatch--mid-wash' -%}
+          {%- elsif cl contains 'forest' -%}{%- assign sc = 'card-swatch--forest' -%}
+          {%- elsif cl contains 'olive' -%}{%- assign sc = 'card-swatch--olive' -%}
+          {%- elsif cl contains 'sage' -%}{%- assign sc = 'card-swatch--sage' -%}
+          {%- elsif cl contains 'washed black' or cl contains 'pepper' -%}{%- assign sc = 'card-swatch--pepper' -%}
+          {%- elsif cl contains 'black' -%}{%- assign sc = 'card-swatch--black' -%}
+          {%- elsif cl contains 'gray' or cl contains 'grey' or cl contains 'charcoal' -%}{%- assign sc = 'card-swatch--charcoal' -%}
+          {%- elsif cl contains 'navy' -%}{%- assign sc = 'card-swatch--navy' -%}
+          {%- elsif cl contains 'burgundy' or cl contains 'maroon' -%}{%- assign sc = 'card-swatch--burgundy' -%}
+          {%- elsif cl contains 'khaki' -%}{%- assign sc = 'card-swatch--khaki' -%}
+          {%- elsif cl contains 'oatmeal' -%}{%- assign sc = 'card-swatch--oatmeal' -%}
+          {%- elsif cl contains 'sand' -%}{%- assign sc = 'card-swatch--sand' -%}
+          {%- elsif cl contains 'white' -%}{%- assign sc = 'card-swatch--white' -%}
+          {%- elsif cl contains 'ivory' -%}{%- assign sc = 'card-swatch--ivory' -%}
+          {%- endif -%}
+          <span class="card-swatch {{ sc }}" title="{{ cval | escape }}" aria-hidden="true"></span>
+        {%- endfor -%}
+        {%- if color_opt_obj.values.size > 6 -%}
+          <span class="card-swatch__more">+{{ color_opt_obj.values.size | minus: 6 }}</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
     <a class="product-card__title" href="{{ product.url }}">{{ product.title }}</a>
     <div class="product-card__price">
       {%- if product.price_varies -%}

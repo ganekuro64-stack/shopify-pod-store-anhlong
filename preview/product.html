@@ -209,10 +209,36 @@
 
             <div class="pod-personalize">
               <div class="pod-personalize__title">
-                <label for="CustomTextProp">Add custom sleeve or chest text (optional)</label>
-                <span class="pod-personalize__badge">Included free</span>
+                <span>Personalize your piece</span>
+                <span class="pod-personalize__badge">Free artist proof</span>
               </div>
-              <input id="CustomTextProp" type="text" name="properties[Custom Text]" class="pod-input" maxlength="24" placeholder="Example: EST. 2026 or initials">
+
+              <label class="pod-upload" for="PetPhotoInput">
+                <span class="pod-upload__preview" data-pet-photo-preview>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v4M12 17v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M3 12h4M17 12h4"/></svg>
+                </span>
+                <span class="pod-upload__text">
+                  <span class="pod-upload__title">Upload your pet photo</span>
+                  <span class="pod-upload__meta" data-pet-photo-name>JPG, PNG or WEBP, clear front-facing shot</span>
+                </span>
+                <input id="PetPhotoInput" type="file" name="properties[Pet Photo]" accept="image/*" class="visually-hidden" data-pet-photo-input>
+              </label>
+
+              <div class="pod-fields-row">
+                <div class="pod-field">
+                  <label for="PetNameProp">Pet name(s)</label>
+                  <input id="PetNameProp" type="text" name="properties[Pet Name]" class="pod-input" maxlength="40" placeholder="Example: Milo or Milo &amp; Luna">
+                </div>
+                <div class="pod-field">
+                  <label for="EstYearProp">EST. year (optional)</label>
+                  <input id="EstYearProp" type="text" name="properties[EST. Year]" class="pod-input" maxlength="8" placeholder="2024">
+                </div>
+              </div>
+
+              <div class="pod-field">
+                <label for="CustomTextProp">Sleeve or extra note (optional)</label>
+                <input id="CustomTextProp" type="text" name="properties[Custom Text]" class="pod-input" maxlength="40" placeholder="Example: Left sleeve initials">
+              </div>
             </div>
 
             <div class="qty-row">

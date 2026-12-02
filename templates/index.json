@@ -6,25 +6,23 @@
         "slide_1": {
           "type": "slide",
           "settings": {
-            "eyebrow": "DROP 01 • PRINT & STITCH STUDIO",
-            "heading": "Heavyweight Tees, Beautifully Crafted",
-            "subheading": "240 GSM ring-spun cotton graphic tees, brushed fleece hoodies, and 25,000+ stitch 3D embroidery — made to order.",
-            "cta_label": "Shop New Drop",
-            "cta_link": "/collections/all",
-            "cta2_label": "Explore Embroidery",
-            "cta2_link": "/collections/embroidered"
+            "heading": "Custom pet portraits, stitched to order.",
+            "subheading": "Heavyweight cotton sweatshirts, hoodies, and tees made from your pet's photo.",
+            "cta_label": "Shop best sellers",
+            "cta_link": "/collections/best-sellers",
+            "cta2_label": "Explore embroidery",
+            "cta2_link": "/collections/embroidery"
           }
         },
         "slide_2": {
           "type": "slide",
           "settings": {
-            "eyebrow": "3D EMBROIDERY COLLECTION",
-            "heading": "Tactile Threadwork Built To Last",
-            "subheading": "Crisp Madeira colorfast embroidery stitched onto heavyweight fleece hoodies, crewnecks, and structured caps.",
-            "cta_label": "Shop Embroidered",
-            "cta_link": "/collections/embroidered",
-            "cta2_label": "See Stitch Proof",
-            "cta2_link": "#quality-proof"
+            "heading": "Tactile threadwork built to last.",
+            "subheading": "High-density Madeira embroidery on washed olive, cream, forest, and sand blanks.",
+            "cta_label": "Shop embroidery",
+            "cta_link": "/collections/embroidery",
+            "cta2_label": "Shop printing",
+            "cta2_link": "/collections/printing"
           }
         }
       },
@@ -38,8 +36,10 @@
     "tabbed": {
       "type": "tabbed-products",
       "settings": {
-        "tab1_label": "Best Sellers",
-        "tab2_label": "New Arrivals",
+        "tab1_label": "Best sellers",
+        "collection_1": "best-sellers",
+        "tab2_label": "What's new",
+        "collection_2": "whats-new",
         "products_limit": 8
       }
     },
@@ -50,10 +50,10 @@
     "how_it_works": {
       "type": "how-it-works",
       "blocks": {
-        "s1": { "type": "step", "settings": { "title": "Pick Silhouette & Color", "text": "Choose between 240 GSM tees, brushed hoodies, crewnecks, or caps in studio-washed tones." } },
-        "s2": { "type": "step", "settings": { "title": "DTF Print or 3D Stitch", "text": "Select bold full-chest graphic prints or tactile multi-color thread embroidery." } },
-        "s3": { "type": "step", "settings": { "title": "Crafted On Demand", "text": "Our studio prints or stitches your garment individually using color-calibrated production files." } },
-        "s4": { "type": "step", "settings": { "title": "Quality Checked & Shipped", "text": "Each piece passes manual stitch/print inspection before shipping with end-to-end tracking." } }
+        "s1": { "type": "step", "settings": { "title": "Pick garment and color", "text": "Choose sweatshirts, hoodies, tees, or knitwear in studio-washed tones." } },
+        "s2": { "type": "step", "settings": { "title": "Upload your pet photo", "text": "Share a clear photo and optional pet name or EST. year right on the product page." } },
+        "s3": { "type": "step", "settings": { "title": "Digitized and crafted", "text": "Our artists prepare your proof and embroider or print each piece to order." } },
+        "s4": { "type": "step", "settings": { "title": "Quality checked and shipped", "text": "Inspected for stitch clarity and color before shipping with live tracking." } }
       },
       "block_order": ["s1", "s2", "s3", "s4"],
       "settings": {}
@@ -61,23 +61,25 @@
     "carousel_embroidery": {
       "type": "collection-carousel",
       "settings": {
-        "heading": "3D Embroidered Apparel",
+        "heading": "Pet portrait embroidery",
+        "collection": "embroidery",
         "limit": 8
       }
     },
     "carousel_print": {
       "type": "collection-carousel",
       "settings": {
-        "heading": "Heavyweight Graphic Tees & Hoodies",
+        "heading": "Pet portrait printing",
+        "collection": "printing",
         "limit": 8
       }
     },
     "proof": {
       "type": "likeness-proof",
       "blocks": {
-        "p1": { "type": "pair", "settings": { "title": "Ginger Cat Coffee Emblem", "spec": "14,200 Stitches • 84mm" } },
-        "p2": { "type": "pair", "settings": { "title": "Sunday Ritual Collage", "spec": "28,400 Stitches • 180mm" } },
-        "p3": { "type": "pair", "settings": { "title": "Studio Crest Badge", "spec": "16,800 Stitches • 95mm" } }
+        "p1": { "type": "pair", "settings": { "title": "Ginger Cat Coffee Emblem", "spec": "14,200 stitches, 84 mm" } },
+        "p2": { "type": "pair", "settings": { "title": "Sunday Ritual Collage", "spec": "28,400 stitches, 180 mm" } },
+        "p3": { "type": "pair", "settings": { "title": "Studio Crest Badge", "spec": "16,800 stitches, 95 mm" } }
       },
       "block_order": ["p1", "p2", "p3"],
       "settings": {}
@@ -93,10 +95,10 @@
     "reviews": {
       "type": "reviews-carousel",
       "blocks": {
-        "r1": { "type": "review", "settings": { "author": "Hannah M.", "quote": "The cotton weight genuinely surprised me — feels like a $70 boutique tee and the left-chest embroidery is razor sharp." } },
-        "r2": { "type": "review", "settings": { "author": "Marcus D.", "quote": "Ordered 3 tees with the bundle discount. Washed four times already and zero cracking or shrinkage." } },
-        "r3": { "type": "review", "settings": { "author": "Chloe R.", "quote": "Color matches the studio photos spot-on. The vintage cream shade goes with everything in my closet." } },
-        "r4": { "type": "review", "settings": { "author": "Devon T.", "quote": "Fast US tracking, neat packaging, and the 3D stitch depth looks way better in person than online." } }
+        "r1": { "type": "review", "settings": { "author": "Hannah M.", "quote": "The cotton weight feels substantial and the left-chest embroidery stays flat after washing." } },
+        "r2": { "type": "review", "settings": { "author": "Marcus D.", "quote": "Ordered three pieces with the bundle discount. Four washes in with zero cracking." } },
+        "r3": { "type": "review", "settings": { "author": "Chloe R.", "quote": "Color matches the photos closely and the stitch detail looks crisp in daylight." } },
+        "r4": { "type": "review", "settings": { "author": "Devon T.", "quote": "Fast US tracking, neat packaging, and true relaxed fit straight from the size guide." } }
       },
       "block_order": ["r1", "r2", "r3", "r4"],
       "settings": {}

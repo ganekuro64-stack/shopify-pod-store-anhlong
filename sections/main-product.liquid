@@ -1,5 +1,6 @@
 {%- assign current_variant = product.selected_or_first_available_variant -%}
 {%- assign on_sale = false -%}
+{%- assign save_pct = 0 -%}
 {%- if current_variant.compare_at_price > current_variant.price -%}
   {%- assign on_sale = true -%}
   {%- assign save_pct = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price -%}
@@ -18,19 +19,21 @@
 
   <div class="pdp-grid">
     <div class="pdp-gallery">
-      <div class="pdp-thumbs" role="list">
-        {%- for media in product.media -%}
-          <button
-            type="button"
-            class="pdp-thumb{% if forloop.first %} is-active{% endif %}"
-            data-pdp-thumb
-            data-src="{{ media | image_url: width: 1200 }}"
-            aria-label="View photo {{ forloop.index }}"
-          >
-            {{ media | image_url: width: 200 | image_tag: alt: product.title, loading: 'lazy' }}
-          </button>
-        {%- endfor -%}
-      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="pdp-thumbs" role="list">
+          {%- for media in product.media -%}
+            <button
+              type="button"
+              class="pdp-thumb{% if forloop.first %} is-active{% endif %}"
+              data-pdp-thumb
+              data-src="{{ media | image_url: width: 1200 }}"
+              aria-label="View photo {{ forloop.index }}"
+            >
+              {{ media | image_url: width: 200 | image_tag: alt: product.title, loading: 'lazy' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
 
       <div class="pdp-main-media">
         {%- if product.featured_media -%}
@@ -47,7 +50,7 @@
         <div class="pdp-rating-row">
           <div class="stars-row" aria-label="Rated 4.9 out of 5 stars">{%- for i in (1..5) -%}{% render 'icon', name: 'star' %}{%- endfor -%}</div>
           <strong class="num">4.9</strong>
-          <a href="#pdp-reviews">(148 verified reviews)</a>
+          <a href="#pdp-reviews">Free design preview included</a>
         </div>
       </div>
 
@@ -58,10 +61,8 @@
 
       <div class="pdp-price-row">
         <span class="pdp-price num" data-pdp-price>{{ current_variant.price | money }}</span>
-        {%- if on_sale -%}
-          <span class="pdp-compare num">{{ current_variant.compare_at_price | money }}</span>
-          <span class="pdp-save-badge">Save {{ save_pct }}%</span>
-        {%- endif -%}
+        <span class="pdp-compare num" data-pdp-compare{% unless on_sale %} hidden{% endunless %}>{% if on_sale %}{{ current_variant.compare_at_price | money }}{% endif %}</span>
+        <span class="pdp-save-badge" data-pdp-save{% unless on_sale %} hidden{% endunless %}>Save {{ save_pct }}%</span>
       </div>
 
       <div class="pdp-promo-box">
@@ -98,80 +99,122 @@
         <div class="delivery-box__result">
           Estimated arrival: <span data-delivery-range>calculating…</span>
         </div>
-        <div class="delivery-box__note">Most print-on-demand orders dispatch in 2 to 4 business days.</div>
+        <div class="delivery-box__note">Made to order from your pet's photo in 2 to 4 business days.</div>
       </div>
 
       <div data-pdp-meta data-title="{{ product.title | escape }}" data-price="{{ current_variant.price }}">
-      {%- form 'product', product, id: 'PdpProductForm' -%}
+      {%- form 'product', product, id: 'PdpProductForm', enctype: 'multipart/form-data' -%}
         <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id-input>
 
         <div class="pdp-form-stack">
-          {%- for option in product.options_with_values -%}
-            {%- assign opt_lower = option.name | downcase -%}
-            <div class="option-group" data-option-group="{{ opt_lower }}">
-              <div class="option-head">
-                <div>
-                  <span>{{ option.name }}:</span>
-                  <span class="option-head__value" data-option-selected>{{ option.selected_value }}</span>
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              {%- assign opt_lower = option.name | downcase -%}
+              {%- assign is_apparel_size = false -%}
+              {%- if opt_lower contains 'size' -%}
+                {%- for val in option.values -%}
+                  {%- if val == 'S' or val == 'M' or val == 'L' or val == 'XL' -%}
+                    {%- assign is_apparel_size = true -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+
+              <div class="option-group" data-option-group="{{ opt_lower }}" data-option-index="{{ forloop.index0 }}">
+                <div class="option-head">
+                  <div>
+                    <span>{{ option.name }}:</span>
+                    <span class="option-head__value" data-option-selected>{{ option.selected_value }}</span>
+                  </div>
+                  {%- if is_apparel_size -%}
+                    <button type="button" class="size-guide-trigger" data-open-size-guide>
+                      {% render 'icon', name: 'ruler' %}
+                      <span>{{ 'products.product.size_guide' | t }}</span>
+                    </button>
+                  {%- endif -%}
                 </div>
-                {%- if opt_lower contains 'size' -%}
-                  <button type="button" class="size-guide-trigger" data-open-size-guide>
-                    {% render 'icon', name: 'ruler' %}
-                    <span>{{ 'products.product.size_guide' | t }}</span>
-                  </button>
+
+                {%- if opt_lower contains 'color' or opt_lower contains 'colour' -%}
+                  <div class="garment-swatches">
+                    {%- for value in option.values -%}
+                      {%- assign cl = value | downcase -%}
+                      {%- assign sc = 'card-swatch--cream' -%}
+                      {%- if cl contains 'red plaid' -%}{%- assign sc = 'card-swatch--red-plaid' -%}
+                      {%- elsif cl contains 'green plaid' -%}{%- assign sc = 'card-swatch--green-plaid' -%}
+                      {%- elsif cl contains 'light pink' or cl contains 'pink' -%}{%- assign sc = 'card-swatch--light-pink' -%}
+                      {%- elsif cl contains 'light wash' -%}{%- assign sc = 'card-swatch--light-wash' -%}
+                      {%- elsif cl contains 'mid wash' -%}{%- assign sc = 'card-swatch--mid-wash' -%}
+                      {%- elsif cl contains 'forest' -%}{%- assign sc = 'card-swatch--forest' -%}
+                      {%- elsif cl contains 'olive' -%}{%- assign sc = 'card-swatch--olive' -%}
+                      {%- elsif cl contains 'sage' -%}{%- assign sc = 'card-swatch--sage' -%}
+                      {%- elsif cl contains 'washed black' or cl contains 'pepper' -%}{%- assign sc = 'card-swatch--pepper' -%}
+                      {%- elsif cl contains 'black' -%}{%- assign sc = 'card-swatch--black' -%}
+                      {%- elsif cl contains 'gray' or cl contains 'grey' or cl contains 'charcoal' -%}{%- assign sc = 'card-swatch--charcoal' -%}
+                      {%- elsif cl contains 'navy' -%}{%- assign sc = 'card-swatch--navy' -%}
+                      {%- elsif cl contains 'burgundy' or cl contains 'maroon' -%}{%- assign sc = 'card-swatch--burgundy' -%}
+                      {%- elsif cl contains 'khaki' -%}{%- assign sc = 'card-swatch--khaki' -%}
+                      {%- elsif cl contains 'oatmeal' -%}{%- assign sc = 'card-swatch--oatmeal' -%}
+                      {%- elsif cl contains 'sand' -%}{%- assign sc = 'card-swatch--sand' -%}
+                      {%- elsif cl contains 'white' -%}{%- assign sc = 'card-swatch--white' -%}
+                      {%- elsif cl contains 'ivory' -%}{%- assign sc = 'card-swatch--ivory' -%}
+                      {%- endif -%}
+                      <button
+                        type="button"
+                        class="garment-swatch{% if option.selected_value == value %} is-active{% endif %}"
+                        data-option-btn="{{ value | escape }}"
+                      >
+                        <span class="garment-swatch__chip {{ sc }}"></span>
+                        <span class="garment-swatch__name">{{ value }}</span>
+                      </button>
+                    {%- endfor -%}
+                  </div>
+                {%- else -%}
+                  <div class="option-pills">
+                    {%- for value in option.values -%}
+                      <button
+                        type="button"
+                        class="option-pill{% if option.selected_value == value %} is-active{% endif %}"
+                        data-option-btn="{{ value | escape }}"
+                      >{{ value }}</button>
+                    {%- endfor -%}
+                  </div>
                 {%- endif -%}
               </div>
-
-              {%- if opt_lower contains 'color' or opt_lower contains 'colour' -%}
-                <div class="garment-swatches">
-                  {%- for value in option.values -%}
-                    {%- assign swatch_color = value | downcase -%}
-                    {%- assign swatch_cls = 'card-swatch--cream' -%}
-                    {%- if swatch_color contains 'black' or swatch_color contains 'charcoal' or swatch_color contains 'gray' -%}{%- assign swatch_cls = 'card-swatch--charcoal' -%}
-                    {%- elsif swatch_color contains 'olive' or swatch_color contains 'forest' or swatch_color contains 'army' -%}{%- assign swatch_cls = 'card-swatch--olive' -%}
-                    {%- elsif swatch_color contains 'sage' -%}{%- assign swatch_cls = 'card-swatch--sage' -%}
-                    {%- elsif swatch_color contains 'navy' or swatch_color contains 'blue' -%}{%- assign swatch_cls = 'card-swatch--navy' -%}
-                    {%- elsif swatch_color contains 'burgundy' or swatch_color contains 'maroon' -%}{%- assign swatch_cls = 'card-swatch--burgundy' -%}
-                    {%- elsif swatch_color contains 'sand' or swatch_color contains 'beige' or swatch_color contains 'tan' -%}{%- assign swatch_cls = 'card-swatch--sand' -%}
-                    {%- endif -%}
-                    <button
-                      type="button"
-                      class="garment-swatch{% if option.selected_value == value %} is-active{% endif %}"
-                      data-option-btn="{{ value | escape }}"
-                    >
-                      <span class="garment-swatch__chip {{ swatch_cls }}"></span>
-                      <span class="garment-swatch__name">{{ value }}</span>
-                    </button>
-                  {%- endfor -%}
-                </div>
-              {%- else -%}
-                <div class="option-pills">
-                  {%- for value in option.values -%}
-                    <button
-                      type="button"
-                      class="option-pill{% if option.selected_value == value %} is-active{% endif %}"
-                      data-option-btn="{{ value | escape }}"
-                    >{{ value }}</button>
-                  {%- endfor -%}
-                </div>
-              {%- endif -%}
-            </div>
-          {%- endfor -%}
+            {%- endfor -%}
+          {%- endunless -%}
 
           {%- if section.settings.enable_personalization -%}
             <div class="pod-personalize">
               <div class="pod-personalize__title">
-                <label for="CustomTextProp">Add custom sleeve or chest text (optional)</label>
-                <span class="pod-personalize__badge">Included free</span>
+                <span>Personalize your piece</span>
+                <span class="pod-personalize__badge">Free artist proof</span>
               </div>
-              <input
-                id="CustomTextProp"
-                type="text"
-                name="properties[Custom Text]"
-                class="pod-input"
-                maxlength="24"
-                placeholder="Example: EST. 2026 or initials"
-              >
+
+              <label class="pod-upload" for="PetPhotoInput">
+                <span class="pod-upload__preview" data-pet-photo-preview>
+                  {% render 'icon', name: 'spark' %}
+                </span>
+                <span class="pod-upload__text">
+                  <span class="pod-upload__title">Upload your pet photo</span>
+                  <span class="pod-upload__meta" data-pet-photo-name>JPG, PNG or WEBP, clear front-facing shot</span>
+                </span>
+                <input id="PetPhotoInput" type="file" name="properties[Pet Photo]" accept="image/*" class="visually-hidden" data-pet-photo-input>
+              </label>
+
+              <div class="pod-fields-row">
+                <div class="pod-field">
+                  <label for="PetNameProp">Pet name(s)</label>
+                  <input id="PetNameProp" type="text" name="properties[Pet Name]" class="pod-input" maxlength="40" placeholder="Example: Milo or Milo &amp; Luna">
+                </div>
+                <div class="pod-field">
+                  <label for="EstYearProp">EST. year (optional)</label>
+                  <input id="EstYearProp" type="text" name="properties[EST. Year]" class="pod-input" maxlength="8" placeholder="2024">
+                </div>
+              </div>
+
+              <div class="pod-field">
+                <label for="CustomTextProp">Sleeve or extra note (optional)</label>
+                <input id="CustomTextProp" type="text" name="properties[Custom Text]" class="pod-input" maxlength="40" placeholder="Example: Left sleeve initials or thread color note">
+              </div>
             </div>
           {%- endif -%}
 
@@ -185,19 +228,21 @@
           </div>
 
           <div class="pdp-usp-list">
-            <div class="pdp-usp-item">{% render 'icon', name: 'check' %}<span>240 GSM ring-spun cotton</span></div>
-            <div class="pdp-usp-item">{% render 'icon', name: 'check' %}<span>300 DPI DTF or 3D stitch</span></div>
-            <div class="pdp-usp-item">{% render 'icon', name: 'check' %}<span>Pre-shrunk and enzyme-washed</span></div>
-            <div class="pdp-usp-item">{% render 'icon', name: 'check' %}<span>30-day easy size exchange</span></div>
+            <div class="pdp-usp-item">{% render 'icon', name: 'check' %}<span>Free design proof before stitching</span></div>
+            <div class="pdp-usp-item">{% render 'icon', name: 'check' %}<span>High-density Madeira embroidery</span></div>
+            <div class="pdp-usp-item">{% render 'icon', name: 'check' %}<span>Heavyweight pre-shrunk blanks</span></div>
+            <div class="pdp-usp-item">{% render 'icon', name: 'check' %}<span>30-day peace-of-mind exchange</span></div>
           </div>
 
           <div class="pdp-cta-stack" data-pdp-cta>
-            <button type="submit" class="btn btn-outline btn-lg btn-full" {% unless current_variant.available %}disabled{% endunless %}>
-              {%- if current_variant.available -%}
-                {{ 'products.product.add_to_cart' | t }} (<span data-pdp-price>{{ current_variant.price | money }}</span>)
-              {%- else -%}
-                {{ 'products.product.sold_out' | t }}
-              {%- endif -%}
+            <button type="submit" class="btn btn-outline btn-lg btn-full" data-pdp-submit {% unless current_variant.available %}disabled{% endunless %}>
+              <span data-pdp-submit-label>
+                {%- if current_variant.available -%}
+                  {{ 'products.product.add_to_cart' | t }} ({{ current_variant.price | money }})
+                {%- else -%}
+                  {{ 'products.product.sold_out' | t }}
+                {%- endif -%}
+              </span>
             </button>
             {{ form | payment_button }}
           </div>
@@ -227,7 +272,7 @@
             {%- if product.description != blank -%}
               {{ product.description }}
             {%- else -%}
-              <p>Cut from heavyweight 240 GSM 100% combed ring-spun cotton with a thick ribbed collar. Available in 300 DPI DTF print or dense Madeira thread embroidery.</p>
+              <p>Made to order from your pet's photo on heavyweight combed cotton blanks, with a free artist preview before production.</p>
             {%- endif -%}
           </div>
         </div>
@@ -258,7 +303,7 @@
             {% render 'icon', name: 'chevron-down' %}
           </button>
           <div class="accordion-body">
-            <p>Machine wash cold inside-out with mild detergent. Hang dry or tumble dry low. Do not iron directly over the graphic or embroidery.</p>
+            <p>Machine wash cold inside-out with mild detergent. Hang dry or tumble dry low. Do not iron directly over the embroidery or print.</p>
           </div>
         </div>
       </div>
@@ -285,7 +330,7 @@
     {
       "type": "checkbox",
       "id": "enable_personalization",
-      "label": "Show optional custom text input",
+      "label": "Show pet photo & custom text fields",
       "default": true
     }
   ]
