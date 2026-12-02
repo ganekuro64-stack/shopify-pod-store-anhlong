@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="{{ settings.color_announcement_bg | default: '#728C4A' }}">
+  <meta name="theme-color" content="{{ settings.color_announcement_bg | default: '#4C612E' }}">
   <link rel="canonical" href="{{ canonical_url }}">
 
   {%- if settings.favicon != blank -%}
@@ -14,60 +14,39 @@
   {%- assign brand_name = settings.brand_name | default: shop.name -%}
   <title>
     {%- if template.name == 'index' -%}
-      {{ brand_name }} &ndash; {{ settings.brand_tagline | default: 'Print-on-Demand Graphic Tees, Hoodies & Embroidered Apparel' }}
+      {{ brand_name }}: {{ settings.brand_tagline | default: 'Heavyweight Graphic Tees, Hoodies and 3D Embroidered Apparel' }}
     {%- else -%}
       {{ page_title }}
-      {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
-      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains brand_name %} &ndash; {{ brand_name }}{% endunless -%}
+      {%- if current_tags %}, {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %}, Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains brand_name %} | {{ brand_name }}{% endunless -%}
     {%- endif -%}
   </title>
 
-  {%- if page_description -%}
-    <meta name="description" content="{{ page_description | escape }}">
-  {%- endif -%}
+  <meta name="description" content="{{ page_description | default: settings.brand_tagline | default: 'Heavyweight 240 GSM ring-spun cotton graphic tees, fleece hoodies, and high-density 3D embroidered apparel printed to order.' | escape }}">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
   {{ content_for_header }}
 
+  {{ 'tokens.css' | asset_url | stylesheet_tag }}
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+
   <style>
     :root {
-      --bg: {{ settings.color_background | default: '#F7F5F2' }};
-      --surface: {{ settings.color_surface | default: '#FFFFFF' }};
-      --surface-soft: #EFECE6;
-      --ink: {{ settings.color_ink | default: '#202020' }};
-      --ink-75: rgba(32, 32, 32, 0.75);
-      --ink-60: rgba(32, 32, 32, 0.60);
-      --muted: {{ settings.color_muted | default: '#6B6A67' }};
-      --border: #E6E6E6;
-      --border-strong: #D2CFC8;
-      --olive: {{ settings.color_announcement_bg | default: '#728C4A' }};
-      --olive-dark: #5D743B;
-      --olive-soft: rgba(114, 140, 74, 0.12);
-      --sale: {{ settings.color_sale_price | default: '#EB391B' }};
-      --blush: {{ settings.color_blush_bg | default: '#FDF2F0' }};
-      --blush-border: #F5D5CE;
-      --tan: {{ settings.color_tan_accent | default: '#C69C6D' }};
-      --btn-bg: {{ settings.color_btn_primary | default: '#202020' }};
-      --footer-bg: {{ settings.color_footer_bg | default: '#1F1F1F' }};
-      --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-display: 'Playfair Display', Georgia, serif;
-      --radius-sm: 4px;
-      --radius-md: 8px;
-      --radius-lg: 12px;
-      --radius-pill: 9999px;
-      --container: 1400px;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --shadow-soft: 0 6px 24px rgba(0, 0, 0, 0.06);
-      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.05);
+      {%- if settings.color_background != blank -%}--color-paper: {{ settings.color_background }};{%- endif -%}
+      {%- if settings.color_surface != blank -%}--color-surface: {{ settings.color_surface }};{%- endif -%}
+      {%- if settings.color_ink != blank -%}--color-ink: {{ settings.color_ink }};{%- endif -%}
+      {%- if settings.color_muted != blank -%}--color-muted: {{ settings.color_muted }};{%- endif -%}
+      {%- if settings.color_announcement_bg != blank -%}--color-accent: {{ settings.color_announcement_bg }};{%- endif -%}
+      {%- if settings.color_sale_price != blank -%}--color-sale: {{ settings.color_sale_price }};{%- endif -%}
+      {%- if settings.color_blush_bg != blank -%}--color-blush: {{ settings.color_blush_bg }};{%- endif -%}
+      {%- if settings.color_footer_bg != blank -%}--color-footer-bg: {{ settings.color_footer_bg }};{%- endif -%}
     }
   </style>
-
-  {{ 'theme.css' | asset_url | stylesheet_tag }}
   <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 </head>
 <body class="template-{{ template.name | handle }}" data-free-shipping="{{ settings.free_shipping_threshold | default: 59 }}" data-currency="{{ cart.currency.iso_code | default: 'USD' }}">

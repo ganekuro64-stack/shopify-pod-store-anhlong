@@ -3,12 +3,23 @@
    Works seamlessly on live Shopify Ajax Cart API AND local HTML preview mode
    ========================================================================== */
 (() => {
+  document.documentElement.classList.add('js');
   const cfg = window.POD_THEME || {
     freeShippingThreshold: 5900,
     estMinDays: 6,
     estMaxDays: 10,
     previewMode: false
   };
+
+  /* ---------- Marquee Pause Control (Gate 18) ---------- */
+  document.querySelectorAll('[data-marquee-pause]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const bar = btn.closest('.marquee-bar');
+      const paused = bar?.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', String(Boolean(paused)));
+      btn.textContent = paused ? 'Resume' : 'Pause';
+    });
+  });
 
   /* ---------- Toast helper ---------- */
   let toastEl = null;
@@ -328,13 +339,13 @@
     if (subtotalEl) subtotalEl.textContent = `$${(totalCents / 100).toFixed(2)}`;
 
     const thresh = cfg.freeShippingThreshold || 5900;
-    const pct = Math.min(100, (totalCents / thresh) * 100);
-    if (meterBar) meterBar.style.width = `${pct}%`;
+    const ratio = Math.min(1, totalCents / thresh);
+    if (meterBar) meterBar.style.transform = `scaleX(${ratio.toFixed(3)})`;
     if (meterText) {
       meterText.innerHTML =
         totalCents >= thresh
-          ? '🎉 You unlocked <strong>FREE Tracked Shipping!</strong>'
-          : `Add <strong>$${((thresh - totalCents) / 100).toFixed(2)}</strong> more for <strong>FREE Shipping</strong>`;
+          ? 'Your order qualifies for <strong>free tracked shipping</strong>.'
+          : `Add <strong>$${((thresh - totalCents) / 100).toFixed(2)}</strong> more for <strong>free shipping</strong>`;
     }
 
     if (!list) return;
@@ -417,7 +428,6 @@
       else previewCart.push({ title, variant, price, image, quantity });
       renderCartItems(previewCart);
       openCartDrawer();
-      showToast('Added to bag');
       return;
     }
     const r = await fetch(`${cfg.routes.cart_add_url}.js`, {

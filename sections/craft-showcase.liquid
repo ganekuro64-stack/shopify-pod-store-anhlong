@@ -1,23 +1,21 @@
-<section class="section-pad craft-section">
+<section class="section-pad section-band">
   <div class="container">
     <div class="section-head">
       <div>
-        <h2 class="section-title">{{ section.settings.heading | default: 'Built To Feel Like Your Favorite Vintage Piece' }}</h2>
-        <p class="section-sub">{{ section.settings.subheading | default: 'Heavyweight blanks, studio-grade 300 DPI DTF prints, and dense 3D thread embroidery.' }}</p>
+        <h2 class="section-title">{{ section.settings.heading | default: 'Built to feel like your favorite vintage tee' }}</h2>
+        <p class="section-sub">{{ section.settings.subheading | default: 'Heavyweight cotton blanks, 300 DPI graphic prints, and high-density thread embroidery.' }}</p>
       </div>
     </div>
 
     <div class="craft-layout">
       <div class="craft-col">
         <div class="craft-point">
-          <span class="craft-point__tag">01 • Heavyweight Blank</span>
-          <h3 class="craft-point__title">{{ section.settings.p1_title | default: '240 GSM Ring-Spun Cotton' }}</h3>
-          <p class="craft-point__desc">{{ section.settings.p1_desc | default: 'Substantial drape that never turns see-through. Pre-shrunk and enzyme-washed for broken-in softness from day one.' }}</p>
+          <h3 class="craft-point__title">{{ section.settings.p1_title | default: '240 GSM ring-spun cotton' }}</h3>
+          <p class="craft-point__desc">{{ section.settings.p1_desc | default: 'Substantial drape that never turns see-through, enzyme-washed and pre-shrunk from day one.' }}</p>
         </div>
         <div class="craft-point">
-          <span class="craft-point__tag">02 • 3D Embroidery</span>
-          <h3 class="craft-point__title">{{ section.settings.p2_title | default: '25,000+ High-Density Stitches' }}</h3>
-          <p class="craft-point__desc">{{ section.settings.p2_desc | default: 'Digitized with fabric-specific pull compensation and Madeira colorfast threads so every contour stays crisp wash after wash.' }}</p>
+          <h3 class="craft-point__title">{{ section.settings.p2_title | default: '25,000+ high-density stitches' }}</h3>
+          <p class="craft-point__desc">{{ section.settings.p2_desc | default: 'Digitized with fabric pull compensation and colorfast Madeira thread so every contour holds sharp.' }}</p>
         </div>
       </div>
 
@@ -31,14 +29,12 @@
 
       <div class="craft-col">
         <div class="craft-point">
-          <span class="craft-point__tag">03 • Crisp Graphic Print</span>
-          <h3 class="craft-point__title">{{ section.settings.p3_title | default: 'Crack-Free 300 DPI DTF & DTG' }}</h3>
-          <p class="craft-point__desc">{{ section.settings.p3_desc | default: 'Halftone-screened water-based and DTF transfers engineered to flex with the cotton weave without peeling or fading.' }}</p>
+          <h3 class="craft-point__title">{{ section.settings.p3_title | default: 'Crack-free 300 DPI DTF prints' }}</h3>
+          <p class="craft-point__desc">{{ section.settings.p3_desc | default: 'Halftone-screened transfers engineered to breathe and flex with the cotton weave without peeling.' }}</p>
         </div>
         <div class="craft-point">
-          <span class="craft-point__tag">04 • Zero Overproduction</span>
-          <h3 class="craft-point__title">{{ section.settings.p4_title | default: 'Made To Order & Hand-Checked' }}</h3>
-          <p class="craft-point__desc">{{ section.settings.p4_desc | default: 'Every garment is individually printed or stitched only after you order, inspected for alignment, and packed with care.' }}</p>
+          <h3 class="craft-point__title">{{ section.settings.p4_title | default: 'Made to order and hand-checked' }}</h3>
+          <p class="craft-point__desc">{{ section.settings.p4_desc | default: 'Each garment is printed or stitched only after you order, then inspected for alignment before shipping.' }}</p>
         </div>
       </div>
     </div>
@@ -49,17 +45,17 @@
 {
   "name": "Craftsmanship showcase",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Built To Feel Like Your Favorite Vintage Piece" },
-    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Heavyweight blanks, studio-grade 300 DPI DTF prints, and dense 3D thread embroidery." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Built to feel like your favorite vintage tee" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Heavyweight cotton blanks, 300 DPI graphic prints, and high-density thread embroidery." },
     { "type": "image_picker", "id": "image", "label": "Center macro photo (1:1)" },
-    { "type": "text", "id": "p1_title", "label": "Feature 1 title", "default": "240 GSM Ring-Spun Cotton" },
-    { "type": "textarea", "id": "p1_desc", "label": "Feature 1 description", "default": "Substantial drape that never turns see-through. Pre-shrunk and enzyme-washed for broken-in softness from day one." },
-    { "type": "text", "id": "p2_title", "label": "Feature 2 title", "default": "25,000+ High-Density Stitches" },
-    { "type": "textarea", "id": "p2_desc", "label": "Feature 2 description", "default": "Digitized with fabric-specific pull compensation and Madeira colorfast threads so every contour stays crisp wash after wash." },
-    { "type": "text", "id": "p3_title", "label": "Feature 3 title", "default": "Crack-Free 300 DPI DTF & DTG" },
-    { "type": "textarea", "id": "p3_desc", "label": "Feature 3 description", "default": "Halftone-screened water-based and DTF transfers engineered to flex with the cotton weave without peeling or fading." },
-    { "type": "text", "id": "p4_title", "label": "Feature 4 title", "default": "Made To Order & Hand-Checked" },
-    { "type": "textarea", "id": "p4_desc", "label": "Feature 4 description", "default": "Every garment is individually printed or stitched only after you order, inspected for alignment, and packed with care." }
+    { "type": "text", "id": "p1_title", "label": "Feature 1 title", "default": "240 GSM ring-spun cotton" },
+    { "type": "textarea", "id": "p1_desc", "label": "Feature 1 description", "default": "Substantial drape that never turns see-through, enzyme-washed and pre-shrunk from day one." },
+    { "type": "text", "id": "p2_title", "label": "Feature 2 title", "default": "25,000+ high-density stitches" },
+    { "type": "textarea", "id": "p2_desc", "label": "Feature 2 description", "default": "Digitized with fabric pull compensation and colorfast Madeira thread so every contour holds sharp." },
+    { "type": "text", "id": "p3_title", "label": "Feature 3 title", "default": "Crack-free 300 DPI DTF prints" },
+    { "type": "textarea", "id": "p3_desc", "label": "Feature 3 description", "default": "Halftone-screened transfers engineered to breathe and flex with the cotton weave without peeling." },
+    { "type": "text", "id": "p4_title", "label": "Feature 4 title", "default": "Made to order and hand-checked" },
+    { "type": "textarea", "id": "p4_desc", "label": "Feature 4 description", "default": "Each garment is printed or stitched only after you order, then inspected for alignment before shipping." }
   ],
   "presets": [{ "name": "Craftsmanship showcase" }]
 }

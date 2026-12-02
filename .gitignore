@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.example
+.hallmark/
 node_modules/
 *.log
 catalog/raw/**/*.jpg

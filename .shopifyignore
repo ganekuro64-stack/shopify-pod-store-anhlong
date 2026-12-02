@@ -2,6 +2,7 @@
 .env.*
 .env.example
 .gitignore
+.hallmark/
 README.md
 preview/
 catalog/

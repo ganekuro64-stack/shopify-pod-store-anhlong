@@ -1,12 +1,13 @@
-<section class="marquee-bar" aria-label="Brand highlights">
+<section class="marquee-bar" aria-label="Studio highlights">
   <div class="marquee-track">
-    {%- assign items = section.settings.items | default: '240 GSM Heavyweight Cotton|25,000+ Stitch Density Embroidery|Crack-Free 300 DPI DTF Prints|Free Tracked Shipping $59+|10,000+ Happy Apparel Lovers' | split: '|' -%}
+    {%- assign items = section.settings.items | default: '240 GSM Heavyweight Cotton|25,000+ Stitch Density Embroidery|Crack-Free 300 DPI DTF Prints|Tracked Worldwide Delivery|Made To Order Studio' | split: '|' -%}
     {%- for i in (1..2) -%}
       {%- for item in items -%}
-        <span class="marquee-item"><span>&#10022;</span> {{ item }}</span>
+        <span class="marquee-item"><span aria-hidden="true">/</span> {{ item }}</span>
       {%- endfor -%}
     {%- endfor -%}
   </div>
+  <button type="button" class="marquee-pause" data-marquee-pause aria-pressed="false">Pause</button>
 </section>
 
 {% schema %}
@@ -17,7 +18,7 @@
       "type": "text",
       "id": "items",
       "label": "Items (separated by |)",
-      "default": "240 GSM Heavyweight Cotton|25,000+ Stitch Density Embroidery|Crack-Free 300 DPI DTF Prints|Free Tracked Shipping $59+|10,000+ Happy Apparel Lovers"
+      "default": "240 GSM Heavyweight Cotton|25,000+ Stitch Density Embroidery|Crack-Free 300 DPI DTF Prints|Tracked Worldwide Delivery|Made To Order Studio"
     }
   ],
   "presets": [{ "name": "Scrolling marquee" }]

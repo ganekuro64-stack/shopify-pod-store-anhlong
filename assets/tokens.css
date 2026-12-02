@@ -1,0 +1,108 @@
+:root {
+  /* Hallmark 4px spacing scale */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  /* Modular type scale (16px base) */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.125rem, 3.2vw + 0.5rem, 3.25rem);
+  --text-display: clamp(2.25rem, 3.6vw + 0.6rem, 3.75rem);
+  --text-section: clamp(1.75rem, 2vw + 0.75rem, 2.5rem);
+  --text-title: clamp(1.0625rem, 0.5vw + 0.875rem, 1.25rem);
+  --text-lead: clamp(1rem, 0.25vw + 0.9rem, 1.125rem);
+
+  /* Motion tokens */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* Layout & z-index scale */
+  --container: 1400px;
+  --gutter: 24px;
+  --gap-columns: 24px;
+  --section-gap-s: 40px;
+  --section-gap: 64px;
+  --section-gap-l: 96px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* OKLCH Warm Linen + Studio Olive + Dried Brick Brand Palette (WCAG AA/AAA) */
+  --color-paper: oklch(96.5% 0.008 85);
+  --color-paper-2: oklch(93.5% 0.011 84);
+  --color-paper-3: oklch(89.5% 0.014 82);
+  --color-surface: oklch(98.2% 0.006 86);
+  --color-ink: oklch(18% 0.010 75);
+  --color-ink-2: oklch(30% 0.010 75);
+  --color-muted: oklch(44% 0.012 75);
+  --color-rule: oklch(84% 0.011 80);
+  --color-rule-2: oklch(68% 0.013 78);
+
+  --color-accent: oklch(42% 0.095 126);
+  --color-accent-hover: oklch(36% 0.095 126);
+  --color-accent-soft: oklch(91% 0.028 126);
+  --color-accent-ink: oklch(97.5% 0.007 88);
+  --color-focus: oklch(46% 0.18 126);
+
+  --color-sale: oklch(48% 0.18 28);
+  --color-sale-end: oklch(44% 0.19 24);
+  --color-sale-ink: oklch(97.5% 0.007 88);
+  --color-blush: oklch(94.5% 0.018 30);
+  --color-blush-border: oklch(84% 0.038 30);
+  --color-star: oklch(64% 0.14 72);
+
+  --color-footer-bg: oklch(17% 0.010 75);
+  --color-footer-ink: oklch(95% 0.008 85);
+  --color-footer-muted: oklch(76% 0.010 80);
+  --color-footer-rule: oklch(28% 0.010 75);
+  --color-backdrop: oklch(14% 0.008 75 / 0.48);
+  --color-shadow: oklch(18% 0.010 75 / 0.08);
+
+  /* Garment swatch tokens */
+  --swatch-cream: oklch(92% 0.018 82);
+  --swatch-olive: oklch(54% 0.055 124);
+  --swatch-charcoal: oklch(35% 0.008 260);
+  --swatch-sand: oklch(82% 0.035 76);
+  --swatch-navy: oklch(36% 0.045 256);
+  --swatch-burgundy: oklch(42% 0.075 16);
+  --swatch-sage: oklch(68% 0.030 140);
+
+  --color-error: oklch(50% 0.18 27);
+  --color-success: oklch(44% 0.11 142);
+
+  /* Bespoke Editorial Typography (2 families, 3 weights: 400, 600, 700) */
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+  --display-weight: 600;
+  --tracking-display: -0.02em;
+
+  /* Consistent Radii */
+  --radius-sm: 4px;
+  --radius-card: 8px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --shadow-card: 0 2px 12px var(--color-shadow);
+}

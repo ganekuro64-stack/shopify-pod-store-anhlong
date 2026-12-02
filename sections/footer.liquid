@@ -2,12 +2,12 @@
   <div class="footer-newsletter">
     <div class="container footer-newsletter__inner">
       <div class="footer-newsletter__text">
-        <h3>{{ section.settings.newsletter_heading | default: 'Subscribe today for 10% off your first drop' }}</h3>
-        <p>{{ section.settings.newsletter_sub | default: 'Early access to limited graphic drops, embroidery releases & seasonal bundles. No spam.' }}</p>
+        <h3>{{ section.settings.newsletter_heading | default: 'Get 10% off your first drop' }}</h3>
+        <p>{{ section.settings.newsletter_sub | default: 'Early notice on limited graphic runs, 3D embroidery releases, and seasonal bundles.' }}</p>
       </div>
       {%- form 'customer', class: 'footer-newsletter__form' -%}
         <input type="hidden" name="contact[tags]" value="newsletter">
-        <input type="email" name="contact[email]" placeholder="Enter your email" required aria-label="Email address">
+        <input type="email" name="contact[email]" placeholder="Your email address" required aria-label="Email address">
         <button type="submit">Subscribe</button>
       {%- endform -%}
     </div>
@@ -17,56 +17,44 @@
     <div class="footer-grid">
       <div class="footer-col">
         <h4>{{ settings.brand_name | default: shop.name }}</h4>
-        <p>{{ section.settings.about_text | default: 'Independent print-on-demand apparel studio specializing in heavyweight 240 GSM graphic tees, vintage-washed hoodies, and high-density 3D embroidery made to order.' }}</p>
+        <p>{{ section.settings.about_text | default: 'Independent print-on-demand apparel studio crafting heavyweight 240 GSM graphic tees, fleece hoodies, and high-density 3D embroidery.' }}</p>
       </div>
 
       <div class="footer-col">
-        <h4>Featured Collections</h4>
+        <h4>Shop</h4>
         <ul>
-          <li><a href="/collections/best-sellers">Best Sellers</a></li>
-          <li><a href="/collections/graphic-tees">Heavyweight Graphic Tees</a></li>
-          <li><a href="/collections/embroidered">3D Embroidered Apparel</a></li>
-          <li><a href="/collections/hoodies">Hoodies &amp; Sweatshirts</a></li>
-          <li><a href="/collections/caps">Embroidered Caps</a></li>
+          <li><a href="/collections/best-sellers">Best sellers</a></li>
+          <li><a href="/collections/graphic-tees">Graphic tees</a></li>
+          <li><a href="/collections/embroidered">3D embroidered</a></li>
+          <li><a href="/collections/hoodies">Hoodies and crewnecks</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Support</h4>
         <ul>
-          <li><a href="/pages/track-order">Track Your Order</a></li>
-          <li><a href="/pages/shipping-policy">Production &amp; Shipping</a></li>
-          <li><a href="/pages/returns">30-Day Easy Exchange</a></li>
-          <li><a href="/pages/size-guide">Size &amp; Fit Guide</a></li>
-          <li><a href="/pages/faq">FAQs</a></li>
+          <li><a href="/pages/track-order">Track your order</a></li>
+          <li><a href="/pages/shipping-policy">Production and shipping</a></li>
+          <li><a href="/pages/returns">30-day easy exchange</a></li>
+          <li><a href="/pages/size-guide">Size and fit guide</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Studio &amp; Craft</h4>
-        <ul>
-          <li><a href="#how-it-works">How It Works</a></li>
-          <li><a href="#quality-proof">DTF vs 3D Embroidery</a></li>
-          <li><a href="/pages/wash-care">Wash &amp; Care Guide</a></li>
-          <li><a href="/pages/contact">Bulk &amp; Custom Orders</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Get In Touch</h4>
-        <p>{{ section.settings.support_email | default: 'support@yourbrand.com' }}<br>Mon–Fri • 9:00 AM – 6:00 PM EST<br>Printed in USA &amp; UK Facilities</p>
+        <h4>Studio</h4>
+        <p>{{ section.settings.support_email | default: 'support@yourbrand.example' }}<br>Mon to Fri, 9:00 AM to 6:00 PM EST<br>Printed in USA and UK facilities</p>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>&copy; {{ 'now' | date: '%Y' }} {{ settings.brand_name | default: shop.name }}. All rights reserved.</span>
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ settings.brand_name | default: shop.name }}.</span>
       <div class="payment-badges">
-        <span class="pay-chip">VISA</span>
-        <span class="pay-chip">MASTERCARD</span>
-        <span class="pay-chip">AMEX</span>
-        <span class="pay-chip">PAYPAL</span>
-        <span class="pay-chip">APPLE PAY</span>
-        <span class="pay-chip">SHOP PAY</span>
+        <span class="pay-chip">Visa</span>
+        <span class="pay-chip">Mastercard</span>
+        <span class="pay-chip">Amex</span>
+        <span class="pay-chip">PayPal</span>
+        <span class="pay-chip">Apple Pay</span>
+        <span class="pay-chip">Shop Pay</span>
       </div>
     </div>
   </div>
@@ -76,30 +64,10 @@
 {
   "name": "Footer",
   "settings": [
-    {
-      "type": "text",
-      "id": "newsletter_heading",
-      "label": "Newsletter heading",
-      "default": "Subscribe today for 10% off your first drop"
-    },
-    {
-      "type": "text",
-      "id": "newsletter_sub",
-      "label": "Newsletter subheading",
-      "default": "Early access to limited graphic drops, embroidery releases & seasonal bundles. No spam."
-    },
-    {
-      "type": "textarea",
-      "id": "about_text",
-      "label": "Brand summary",
-      "default": "Independent print-on-demand apparel studio specializing in heavyweight 240 GSM graphic tees, vintage-washed hoodies, and high-density 3D embroidery made to order."
-    },
-    {
-      "type": "text",
-      "id": "support_email",
-      "label": "Support email",
-      "default": "support@yourbrand.com"
-    }
+    { "type": "text", "id": "newsletter_heading", "label": "Newsletter heading", "default": "Get 10% off your first drop" },
+    { "type": "text", "id": "newsletter_sub", "label": "Newsletter subheading", "default": "Early notice on limited graphic runs, 3D embroidery releases, and seasonal bundles." },
+    { "type": "textarea", "id": "about_text", "label": "Brand summary", "default": "Independent print-on-demand apparel studio crafting heavyweight 240 GSM graphic tees, fleece hoodies, and high-density 3D embroidery." },
+    { "type": "text", "id": "support_email", "label": "Support email", "default": "support@yourbrand.example" }
   ]
 }
 {% endschema %}

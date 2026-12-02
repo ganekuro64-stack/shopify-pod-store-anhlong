@@ -3,13 +3,10 @@
     {%- for block in section.blocks -%}
       <div class="hero-slide{% if forloop.first %} is-active{% endif %}" data-hero-slide {{ block.shopify_attributes }}>
         {%- if block.settings.image != blank -%}
-          {{ block.settings.image | image_url: width: 1800 | image_tag: class: 'hero-slide__bg', loading: 'eager', alt: block.settings.heading }}
+          {{ block.settings.image | image_url: width: 1800 | image_tag: class: 'hero-slide__bg', loading: 'eager', fetchpriority: 'high', alt: block.settings.heading }}
         {%- endif -%}
         <div class="container">
           <div class="hero-slide__content">
-            {%- if block.settings.eyebrow != blank -%}
-              <span class="hero-eyebrow">{{ block.settings.eyebrow }}</span>
-            {%- endif -%}
             <h1 class="hero-title">{{ block.settings.heading }}</h1>
             {%- if block.settings.subheading != blank -%}
               <p class="hero-desc">{{ block.settings.subheading }}</p>
@@ -17,7 +14,7 @@
             <div class="hero-actions">
               {%- if block.settings.cta_label != blank -%}
                 <a href="{{ block.settings.cta_link | default: '/collections/all' }}" class="btn btn-primary btn-pill btn-lg">
-                  {{ block.settings.cta_label }} &rarr;
+                  {{ block.settings.cta_label }}
                 </a>
               {%- endif -%}
               {%- if block.settings.cta2_label != blank -%}
@@ -27,8 +24,8 @@
               {%- endif -%}
             </div>
             {%- if section.settings.show_tier_bar -%}
-              <div class="hero-tier-pill">
-                Buy 2 get <span>15% off</span> &bull; Buy 3 get <span>18% off</span> &bull; Buy 4+ get <span>20% off</span>
+              <div class="hero-tier-note">
+                Buy 2 save <span>15%</span>, buy 3 save <span>18%</span>, buy 4 or more save <span>20%</span>
               </div>
             {%- endif -%}
           </div>
@@ -53,7 +50,7 @@
     {
       "type": "checkbox",
       "id": "show_tier_bar",
-      "label": "Show tiered volume discount pill",
+      "label": "Show tiered volume discount bar",
       "default": true
     }
   ],
@@ -63,12 +60,11 @@
       "name": "Slide",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Background banner image (1600x760 recommended)" },
-        { "type": "text", "id": "eyebrow", "label": "Eyebrow tag", "default": "DROP 01 • PRINT & STITCH STUDIO" },
-        { "type": "text", "id": "heading", "label": "Display heading", "default": "Heavyweight Tees, Beautifully Crafted" },
-        { "type": "textarea", "id": "subheading", "label": "Description", "default": "240 GSM ring-spun cotton graphic tees, fleece hoodies, and 25,000+ stitch 3D embroidery — made to order with zero mass waste." },
-        { "type": "text", "id": "cta_label", "label": "Primary button label", "default": "Shop New Drop" },
+        { "type": "text", "id": "heading", "label": "Display heading", "default": "Heavyweight tees, stitched to order" },
+        { "type": "textarea", "id": "subheading", "label": "Description", "default": "240 GSM combed cotton tees, fleece hoodies, and 3D embroidery printed on demand." },
+        { "type": "text", "id": "cta_label", "label": "Primary button label", "default": "Shop new drop" },
         { "type": "url", "id": "cta_link", "label": "Primary button link" },
-        { "type": "text", "id": "cta2_label", "label": "Secondary button label", "default": "Explore Embroidery" },
+        { "type": "text", "id": "cta2_label", "label": "Secondary button label", "default": "Inspect stitch proof" },
         { "type": "url", "id": "cta2_link", "label": "Secondary button link" }
       ]
     }
@@ -81,11 +77,10 @@
         {
           "type": "slide",
           "settings": {
-            "eyebrow": "3D EMBROIDERY COLLECTION",
-            "heading": "Tactile Threadwork Made To Last",
-            "subheading": "Crisp Madeira thread embroidery on brushed fleece hoodies, crewnecks, and structured caps.",
-            "cta_label": "Shop Embroidered",
-            "cta2_label": "See Stitch Proof"
+            "heading": "Tactile threadwork built to last",
+            "subheading": "Colorfast Madeira embroidery stitched onto washed olive, cream, and charcoal blanks.",
+            "cta_label": "Shop embroidered",
+            "cta2_label": "Browse all"
           }
         }
       ]

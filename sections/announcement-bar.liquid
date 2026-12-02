@@ -12,13 +12,13 @@
       {%- endfor -%}
     {%- else -%}
       <div class="announcement-slide is-active" data-announcement-slide>
-        <strong>10% OFF</strong> with code <strong>{{ settings.promo_code | default: 'FIRST10' }}</strong> + Free Shipping on orders ${{ settings.free_shipping_threshold | default: 59 }}+
+        <strong>10% off</strong> with code <strong>{{ settings.promo_code | default: 'FIRST10' }}</strong> plus free US shipping over ${{ settings.free_shipping_threshold | default: 59 }}
       </div>
       <div class="announcement-slide" data-announcement-slide>
-        <strong>Save More:</strong> {{ settings.bundle_tier_text | default: 'Buy 2 get 15% off • Buy 3 get 18% off • Buy 4+ get 20% off' }}
+        Volume savings: <strong>15% off 2+</strong>, <strong>18% off 3+</strong>, <strong>20% off 4+</strong>
       </div>
       <div class="announcement-slide" data-announcement-slide>
-        Printed &amp; Embroidered to Order • Worldwide Tracked Delivery
+        Printed and 3D embroidered to order with tracked worldwide delivery
       </div>
     {%- endif -%}
 
@@ -40,7 +40,7 @@
           "type": "inline_richtext",
           "id": "text",
           "label": "Message",
-          "default": "<strong>10% OFF</strong> with code <strong>FIRST10</strong> + Free Shipping on orders $59+"
+          "default": "<strong>10% off</strong> with code <strong>FIRST10</strong> plus free US shipping over $59"
         }
       ]
     }
@@ -49,9 +49,9 @@
     {
       "name": "Announcement bar",
       "blocks": [
-        { "type": "message", "settings": { "text": "<strong>10% OFF</strong> with code <strong>FIRST10</strong> + Free Shipping on orders $59+" } },
-        { "type": "message", "settings": { "text": "Save More: <strong>15% Off 2+</strong> | <strong>18% Off 3+</strong> | <strong>20% Off 4+</strong>" } },
-        { "type": "message", "settings": { "text": "Printed &amp; 3D Embroidered to Order • Worldwide Tracked Shipping" } }
+        { "type": "message", "settings": { "text": "<strong>10% off</strong> with code <strong>FIRST10</strong> plus free US shipping over $59" } },
+        { "type": "message", "settings": { "text": "Volume savings: <strong>15% off 2+</strong>, <strong>18% off 3+</strong>, <strong>20% off 4+</strong>" } },
+        { "type": "message", "settings": { "text": "Printed and 3D embroidered to order with tracked worldwide delivery" } }
       ]
     }
   ]

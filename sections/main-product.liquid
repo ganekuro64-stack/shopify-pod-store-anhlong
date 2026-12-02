@@ -8,16 +8,15 @@
 <section class="container">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="{{ routes.root_url }}">Home</a>
-    <span>/</span>
+    <span aria-hidden="true">/</span>
     {%- if collection -%}
       <a href="{{ collection.url }}">{{ collection.title }}</a>
-      <span>/</span>
+      <span aria-hidden="true">/</span>
     {%- endif -%}
     <span>{{ product.title }}</span>
   </nav>
 
   <div class="pdp-grid">
-    <!-- Sticky Gallery with Vertical Thumbnails -->
     <div class="pdp-gallery">
       <div class="pdp-thumbs" role="list">
         {%- for media in product.media -%}
@@ -35,58 +34,56 @@
 
       <div class="pdp-main-media">
         {%- if product.featured_media -%}
-          {{ product.featured_media | image_url: width: 1200 | image_tag: id: 'PdpMainImg', alt: product.title, loading: 'eager' }}
+          {{ product.featured_media | image_url: width: 1200 | image_tag: id: 'PdpMainImg', alt: product.title, loading: 'eager', fetchpriority: 'high' }}
         {%- else -%}
           {{ 'product-1' | placeholder_svg_tag }}
         {%- endif -%}
       </div>
     </div>
 
-    <!-- High-Conversion POD Buy Box -->
     <div class="pdp-buybox">
       <div>
         <h1 class="pdp-title">{{ product.title }}</h1>
-        <div class="pdp-rating-row" style="margin-top:6px;">
-          <div class="stars-row">{%- for i in (1..5) -%}{% render 'icon', name: 'star' %}{%- endfor -%}</div>
-          <strong>4.9</strong>
+        <div class="pdp-rating-row">
+          <div class="stars-row" aria-label="Rated 4.9 out of 5 stars">{%- for i in (1..5) -%}{% render 'icon', name: 'star' %}{%- endfor -%}</div>
+          <strong class="num">4.9</strong>
           <a href="#pdp-reviews">(148 verified reviews)</a>
         </div>
       </div>
 
       <div class="pdp-trust-pills">
-        <span class="trust-pill">&#128230; {{ settings.production_origin_badge | default: 'Printed & Stitched in USA & UK' }}</span>
-        <span class="trust-pill">&#9992; {{ settings.shipping_trust_badge | default: 'Duty Free & Over $59 FREE SHIPPING' }}</span>
+        <span class="trust-pill">{% render 'icon', name: 'box' %}<span>{{ settings.production_origin_badge | default: 'Printed and stitched in the USA and UK' }}</span></span>
+        <span class="trust-pill">{% render 'icon', name: 'truck' %}<span>{{ settings.shipping_trust_badge | default: 'Duty-free delivery, free shipping over $59' }}</span></span>
       </div>
 
       <div class="pdp-price-row">
-        <span class="pdp-price" data-pdp-price>{{ current_variant.price | money }}</span>
+        <span class="pdp-price num" data-pdp-price>{{ current_variant.price | money }}</span>
         {%- if on_sale -%}
-          <span class="pdp-compare">{{ current_variant.compare_at_price | money }}</span>
-          <span class="pdp-save-badge">SAVE {{ save_pct }}%</span>
+          <span class="pdp-compare num">{{ current_variant.compare_at_price | money }}</span>
+          <span class="pdp-save-badge">Save {{ save_pct }}%</span>
         {%- endif -%}
       </div>
 
-      <!-- Tiered Bulk Discount + Coupon Ticket -->
       <div class="pdp-promo-box">
-        &#127873; {{ settings.bundle_tier_text | default: 'Buy 2 get 15% off • Buy 3 get 18% off • Buy 4+ get 20% off' }}
+        {% render 'icon', name: 'spark' %}
+        <span>{{ settings.bundle_tier_text | default: 'Buy 2 save 15%, buy 3 save 18%, buy 4 or more save 20%' }}</span>
       </div>
 
       {%- if settings.promo_code != blank -%}
         <div class="coupon-ticket">
           <div class="coupon-ticket__left">
-            <span>{{ settings.promo_code_label | default: '10% OFF' }}</span>
-            <span>|</span>
-            <span class="coupon-ticket__code">{{ settings.promo_code }}</span>
+            <span>{{ settings.promo_code_label | default: '10% off' }}</span>
+            <span aria-hidden="true">|</span>
+            <code class="coupon-ticket__code">{{ settings.promo_code }}</code>
           </div>
-          <button type="button" class="coupon-copy-btn" data-copy-code="{{ settings.promo_code }}">Copy Code</button>
+          <button type="button" class="coupon-copy-btn" data-copy-code="{{ settings.promo_code }}">Copy code</button>
         </div>
       {%- endif -%}
 
-      <!-- Dynamic Delivery Estimator -->
       <div class="delivery-box">
         <div class="delivery-box__controls">
-          <span>Deliver to:</span>
-          <select class="delivery-select" data-delivery-country aria-label="Destination country">
+          <label for="DeliveryCountry">Deliver to:</label>
+          <select id="DeliveryCountry" class="delivery-select" data-delivery-country>
             <option value="US">United States (US)</option>
             <option value="CA">Canada (CA)</option>
             <option value="UK">United Kingdom (UK)</option>
@@ -94,21 +91,21 @@
             <option value="INT">International</option>
           </select>
           <select class="delivery-select" data-delivery-speed aria-label="Shipping method">
-            <option value="standard">Standard Tracked</option>
-            <option value="express">Express Priority</option>
+            <option value="standard">Standard tracked</option>
+            <option value="express">Express priority</option>
           </select>
         </div>
         <div class="delivery-box__result">
-          Order today and get it by: <span data-delivery-range>calculating...</span>
+          Estimated arrival: <span data-delivery-range>calculating…</span>
         </div>
-        <div class="delivery-box__note">&#9889; Up to 85% of POD orders arrive 2 days earlier than estimated.</div>
+        <div class="delivery-box__note">Most print-on-demand orders dispatch in 2 to 4 business days.</div>
       </div>
 
       <div data-pdp-meta data-title="{{ product.title | escape }}" data-price="{{ current_variant.price }}">
       {%- form 'product', product, id: 'PdpProductForm' -%}
         <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id-input>
 
-        <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="pdp-form-stack">
           {%- for option in product.options_with_values -%}
             {%- assign opt_lower = option.name | downcase -%}
             <div class="option-group" data-option-group="{{ opt_lower }}">
@@ -129,23 +126,20 @@
                 <div class="garment-swatches">
                   {%- for value in option.values -%}
                     {%- assign swatch_color = value | downcase -%}
-                    {%- assign hex = '#E8E2D5' -%}
-                    {%- if swatch_color contains 'black' -%}{%- assign hex = '#1E1E1E' -%}
-                    {%- elsif swatch_color contains 'charcoal' or swatch_color contains 'gray' or swatch_color contains 'grey' -%}{%- assign hex = '#4A4B4D' -%}
-                    {%- elsif swatch_color contains 'olive' or swatch_color contains 'forest' or swatch_color contains 'army' -%}{%- assign hex = '#6E7F56' -%}
-                    {%- elsif swatch_color contains 'sage' -%}{%- assign hex = '#95A792' -%}
-                    {%- elsif swatch_color contains 'navy' or swatch_color contains 'blue' -%}{%- assign hex = '#2D3A52' -%}
-                    {%- elsif swatch_color contains 'burgundy' or swatch_color contains 'maroon' or swatch_color contains 'wine' -%}{%- assign hex = '#6D323A' -%}
-                    {%- elsif swatch_color contains 'sand' or swatch_color contains 'beige' or swatch_color contains 'tan' -%}{%- assign hex = '#D5C3AA' -%}
-                    {%- elsif swatch_color contains 'white' -%}{%- assign hex = '#FAF9F6' -%}
-                    {%- elsif swatch_color contains 'cream' or swatch_color contains 'ivory' or swatch_color contains 'natural' -%}{%- assign hex = '#F0E8D8' -%}
+                    {%- assign swatch_cls = 'card-swatch--cream' -%}
+                    {%- if swatch_color contains 'black' or swatch_color contains 'charcoal' or swatch_color contains 'gray' -%}{%- assign swatch_cls = 'card-swatch--charcoal' -%}
+                    {%- elsif swatch_color contains 'olive' or swatch_color contains 'forest' or swatch_color contains 'army' -%}{%- assign swatch_cls = 'card-swatch--olive' -%}
+                    {%- elsif swatch_color contains 'sage' -%}{%- assign swatch_cls = 'card-swatch--sage' -%}
+                    {%- elsif swatch_color contains 'navy' or swatch_color contains 'blue' -%}{%- assign swatch_cls = 'card-swatch--navy' -%}
+                    {%- elsif swatch_color contains 'burgundy' or swatch_color contains 'maroon' -%}{%- assign swatch_cls = 'card-swatch--burgundy' -%}
+                    {%- elsif swatch_color contains 'sand' or swatch_color contains 'beige' or swatch_color contains 'tan' -%}{%- assign swatch_cls = 'card-swatch--sand' -%}
                     {%- endif -%}
                     <button
                       type="button"
                       class="garment-swatch{% if option.selected_value == value %} is-active{% endif %}"
                       data-option-btn="{{ value | escape }}"
                     >
-                      <span class="garment-swatch__chip" style="background:{{ hex }};"></span>
+                      <span class="garment-swatch__chip {{ swatch_cls }}"></span>
                       <span class="garment-swatch__name">{{ value }}</span>
                     </button>
                   {%- endfor -%}
@@ -167,39 +161,40 @@
           {%- if section.settings.enable_personalization -%}
             <div class="pod-personalize">
               <div class="pod-personalize__title">
-                <span>Add Custom Sleeve / Chest Text (Optional)</span>
-                <span style="font-size:11.5px;color:var(--olive-dark);">Free</span>
+                <label for="CustomTextProp">Add custom sleeve or chest text (optional)</label>
+                <span class="pod-personalize__badge">Included free</span>
               </div>
               <input
+                id="CustomTextProp"
                 type="text"
                 name="properties[Custom Text]"
                 class="pod-input"
                 maxlength="24"
-                placeholder="e.g. EST. 2026 or initials (leave blank for standard design)"
+                placeholder="Example: EST. 2026 or initials"
               >
             </div>
           {%- endif -%}
 
           <div class="qty-row">
-            <span style="font-size:13px;font-weight:600;">{{ 'products.product.quantity' | t }}:</span>
+            <label for="PdpQty" style="font-size:var(--text-sm);font-weight:600;">{{ 'products.product.quantity' | t }}:</label>
             <div class="qty-stepper" data-qty-stepper>
               <button type="button" data-qty-minus aria-label="Decrease quantity">&minus;</button>
-              <input type="number" name="quantity" value="1" min="1" max="99" aria-label="Quantity">
+              <input id="PdpQty" type="number" name="quantity" value="1" min="1" max="99">
               <button type="button" data-qty-plus aria-label="Increase quantity">+</button>
             </div>
           </div>
 
           <div class="pdp-usp-list">
-            <div class="pdp-usp-item">{% render 'icon', name: 'check' %}<span>240 GSM Combed Ring-Spun Cotton</span></div>
-            <div class="pdp-usp-item">{% render 'icon', name: 'check' %}<span>300 DPI Crack-Free DTF / 3D Stitch</span></div>
-            <div class="pdp-usp-item">{% render 'icon', name: 'check' %}<span>Pre-Shrunk &amp; Enzyme-Washed</span></div>
-            <div class="pdp-usp-item">{% render 'icon', name: 'check' %}<span>30-Day Hassle-Free Size Exchange</span></div>
+            <div class="pdp-usp-item">{% render 'icon', name: 'check' %}<span>240 GSM ring-spun cotton</span></div>
+            <div class="pdp-usp-item">{% render 'icon', name: 'check' %}<span>300 DPI DTF or 3D stitch</span></div>
+            <div class="pdp-usp-item">{% render 'icon', name: 'check' %}<span>Pre-shrunk and enzyme-washed</span></div>
+            <div class="pdp-usp-item">{% render 'icon', name: 'check' %}<span>30-day easy size exchange</span></div>
           </div>
 
           <div class="pdp-cta-stack" data-pdp-cta>
             <button type="submit" class="btn btn-outline btn-lg btn-full" {% unless current_variant.available %}disabled{% endunless %}>
               {%- if current_variant.available -%}
-                {{ 'products.product.add_to_cart' | t }} &mdash; <span data-pdp-price>{{ current_variant.price | money }}</span>
+                {{ 'products.product.add_to_cart' | t }} (<span data-pdp-price>{{ current_variant.price | money }}</span>)
               {%- else -%}
                 {{ 'products.product.sold_out' | t }}
               {%- endif -%}
@@ -211,61 +206,59 @@
       </div>
 
       <div class="safe-checkout">
-        <div class="safe-checkout__label">&#128274; Guaranteed Safe &amp; Encrypted Checkout</div>
+        <div class="safe-checkout__label">{% render 'icon', name: 'lock' %}<span>Encrypted checkout</span></div>
         <div class="payment-badges">
-          <span class="pay-chip">VISA</span>
-          <span class="pay-chip">MASTERCARD</span>
-          <span class="pay-chip">AMEX</span>
-          <span class="pay-chip">PAYPAL</span>
-          <span class="pay-chip">APPLE PAY</span>
-          <span class="pay-chip">GOOGLE PAY</span>
-          <span class="pay-chip">SHOP PAY</span>
+          <span class="pay-chip">Visa</span>
+          <span class="pay-chip">Mastercard</span>
+          <span class="pay-chip">Amex</span>
+          <span class="pay-chip">PayPal</span>
+          <span class="pay-chip">Apple Pay</span>
+          <span class="pay-chip">Shop Pay</span>
         </div>
       </div>
 
-      <!-- 4 Collapsible Information Accordions -->
       <div class="pdp-accordions">
         <div class="accordion-item is-open">
           <button type="button" class="accordion-trigger" data-accordion-trigger>
-            <span>Fabric &amp; Print Craft Details</span>
+            <span>Fabric and craft details</span>
             {% render 'icon', name: 'chevron-down' %}
           </button>
           <div class="accordion-body">
             {%- if product.description != blank -%}
               {{ product.description }}
             {%- else -%}
-              <p>Cut from heavyweight 240 GSM 100% combed ring-spun cotton with a structured collar rib that stays flat. Available in high-opacity 300 DPI DTF graphic print or dense 3D Madeira thread embroidery.</p>
+              <p>Cut from heavyweight 240 GSM 100% combed ring-spun cotton with a thick ribbed collar. Available in 300 DPI DTF print or dense Madeira thread embroidery.</p>
             {%- endif -%}
           </div>
         </div>
 
         <div class="accordion-item">
           <button type="button" class="accordion-trigger" data-accordion-trigger>
-            <span>Production &amp; Shipping Timeline</span>
+            <span>Production and shipping</span>
             {% render 'icon', name: 'chevron-down' %}
           </button>
           <div class="accordion-body">
-            <p>Each piece is printed or embroidered to order in our USA &amp; UK partner studios within <strong>2–4 business days</strong>. Standard tracked delivery takes 4–7 business days (Free on orders over ${{ settings.free_shipping_threshold | default: 59 }}).</p>
+            <p>Each piece is made to order in our USA and UK studios within 2 to 4 business days. Standard tracked shipping takes 4 to 7 business days.</p>
           </div>
         </div>
 
         <div class="accordion-item">
           <button type="button" class="accordion-trigger" data-accordion-trigger>
-            <span>30-Day Peace-of-Mind Guarantee</span>
+            <span>30-day exchange guarantee</span>
             {% render 'icon', name: 'chevron-down' %}
           </button>
           <div class="accordion-body">
-            <p>If your shirt arrives with any print/stitch flaw or you need a different size, contact us within 30 days for a free replacement or fast exchange.</p>
+            <p>If your garment arrives with any defect or sizing mismatch, reach out within 30 days for a free replacement or exchange.</p>
           </div>
         </div>
 
         <div class="accordion-item">
           <button type="button" class="accordion-trigger" data-accordion-trigger>
-            <span>Wash &amp; Care Instructions</span>
+            <span>Wash and care</span>
             {% render 'icon', name: 'chevron-down' %}
           </button>
           <div class="accordion-body">
-            <p>Turn inside-out before washing cold (30&deg;C) with mild detergent. Hang dry or tumble dry low. Do not iron directly over graphic print or 3D embroidery.</p>
+            <p>Machine wash cold inside-out with mild detergent. Hang dry or tumble dry low. Do not iron directly over the graphic or embroidery.</p>
           </div>
         </div>
       </div>
@@ -273,13 +266,12 @@
   </div>
 </section>
 
-<!-- Mobile Sticky Add-to-Cart Bar -->
 <div class="sticky-atc" data-sticky-atc>
   <div class="sticky-atc__info">
     <span class="sticky-atc__title">{{ product.title }}</span>
-    <span class="sticky-atc__price" data-pdp-price>{{ current_variant.price | money }}</span>
+    <span class="sticky-atc__price num" data-pdp-price>{{ current_variant.price | money }}</span>
   </div>
-  <button type="button" class="btn btn-primary" style="min-height:42px;padding:0 20px;" data-sticky-atc-btn>Add to Cart</button>
+  <button type="button" class="btn btn-primary btn-sm" data-sticky-atc-btn>Add to cart</button>
 </div>
 
 <script type="application/json" data-product-variants-json>
