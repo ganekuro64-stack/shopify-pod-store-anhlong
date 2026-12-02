@@ -51,7 +51,9 @@
     </div>
 
     <div class="footer-bottom">
-      <span>&copy; {{ 'now' | date: '%Y' }} {{ settings.brand_name | default: 'customdear' }}.</span>
+      {%- assign f_brand = settings.brand_name | strip -%}
+      {%- if f_brand == blank or f_brand == 'LOOM & INK' or f_brand == 'Loom & Ink' -%}{%- assign f_brand = 'customdear' -%}{%- endif -%}
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ f_brand }}.</span>
       <div class="payment-badges">
         <span class="pay-chip">Visa</span>
         <span class="pay-chip">Mastercard</span>

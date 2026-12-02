@@ -68,7 +68,9 @@
 <div class="drawer-backdrop" data-drawer-backdrop></div>
 <aside class="mobile-drawer" data-mobile-drawer aria-label="Mobile navigation">
   <div class="mobile-drawer__head">
-    <strong>{{ settings.brand_name | default: 'customdear' }}</strong>
+    {%- assign h_brand = settings.brand_name | strip -%}
+    {%- if h_brand == blank or h_brand == 'LOOM & INK' or h_brand == 'Loom & Ink' -%}{%- assign h_brand = 'customdear' -%}{%- endif -%}
+    <strong>{{ h_brand }}</strong>
     <button type="button" class="icon-btn" data-close-drawer aria-label="{{ 'general.accessibility.close' | t }}">
       {% render 'icon', name: 'close' %}
     </button>

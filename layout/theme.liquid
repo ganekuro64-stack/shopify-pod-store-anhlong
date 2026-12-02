@@ -15,10 +15,17 @@
     <link rel="apple-touch-icon" href="{{ 'apple-touch-icon.png' | asset_url }}">
   {%- endif -%}
 
-  {%- assign brand_name = settings.brand_name | default: 'customdear' -%}
+  {%- assign brand_name = settings.brand_name | strip -%}
+  {%- if brand_name == blank or brand_name == 'LOOM & INK' or brand_name == 'Loom & Ink' -%}
+    {%- assign brand_name = 'customdear' -%}
+  {%- endif -%}
+  {%- assign brand_tagline = settings.brand_tagline | strip -%}
+  {%- if brand_tagline == blank or brand_tagline == 'Heavyweight Graphic Tees, Hoodies and 3D Embroidered Apparel' -%}
+    {%- assign brand_tagline = 'Custom Pet Portrait Apparel & 3D Embroidery' -%}
+  {%- endif -%}
   <title>
     {%- if template.name == 'index' -%}
-      {{ brand_name }}: {{ settings.brand_tagline | default: 'Heavyweight Graphic Tees, Hoodies and 3D Embroidered Apparel' }}
+      {{ brand_name }}: {{ brand_tagline }}
     {%- else -%}
       {{ page_title }}
       {%- if current_tags %}, {{ current_tags | join: ', ' }}{% endif -%}
@@ -27,7 +34,7 @@
     {%- endif -%}
   </title>
 
-  <meta name="description" content="{{ page_description | default: settings.brand_tagline | default: 'Heavyweight 240 GSM ring-spun cotton graphic tees, fleece hoodies, and high-density 3D embroidered apparel printed to order.' | escape }}">
+  <meta name="description" content="{{ page_description | default: brand_tagline | escape }}">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

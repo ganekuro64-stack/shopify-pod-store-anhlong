@@ -20,7 +20,7 @@
         "type": "text",
         "id": "brand_tagline",
         "label": "Brand tagline",
-        "default": "Custom Graphic Tees, Heavyweight Hoodies & 3D Embroidered Apparel"
+        "default": "Custom Pet Portrait Apparel & 3D Embroidery"
       },
       {
         "type": "image_picker",

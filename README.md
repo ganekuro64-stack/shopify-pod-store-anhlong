@@ -1,4 +1,4 @@
-# LOOM & INK — Shopify OS 2.0 POD Apparel Theme & Publisher Kit
+# customdear — Shopify OS 2.0 POD Apparel Theme & Publisher Kit
 
 Shopify Online Store 2.0 Theme cho store **Print-on-Demand (POD)** bán áo Graphic Tees, Heavyweight Hoodies, Sweatshirts và 3D Embroidery — đặt chuẩn cấu trúc Shopify ngay tại thư mục gốc để hỗ trợ **Connect from GitHub** trực tiếp trên Shopify Admin.
 
