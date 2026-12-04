@@ -23,7 +23,7 @@
         {%- if section.settings.image != blank -%}
           {{ section.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: section.settings.heading }}
         {%- else -%}
-          {{ 'product-2' | placeholder_svg_tag }}
+          <img src="{{ 'plc-stitch-after.jpg' | asset_url }}" loading="lazy" alt="{{ section.settings.heading | escape }}">
         {%- endif -%}
       </div>
 
