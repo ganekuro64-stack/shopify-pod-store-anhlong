@@ -291,9 +291,15 @@
 
   /* ---------- PDP Gallery, Full Multi-Option Variant Sync, Coupon & Delivery ---------- */
   const mainImg = document.querySelector('[data-pdp-main-img], #PdpMainImg');
+  const setMainImg = (url) => {
+    if (!mainImg || !url) return;
+    mainImg.removeAttribute('srcset');
+    mainImg.removeAttribute('sizes');
+    mainImg.src = url;
+  };
   document.querySelectorAll('[data-pdp-thumb]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (mainImg && btn.dataset.src) mainImg.src = btn.dataset.src;
+      setMainImg(btn.dataset.src);
       document.querySelectorAll('[data-pdp-thumb]').forEach((t) => t.classList.toggle('is-active', t === btn));
     });
   });
@@ -307,7 +313,7 @@
       btn.addEventListener('click', () => {
         btns.forEach((b) => b.classList.toggle('is-active', b === btn));
         if (labelOut) labelOut.textContent = btn.dataset.optionBtn;
-        if (btn.dataset.img && mainImg) mainImg.src = btn.dataset.img;
+        if (btn.dataset.img) setMainImg(btn.dataset.img);
         if (btn.dataset.price) {
           document.querySelectorAll('[data-pdp-price]').forEach((p) => (p.textContent = `$${btn.dataset.price}`));
           const submitLbl = document.querySelector('[data-pdp-submit-label]');
@@ -365,7 +371,7 @@
       if (submitBtn) submitBtn.disabled = !match.available;
       if (submitLbl) submitLbl.textContent = match.available ? `Add to cart (${priceStr})` : 'Sold out';
 
-      if (match.featured_image?.src && mainImg) mainImg.src = match.featured_image.src;
+      if (match.featured_image?.src) setMainImg(match.featured_image.src);
 
       if (window.history?.replaceState && !cfg.previewMode) {
         const url = new URL(window.location.href);
