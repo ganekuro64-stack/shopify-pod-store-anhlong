@@ -192,8 +192,10 @@
 
             {%- assign initial_style = 'sweatshirt' -%}
             {%- assign title_l = product.title | downcase -%}
-            {%- if title_l contains 'hoodie' and title_l contains 'sweatshirt' == false -%}
-              {%- assign initial_style = 'hoodie' -%}
+            {%- if title_l contains 'hoodie' -%}
+              {%- unless title_l contains 'sweatshirt' -%}
+                {%- assign initial_style = 'hoodie' -%}
+              {%- endunless -%}
             {%- elsif title_l contains 't-shirt' or title_l contains 'tee' -%}
               {%- assign initial_style = 'tshirt' -%}
             {%- endif -%}
