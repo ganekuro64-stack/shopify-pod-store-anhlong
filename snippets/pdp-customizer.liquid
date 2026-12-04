@@ -1,0 +1,149 @@
+{%- assign sw_colors = 'Army Green|plc-sw-army-green.jpg,Black|plc-sw-black.jpg,Burgundy|plc-sw-burgundy.jpg,Cream|plc-sw-cream.jpg,Forest Green|plc-sw-forest-green.jpg,Gray|plc-sw-gray.jpg,Light Blue|plc-sw-light-blue.png,Light Pink|plc-sw-light-pink.jpg,Navy|plc-sw-navy.jpg,Royal|plc-sw-royal.jpg,Sand|plc-sw-sand.jpg,White|plc-sw-white.jpg,Aqua|plc-sw-aqua.jpg,Bright Pink|plc-sw-bright-pink.png,Dark Purple|plc-sw-dark-purple.png,Gold|plc-sw-gold.jpg,Kelly Green|plc-sw-kelly-green.png,Old Gold|plc-sw-old-gold.jpg,Orange|plc-sw-orange.png,Red|plc-sw-red.jpg,Dark Gray|plc-sw-dark-gray.jpg' | split: ',' -%}
+{%- assign hd_colors = 'Army Green|plc-hd-army-green.jpg,Black|plc-hd-black.jpg,Burgundy|plc-hd-burgundy.jpg,Cream|plc-hd-cream.jpg,Forest Green|plc-hd-forest-green.jpg,Gray|plc-hd-gray.jpg,Light Blue|plc-hd-light-blue.jpg,Light Pink|plc-hd-light-pink.jpg,Navy|plc-hd-navy.jpg,Royal|plc-hd-royal.jpg,Sand|plc-hd-sand.jpg,White|plc-hd-white.jpg,Aqua|plc-hd-aqua.jpg,Bright Pink|plc-hd-bright-pink.jpg,Dark Purple|plc-hd-dark-purple.png,Gold|plc-hd-gold.jpg,Kelly Green|plc-hd-kelly-green.jpg,Old Gold|plc-hd-old-gold.jpg,Orange|plc-hd-orange.jpg,Red|plc-hd-red.jpg,Dark Gray|plc-hd-dark-gray.jpg' | split: ',' -%}
+{%- assign ts_colors = 'Army Green|plc-ts-army-green.jpg,Black|plc-ts-black.jpg,Burgundy|plc-ts-burgundy.jpg,Cream|plc-ts-cream.jpg,Dark Grey|plc-ts-dark-grey.jpg,Dark Purple|plc-ts-dark-purple.jpg,Forest Green|plc-ts-forest-green.jpg,Gray|plc-ts-gray.jpg,Light Blue|plc-ts-light-blue.jpg,Light Pink|plc-ts-light-pink.jpg,Mineral Blue|plc-ts-mineral-blue.png,Navy|plc-ts-navy.jpg,Sand|plc-ts-sand.jpg,White|plc-ts-white.jpg' | split: ',' -%}
+{%- assign sleeve_icons = "2 Hearts|plc-slv-2-hearts.png,2 Paws|plc-slv-2-paws.png,Black Ribbon Heart|plc-slv-black-ribbon-heart.png,Cat's paw heart|plc-slv-cat-s-paw-heart.png,Dark Pink Heart|plc-slv-dark-pink-heart.png,Heart and Paw Prints Outlined in Brown|plc-slv-heart-and-paw-prints-outlined-in-brown.png,Infinite love|plc-slv-infinite-love.png,Love Gesture|plc-slv-love-gesture.png,Love Paw Prints|plc-slv-love-paw-prints.png,Red Paw With Wings|plc-slv-red-paw-with-wings.png,No. Thanks|plc-slv-no-thanks.jpg" | split: ',' -%}
+
+{%- assign initial_style = 'sweatshirt' -%}
+{%- assign title_l = product.title | downcase -%}
+{%- if title_l contains 'hoodie' and title_l contains 'sweatshirt' == false -%}
+  {%- assign initial_style = 'hoodie' -%}
+{%- elsif title_l contains 't-shirt' or title_l contains 'tee' -%}
+  {%- assign initial_style = 'tshirt' -%}
+{%- endif -%}
+
+<div class="pod-personalize" data-customizer-root data-initial-style="{{ initial_style }}">
+  <div class="pod-personalize__title">
+    <span>Personalize your piece</span>
+    <span class="pod-personalize__badge">Free artist proof</span>
+  </div>
+
+  {%- comment -%} Garment Color Photo Grids (Sweatshirt 21 / Hoodie 21 / T-shirt 14) {%- endcomment -%}
+  <div class="vango-field" data-garment-color-root>
+    <div class="vango-field__head">
+      <span data-garment-color-heading>Choose Sweatshirt Color <span class="vango-req">*</span></span>
+      <span class="vango-field__val" data-garment-color-selected>Army Green</span>
+    </div>
+    <input type="hidden" name="properties[Garment Color]" value="Army Green" data-garment-color-input>
+
+    <div class="vango-grid vango-grid--7" data-garment-grid="sweatshirt">
+      {%- for entry in sw_colors -%}
+        {%- assign parts = entry | split: '|' -%}
+        <button type="button" class="vango-choice vango-choice--garment{% if forloop.first %} is-active{% endif %}" data-garment-choice="{{ parts[0] | escape }}" aria-label="{{ parts[0] | escape }}">
+          <img src="{{ parts[1] | asset_url }}" alt="{{ parts[0] | escape }}" loading="lazy" width="68" height="68">
+          <span class="vango-choice__label">{{ parts[0] }}</span>
+        </button>
+      {%- endfor -%}
+    </div>
+
+    <div class="vango-grid vango-grid--7" data-garment-grid="hoodie" hidden>
+      {%- for entry in hd_colors -%}
+        {%- assign parts = entry | split: '|' -%}
+        <button type="button" class="vango-choice vango-choice--garment{% if forloop.first %} is-active{% endif %}" data-garment-choice="{{ parts[0] | escape }}" aria-label="{{ parts[0] | escape }}">
+          <img src="{{ parts[1] | asset_url }}" alt="{{ parts[0] | escape }}" loading="lazy" width="68" height="68">
+          <span class="vango-choice__label">{{ parts[0] }}</span>
+        </button>
+      {%- endfor -%}
+    </div>
+
+    <div class="vango-grid vango-grid--7" data-garment-grid="tshirt" hidden>
+      {%- for entry in ts_colors -%}
+        {%- assign parts = entry | split: '|' -%}
+        <button type="button" class="vango-choice vango-choice--garment{% if forloop.first %} is-active{% endif %}" data-garment-choice="{{ parts[0] | escape }}" aria-label="{{ parts[0] | escape }}">
+          <img src="{{ parts[1] | asset_url }}" alt="{{ parts[0] | escape }}" loading="lazy" width="68" height="68">
+          <span class="vango-choice__label">{{ parts[0] }}</span>
+        </button>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- comment -%} Number of Pet(s) 1 | 2 | 3 {%- endcomment -%}
+  <div class="vango-field" data-pet-count-field>
+    <div class="vango-field__head">
+      <span>Number of Pet(s) <span class="vango-req">*</span> <span class="vango-fee" data-pet-count-note>(+$4.99 per extra pet)</span></span>
+      <span class="vango-field__val" data-pet-count-val>1</span>
+    </div>
+    <input type="hidden" name="properties[Number of Pets]" value="1" data-pet-count-input>
+    <div class="pet-count-pills">
+      <button type="button" class="pet-count-pill is-active" data-pet-count="1">1</button>
+      <button type="button" class="pet-count-pill" data-pet-count="2">2</button>
+      <button type="button" class="pet-count-pill" data-pet-count="3">3</button>
+    </div>
+  </div>
+
+  {%- comment -%} Pet Name(s) for Varsity Lettering {%- endcomment -%}
+  <div class="pod-field">
+    <label for="PetNameProp">Pet Name(s) for Varsity Lettering <span class="vango-req">*</span></label>
+    <div class="pod-input-wrap">
+      <input id="PetNameProp" type="text" name="properties[Pet Name(s)]" class="pod-input pod-input--counted" maxlength="500" placeholder="Buddy &amp; Jet" data-char-input="500">
+      <span class="pod-char-count" data-char-count>0/500</span>
+    </div>
+    <p class="pod-helper">Enter your pet's name. For 2 pets, enter both names with "&amp;". Example: Buddy &amp; Jet.</p>
+  </div>
+
+  {%- comment -%} Upload Your Pet Photo #1, #2, #3 {%- endcomment -%}
+  {%- for idx in (1..3) -%}
+    <div class="pod-upload-slot" data-pet-upload-slot="{{ idx }}"{% if idx > 1 %} hidden{% endif %}>
+      <div class="vango-field__head">
+        <span>Upload Your Pet Photo #{{ idx }} <span class="vango-req">*</span></span>
+      </div>
+      <label class="pod-upload" for="PetPhotoInput{{ idx }}">
+        <span class="pod-upload__preview" data-pet-photo-preview>
+          {% render 'icon', name: 'spark' %}
+        </span>
+        <span class="pod-upload__text">
+          <span class="pod-upload__title">Choose your photo</span>
+          <span class="pod-upload__meta" data-pet-photo-name>JPG/JPEG, PNG, WEBP or HEIC - Up to 30 MB per image</span>
+        </span>
+        <input id="PetPhotoInput{{ idx }}" type="file" name="properties[Pet Photo #{{ idx }}]" accept="image/*" class="visually-hidden" data-pet-photo-input>
+      </label>
+      <p class="pod-helper">*Please upload clear images for the best embroidery results. Blurry photos might affect the final quality of the design.</p>
+    </div>
+  {%- endfor -%}
+
+  {%- comment -%} 3 Thread Color Swatch Grids {%- endcomment -%}
+  {% render 'thread-swatches', field_id: 'thread-inside', label: 'Choose Pet Name Thread Color(inside)', required: true, prop_name: 'Thread Color (Inside)', default_val: 'Black' %}
+  {% render 'thread-swatches', field_id: 'thread-outline', label: 'Choose Pet Name Thread Color(outline)', required: true, prop_name: 'Thread Color (Outline)', default_val: 'White' %}
+  {% render 'thread-swatches', field_id: 'thread-optional', label: 'Choose Thread Color(Optional)', required: false, prop_name: 'Thread Color (Optional)', default_val: 'Black' %}
+  <p class="pod-helper">*This thread color will be applied to: EST. + Year and Sleeve Embroidery (if selected).</p>
+
+  {%- comment -%} Sleeve Icon (Optional) {%- endcomment -%}
+  <div class="vango-field" data-swatch-field="sleeve-icon">
+    <div class="vango-field__head">
+      <span>Choose Sleeve Icon(Optional)</span>
+      <span class="vango-field__val" data-swatch-selected>No. Thanks</span>
+    </div>
+    <input type="hidden" name="properties[Sleeve Icon]" value="No. Thanks" data-swatch-input>
+    <div class="vango-grid vango-grid--7">
+      {%- for entry in sleeve_icons -%}
+        {%- assign parts = entry | split: '|' -%}
+        <button
+          type="button"
+          class="vango-choice vango-choice--icon{% if parts[0] == 'No. Thanks' %} is-active{% endif %}"
+          data-swatch-choice="{{ parts[0] | escape }}"
+          aria-label="{{ parts[0] | escape }}"
+        >
+          <img src="{{ parts[1] | asset_url }}" alt="{{ parts[0] | escape }}" loading="lazy" width="52" height="52">
+        </button>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- comment -%} EST Year & Custom Sleeve Text {%- endcomment -%}
+  <div class="pod-fields-row">
+    <div class="pod-field">
+      <label for="EstYearProp">Enter EST Year (Optional)</label>
+      <div class="pod-input-wrap">
+        <input id="EstYearProp" type="text" name="properties[EST. Year]" class="pod-input pod-input--counted" maxlength="4" placeholder="eg 2025" data-char-input="4">
+        <span class="pod-char-count" data-char-count>0/4</span>
+      </div>
+    </div>
+    <div class="pod-field">
+      <label for="CustomTextProp">Custom Sleeve Text(Optional)</label>
+      <div class="pod-input-wrap">
+        <input id="CustomTextProp" type="text" name="properties[Custom Sleeve Text]" class="pod-input pod-input--counted" maxlength="20" placeholder="Short name or word" data-char-input="20">
+        <span class="pod-char-count" data-char-count>0/20</span>
+      </div>
+      <p class="pod-helper">*Add a short name, word. Max 20 characters.</p>
+    </div>
+  </div>
+</div>

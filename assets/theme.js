@@ -176,22 +176,118 @@
     slider.addEventListener('pointercancel', () => (dragging = false));
   });
 
-  /* ---------- Pet Photo Upload Live Thumbnail Preview ---------- */
-  const petPhotoInput = document.querySelector('[data-pet-photo-input]');
-  const petPhotoPreview = document.querySelector('[data-pet-photo-preview]');
-  const petPhotoName = document.querySelector('[data-pet-photo-name]');
-  petPhotoInput?.addEventListener('change', () => {
-    const file = petPhotoInput.files?.[0];
-    if (!file) return;
-    if (petPhotoName) petPhotoName.textContent = file.name;
-    if (petPhotoPreview && file.type.startsWith('image/')) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        petPhotoPreview.innerHTML = `<img src="${reader.result}" alt="Selected pet photo">`;
-      };
-      reader.readAsDataURL(file);
-    }
+  /* ---------- Pet Photo Upload Live Thumbnail Preview (1-3 Slots) ---------- */
+  document.querySelectorAll('[data-pet-photo-input]').forEach((inp) => {
+    const slot = inp.closest('.pod-upload') || inp.closest('[data-pet-upload-slot]') || document;
+    const preview = slot.querySelector('[data-pet-photo-preview]');
+    const nameOut = slot.querySelector('[data-pet-photo-name]');
+    inp.addEventListener('change', () => {
+      const file = inp.files?.[0];
+      if (!file) return;
+      if (nameOut) nameOut.textContent = file.name;
+      if (preview && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          preview.innerHTML = `<img src="${reader.result}" alt="Selected pet photo">`;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
   });
+
+  /* ---------- Full PDP Customizer (Garment Color Grid, Pet Count, Thread Spools, Sleeve Icons) ---------- */
+  const customizerRoot = document.querySelector('[data-customizer-root]');
+  if (customizerRoot) {
+    const garmentHeading = customizerRoot.querySelector('[data-garment-color-heading]');
+    const garmentValOut = customizerRoot.querySelector('[data-garment-color-selected]');
+    const garmentInput = customizerRoot.querySelector('[data-garment-color-input]');
+    const garmentGrids = [...customizerRoot.querySelectorAll('[data-garment-grid]')];
+
+    const setGarmentStyle = (rawStyle) => {
+      const s = String(rawStyle || '').toLowerCase();
+      let key = customizerRoot.dataset.initialStyle || 'sweatshirt';
+      let label = 'Choose Sweatshirt Color';
+      if (s.includes('hoodie')) {
+        key = 'hoodie';
+        label = 'Choose Hoodie Color';
+      } else if (s.includes('t-shirt') || s.includes('tee') || s.includes('shirt')) {
+        key = 'tshirt';
+        label = 'Choose T-shirt Color';
+      } else if (s.includes('sweatshirt') || s.includes('crewneck')) {
+        key = 'sweatshirt';
+        label = 'Choose Sweatshirt Color';
+      } else if (key === 'hoodie') {
+        label = 'Choose Hoodie Color';
+      } else if (key === 'tshirt') {
+        label = 'Choose T-shirt Color';
+      }
+      if (garmentHeading) garmentHeading.innerHTML = `${label} <span class="vango-req">*</span>`;
+      garmentGrids.forEach((g) => {
+        g.hidden = g.dataset.garmentGrid !== key;
+      });
+    };
+
+    const activeStyleBtn = document.querySelector('[data-option-group="style"] [data-option-btn].is-active');
+    setGarmentStyle(activeStyleBtn?.dataset.optionBtn || customizerRoot.dataset.initialStyle);
+
+    document.querySelectorAll('[data-option-group="style"] [data-option-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => setGarmentStyle(btn.dataset.optionBtn));
+    });
+
+    garmentGrids.forEach((grid) => {
+      grid.querySelectorAll('[data-garment-choice]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const chosen = btn.dataset.garmentChoice;
+          grid.querySelectorAll('[data-garment-choice]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          if (garmentValOut) garmentValOut.textContent = chosen;
+          if (garmentInput) garmentInput.value = chosen;
+          const colorBtn = [...document.querySelectorAll('[data-option-group="color"] [data-option-btn]')].find(
+            (b) => b.dataset.optionBtn.toLowerCase() === chosen.toLowerCase()
+          );
+          colorBtn?.click();
+        });
+      });
+    });
+
+    const petCountInput = customizerRoot.querySelector('[data-pet-count-input]');
+    const petCountVal = customizerRoot.querySelector('[data-pet-count-val]');
+    const uploadSlots = [...customizerRoot.querySelectorAll('[data-pet-upload-slot]')];
+    customizerRoot.querySelectorAll('[data-pet-count]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cnt = Number(btn.dataset.petCount || 1);
+        customizerRoot.querySelectorAll('[data-pet-count]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        if (petCountInput) petCountInput.value = String(cnt);
+        if (petCountVal) petCountVal.textContent = String(cnt);
+        uploadSlots.forEach((slot) => {
+          slot.hidden = Number(slot.dataset.petUploadSlot) > cnt;
+        });
+      });
+    });
+
+    customizerRoot.querySelectorAll('[data-swatch-field]').forEach((field) => {
+      const inp = field.querySelector('[data-swatch-input]');
+      const valOut = field.querySelector('[data-swatch-selected]');
+      const btns = [...field.querySelectorAll('[data-swatch-choice]')];
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.swatchChoice;
+          btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          if (inp) inp.value = val;
+          if (valOut) valOut.textContent = val;
+        });
+      });
+    });
+
+    customizerRoot.querySelectorAll('[data-char-input]').forEach((inp) => {
+      const max = inp.dataset.charInput || inp.getAttribute('maxlength') || '';
+      const counter = inp.closest('.pod-input-wrap')?.querySelector('[data-char-count]');
+      const update = () => {
+        if (counter) counter.textContent = `${inp.value.length}/${max}`;
+      };
+      inp.addEventListener('input', update);
+      update();
+    });
+  }
 
   /* ---------- PDP Gallery, Full Multi-Option Variant Sync, Coupon & Delivery ---------- */
   const mainImg = document.querySelector('[data-pdp-main-img], #PdpMainImg');
@@ -498,12 +594,11 @@
 
     let r;
     if (formEl) {
-      // FormData preserves multipart file uploads (properties[Pet Photo]) + all line item properties natively in Shopify!
+      // FormData preserves multipart file uploads + all customizer line item properties natively in Shopify
       const fd = new FormData(formEl);
-      // Drop empty file input so Shopify doesn't store an empty filename
-      if (petPhotoInput && (!petPhotoInput.files || !petPhotoInput.files.length)) {
-        fd.delete('properties[Pet Photo]');
-      }
+      formEl.querySelectorAll('[data-pet-photo-input]').forEach((inp) => {
+        if (!inp.files || !inp.files.length) fd.delete(inp.name);
+      });
       r = await fetch(`${cfg.routes.cart_add_url}.js`, { method: 'POST', body: fd });
     } else {
       r = await fetch(`${cfg.routes.cart_add_url}.js`, {
@@ -548,14 +643,15 @@
     const color = document.querySelector('[data-option-group="color"] [data-option-btn].is-active')?.dataset.optionBtn || 'Vintage Cream';
 
     const properties = {};
-    const petName = pdpForm.querySelector('[name="properties[Pet Name]"]')?.value?.trim();
-    const estYear = pdpForm.querySelector('[name="properties[EST. Year]"]')?.value?.trim();
-    const customText = pdpForm.querySelector('[name="properties[Custom Text]"]')?.value?.trim();
-    const photoFile = petPhotoInput?.files?.[0];
-    if (photoFile) properties['Pet Photo'] = photoFile.name;
-    if (petName) properties['Pet Name'] = petName;
-    if (estYear) properties['EST. Year'] = estYear;
-    if (customText) properties['Custom Text'] = customText;
+    pdpForm.querySelectorAll('input[name^="properties["]').forEach((inp) => {
+      const m = inp.name.match(/^properties\[(.+)\]$/);
+      if (!m) return;
+      if (inp.type === 'file') {
+        if (inp.files?.[0]) properties[m[1]] = inp.files[0].name;
+      } else if (inp.value?.trim()) {
+        properties[m[1]] = inp.value.trim();
+      }
+    });
 
     addItemToCart({
       id,

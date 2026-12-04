@@ -13,11 +13,16 @@
           <div class="step-card__media">
             {%- if block.settings.image != blank -%}
               {{ block.settings.image | image_url: width: 640 | image_tag: loading: 'lazy', alt: block.settings.title }}
+            {%- elsif block.settings.fallback_asset != blank -%}
+              <img src="{{ block.settings.fallback_asset | asset_url }}" loading="lazy" alt="{{ block.settings.title | escape }}">
             {%- else -%}
               {{ 'collection-1' | placeholder_svg_tag }}
             {%- endif -%}
           </div>
           <div class="step-card__body">
+            {%- if block.settings.step_label != blank -%}
+              <span class="step-card__eyebrow">{{ block.settings.step_label }}</span>
+            {%- endif -%}
             <h3 class="step-card__title">{{ block.settings.title }}</h3>
             <p class="step-card__text">{{ block.settings.text }}</p>
           </div>
@@ -40,6 +45,8 @@
       "name": "Step",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Step image (1:1)" },
+        { "type": "text", "id": "fallback_asset", "label": "Theme asset filename fallback" },
+        { "type": "text", "id": "step_label", "label": "Step label", "default": "STEP 1" },
         { "type": "text", "id": "title", "label": "Title", "default": "Pick silhouette and color" },
         { "type": "textarea", "id": "text", "label": "Description", "default": "Choose between 240 GSM tees, brushed fleece hoodies, crewnecks, or structured caps." }
       ]

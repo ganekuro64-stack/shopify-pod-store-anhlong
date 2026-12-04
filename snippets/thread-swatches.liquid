@@ -1,0 +1,34 @@
+{%- comment -%}
+  Reusable 23-color Madeira thread spool grid.
+  Params:
+    - field_id: unique id prefix
+    - label: visible label text
+    - required: boolean
+    - prop_name: line-item property name
+    - default_val: default selected color name
+{%- endcomment -%}
+{%- assign thread_items = 'Beige|plc-th-beige.jpg,Black|plc-th-black.jpg,Blue Turquoise|plc-th-blue-turquoise.jpg,Blue|plc-th-blue.jpg,Brown|plc-th-brown.jpg,Dark Green|plc-th-dark-green.jpg,Dark Grey|plc-th-dark-grey.png,Dark Orange|plc-th-dark-orange.jpg,Dark Red|plc-th-dark-red.jpg,Gold|plc-th-gold.jpg,Hot Pink|plc-th-hot-pink.jpg,Light blue|plc-th-light-blue.jpg,Light green|plc-th-light-green.jpg,Maroon|plc-th-maroon.jpg,Milk White|plc-th-milk-white.jpg,Navy Blue|plc-th-navy-blue.jpg,Orange|plc-th-orange.jpg,Pink|plc-th-pink.jpg,Purple|plc-th-purple.jpg,Red|plc-th-red.jpg,Silver|plc-th-silver.jpg,White|plc-th-white.jpg,Yellow|plc-th-yellow.jpg' | split: ',' -%}
+
+<div class="vango-field" data-swatch-field="{{ field_id }}">
+  <div class="vango-field__head">
+    <span>{{ label }}{% if required %} <span class="vango-req">*</span>{% endif %}</span>
+    <span class="vango-field__val" data-swatch-selected>{{ default_val | default: 'Black' }}</span>
+  </div>
+  <input type="hidden" name="properties[{{ prop_name }}]" value="{{ default_val | default: 'Black' }}" data-swatch-input>
+  <div class="vango-grid vango-grid--7">
+    {%- for entry in thread_items -%}
+      {%- assign parts = entry | split: '|' -%}
+      {%- assign cname = parts[0] -%}
+      {%- assign cfile = parts[1] -%}
+      <button
+        type="button"
+        class="vango-choice{% if cname == default_val %} is-active{% endif %}"
+        data-swatch-choice="{{ cname | escape }}"
+        aria-label="{{ cname | escape }}"
+      >
+        <img src="{{ cfile | asset_url }}" alt="{{ cname | escape }}" loading="lazy" width="56" height="44">
+        <span class="vango-choice__label">{{ cname }}</span>
+      </button>
+    {%- endfor -%}
+  </div>
+</div>

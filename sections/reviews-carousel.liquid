@@ -1,4 +1,4 @@
-<section class="section-pad" style="background:var(--surface);border-top:1px solid var(--border);">
+<section class="section-pad" id="pdp-reviews" style="background:var(--surface);border-top:1px solid var(--border);">
   <div class="container">
     <div class="reviews-summary">
       <h2 class="section-title">{{ section.settings.heading | default: 'Loved By Everyday Wearers' }}</h2>
@@ -16,13 +16,27 @@
             <div class="review-card__photo">
               {{ block.settings.photo | image_url: width: 600 | image_tag: loading: 'lazy', alt: block.settings.author }}
             </div>
+          {%- elsif block.settings.photo_fallback != blank -%}
+            <div class="review-card__photo">
+              <img src="{{ block.settings.photo_fallback | asset_url }}" loading="lazy" alt="Customer review photo by {{ block.settings.author | escape }}">
+            </div>
           {%- endif -%}
           <div class="review-card__body">
             <div class="stars-row">{%- for i in (1..5) -%}{% render 'icon', name: 'star' %}{%- endfor -%}</div>
             <p class="review-card__text">&ldquo;{{ block.settings.quote }}&rdquo;</p>
             <div class="review-card__author">
-              <strong>{{ block.settings.author }}</strong>
-              <span class="verified-tag">&#10003; Verified Buyer</span>
+              <div class="review-card__author-id">
+                {%- if block.settings.avatar_fallback != blank -%}
+                  <img class="review-card__avatar" src="{{ block.settings.avatar_fallback | asset_url }}" alt="" loading="lazy" width="28" height="28">
+                {%- endif -%}
+                <div>
+                  <strong>{{ block.settings.author }}</strong>
+                  {%- if block.settings.review_date != blank -%}
+                    <span class="review-card__date">{{ block.settings.review_date }}</span>
+                  {%- endif -%}
+                </div>
+              </div>
+              <span class="verified-tag">&#10003; Verified</span>
             </div>
           </div>
         </article>
@@ -45,8 +59,11 @@
       "name": "Review card",
       "settings": [
         { "type": "image_picker", "id": "photo", "label": "Customer photo" },
+        { "type": "text", "id": "photo_fallback", "label": "Customer photo asset fallback" },
+        { "type": "text", "id": "avatar_fallback", "label": "Reviewer avatar asset fallback" },
         { "type": "textarea", "id": "quote", "label": "Review quote", "default": "The cotton weight genuinely surprised me — feels like a $70 boutique tee and the left-chest embroidery is razor sharp." },
-        { "type": "text", "id": "author", "label": "Reviewer name", "default": "Hannah M." }
+        { "type": "text", "id": "author", "label": "Reviewer name", "default": "Hannah M." },
+        { "type": "text", "id": "review_date", "label": "Review date" }
       ]
     }
   ],

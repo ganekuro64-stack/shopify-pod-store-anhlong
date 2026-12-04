@@ -6,6 +6,7 @@
         "slide_1": {
           "type": "slide",
           "settings": {
+            "fallback_asset": "plc-hero-1.jpg",
             "heading": "Custom pet portraits, stitched to order.",
             "subheading": "Heavyweight cotton sweatshirts, hoodies, and tees made from your pet's photo.",
             "cta_label": "Shop best sellers",
@@ -17,6 +18,7 @@
         "slide_2": {
           "type": "slide",
           "settings": {
+            "fallback_asset": "plc-hero-2.jpg",
             "heading": "Tactile threadwork built to last.",
             "subheading": "High-density Madeira embroidery on washed olive, cream, forest, and sand blanks.",
             "cta_label": "Shop embroidery",
@@ -24,9 +26,21 @@
             "cta2_label": "Shop printing",
             "cta2_link": "/collections/printing"
           }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "fallback_asset": "plc-hero-3.jpg",
+            "heading": "Keepsakes made from your favorite photo.",
+            "subheading": "Hand-drawn by real artists with a free design preview before we stitch.",
+            "cta_label": "Shop new arrivals",
+            "cta_link": "/collections/whats-new",
+            "cta2_label": "How it works",
+            "cta2_link": "#how-it-works"
+          }
         }
       },
-      "block_order": ["slide_1", "slide_2"],
+      "block_order": ["slide_1", "slide_2", "slide_3"],
       "settings": { "show_tier_bar": true }
     },
     "timeline": {
@@ -50,13 +64,48 @@
     "how_it_works": {
       "type": "how-it-works",
       "blocks": {
-        "s1": { "type": "step", "settings": { "title": "Pick garment and color", "text": "Choose sweatshirts, hoodies, tees, or knitwear in studio-washed tones." } },
-        "s2": { "type": "step", "settings": { "title": "Upload your pet photo", "text": "Share a clear photo and optional pet name or EST. year right on the product page." } },
-        "s3": { "type": "step", "settings": { "title": "Digitized and crafted", "text": "Our artists prepare your proof and embroider or print each piece to order." } },
-        "s4": { "type": "step", "settings": { "title": "Quality checked and shipped", "text": "Inspected for stitch clarity and color before shipping with live tracking." } }
+        "s1": {
+          "type": "step",
+          "settings": {
+            "fallback_asset": "plc-step-1.jpg",
+            "step_label": "STEP 1",
+            "title": "Upload Your Pet Photo",
+            "text": "Send us your favorite pet picture and place your order."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "fallback_asset": "plc-step-2.jpg",
+            "step_label": "STEP 2",
+            "title": "We Create Your Artwork",
+            "text": "Our artists transform your photo into a custom embroidery design."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "fallback_asset": "plc-step-3.png",
+            "step_label": "STEP 3",
+            "title": "Expertly Embroidered",
+            "text": "Your design is stitched onto premium apparel with precision and care."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "fallback_asset": "plc-step-4.png",
+            "step_label": "STEP 4",
+            "title": "Quality Checked & Shipped",
+            "text": "Every order is carefully inspected before being packaged and shipped to your door."
+          }
+        }
       },
       "block_order": ["s1", "s2", "s3", "s4"],
-      "settings": {}
+      "settings": {
+        "heading": "How It Works - 4 Simple Steps",
+        "subheading": "From your pet's photo to a custom embroidered keepsake delivered to your door."
+      }
     },
     "carousel_embroidery": {
       "type": "collection-carousel",
@@ -77,12 +126,46 @@
     "proof": {
       "type": "likeness-proof",
       "blocks": {
-        "p1": { "type": "pair", "settings": { "title": "Ginger Cat Coffee Emblem", "spec": "14,200 stitches, 84 mm" } },
-        "p2": { "type": "pair", "settings": { "title": "Sunday Ritual Collage", "spec": "28,400 stitches, 180 mm" } },
-        "p3": { "type": "pair", "settings": { "title": "Studio Crest Badge", "spec": "16,800 stitches, 95 mm" } }
+        "p1": {
+          "type": "pair",
+          "settings": {
+            "before_fallback": "plc-stitch-before.jpg",
+            "after_fallback": "plc-stitch-after.jpg",
+            "before_label": "Pet Photo",
+            "after_label": "Embroidery",
+            "title": "Custom Pet Portrait Stitch",
+            "spec": "14,200 stitches, 84 mm"
+          }
+        },
+        "p2": {
+          "type": "pair",
+          "settings": {
+            "before_fallback": "plc-step-1.jpg",
+            "after_fallback": "plc-step-3.png",
+            "before_label": "Original Photo",
+            "after_label": "3D Stitch",
+            "title": "Multi-Tone Thread Shading",
+            "spec": "28,400 stitches, 180 mm"
+          }
+        },
+        "p3": {
+          "type": "pair",
+          "settings": {
+            "before_fallback": "plc-step-2.jpg",
+            "after_fallback": "plc-step-4.png",
+            "before_label": "Artist Proof",
+            "after_label": "Finished Piece",
+            "title": "Inspected Studio Finish",
+            "spec": "16,800 stitches, 95 mm"
+          }
+        }
       },
       "block_order": ["p1", "p2", "p3"],
-      "settings": {}
+      "settings": {
+        "heading": "Looks Just Like Your Pet",
+        "subheading": "Drag the handle to compare the original pet photo against our actual 3D embroidery output.",
+        "show_feature_icons": true
+      }
     },
     "marquee": {
       "type": "marquee-banner",
@@ -95,13 +178,103 @@
     "reviews": {
       "type": "reviews-carousel",
       "blocks": {
-        "r1": { "type": "review", "settings": { "author": "Hannah M.", "quote": "The cotton weight feels substantial and the left-chest embroidery stays flat after washing." } },
-        "r2": { "type": "review", "settings": { "author": "Marcus D.", "quote": "Ordered three pieces with the bundle discount. Four washes in with zero cracking." } },
-        "r3": { "type": "review", "settings": { "author": "Chloe R.", "quote": "Color matches the photos closely and the stitch detail looks crisp in daylight." } },
-        "r4": { "type": "review", "settings": { "author": "Devon T.", "quote": "Fast US tracking, neat packaging, and true relaxed fit straight from the size guide." } }
+        "r1": {
+          "type": "review",
+          "settings": {
+            "photo_fallback": "plc-rev-home-1.jpg",
+            "avatar_fallback": "plc-rev-av-1.jpg",
+            "author": "JakeMiller",
+            "review_date": "May 21, 2026",
+            "quote": "The level of detail in this piece is incredible. The stitching is neat and precise, and you can tell a lot of time and effort went into it. It looks even better in person than in the photos."
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "photo_fallback": "plc-rev-home-2.jpg",
+            "avatar_fallback": "plc-rev-av-2.jpg",
+            "author": "EmilyCarter",
+            "review_date": "April 19, 2026",
+            "quote": "I ordered this as a gift for my sister and she absolutely loved it. She said it was one of the most thoughtful presents she has ever received. I will definitely be ordering again."
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "photo_fallback": "plc-rev-home-3.jpg",
+            "avatar_fallback": "plc-rev-av-3.jpg",
+            "author": "Ryan_Clark",
+            "review_date": "May 02, 2026",
+            "quote": "I was honestly blown away when I opened the package. The embroidery looks exactly like my dog, especially the eyes and little details around the ears."
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "photo_fallback": "plc-rev-home-4.jpg",
+            "avatar_fallback": "plc-rev-av-4.jpg",
+            "author": "HannahLee",
+            "review_date": "March 25, 2026",
+            "quote": "Shipping took a little while, but it was definitely worth the wait. The item arrived safely and was packaged very carefully. You can tell the studio really cares about their work."
+          }
+        },
+        "r5": {
+          "type": "review",
+          "settings": {
+            "photo_fallback": "plc-rev-home-5.jpg",
+            "avatar_fallback": "plc-rev-av-5.jpg",
+            "author": "ChrisWalker",
+            "review_date": "February 05, 2026",
+            "quote": "Wow, I was not expecting it to look this much like my cat! The colors, the little whiskers, even the tiny markings on the ears are all there. Such a wonderful keepsake."
+          }
+        },
+        "r6": {
+          "type": "review",
+          "settings": {
+            "photo_fallback": "plc-rev-home-6.jpg",
+            "avatar_fallback": "plc-rev-av-6.jpg",
+            "author": "SunnyDays23",
+            "review_date": "March 27, 2026",
+            "quote": "Handmade, detailed, and captures the pet perfectly. Would buy again in a heartbeat."
+          }
+        },
+        "r7": {
+          "type": "review",
+          "settings": {
+            "photo_fallback": "plc-rev-home-7.jpg",
+            "avatar_fallback": "plc-rev-av-7.jpg",
+            "author": "MidnightRyan",
+            "review_date": "February 12, 2026",
+            "quote": "I got this made in memory of my pet who passed away, and it means so much to me. It is such a beautiful and personal way to remember them."
+          }
+        },
+        "r8": {
+          "type": "review",
+          "settings": {
+            "photo_fallback": "plc-rev-home-8.jpg",
+            "avatar_fallback": "plc-rev-av-8.jpg",
+            "author": "CoffeeWithEmma",
+            "review_date": "January 26, 2026",
+            "quote": "Honestly, I did not know what to expect, but this embroidery exceeded my expectations. Super cute, really well made. I might get one for my other pet too!"
+          }
+        },
+        "r9": {
+          "type": "review",
+          "settings": {
+            "photo_fallback": "plc-rev-home-9.jpg",
+            "avatar_fallback": "plc-rev-av-9.jpg",
+            "author": "TylerOnTheGo",
+            "review_date": "May 08, 2026",
+            "quote": "It is super cute and looks just like my dog. I have already recommended it to a couple of friends."
+          }
+        }
       },
-      "block_order": ["r1", "r2", "r3", "r4"],
-      "settings": {}
+      "block_order": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9"],
+      "settings": {
+        "heading": "What Pet Lovers Are Saying",
+        "score": "4.9",
+        "count": "1,284 verified reviews"
+      }
     }
   },
   "order": [

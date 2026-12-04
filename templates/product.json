@@ -7,34 +7,111 @@
     "how_it_works": {
       "type": "how-it-works",
       "blocks": {
-        "s1": { "type": "step", "settings": { "title": "Pick Silhouette & Color", "text": "Select your blank style, size, and studio-washed colorway." } },
-        "s2": { "type": "step", "settings": { "title": "DTF Print or 3D Stitch", "text": "300 DPI color-calibrated print or dense Madeira thread embroidery." } },
-        "s3": { "type": "step", "settings": { "title": "Crafted On Demand", "text": "Made to order in 2–4 business days with zero deadstock waste." } },
-        "s4": { "type": "step", "settings": { "title": "Quality Checked & Shipped", "text": "Hand-inspected and dispatched with worldwide tracked delivery." } }
+        "s1": {
+          "type": "step",
+          "settings": {
+            "fallback_asset": "plc-step-1.jpg",
+            "step_label": "STEP 1",
+            "title": "Upload Your Pet Photo",
+            "text": "Send us your favorite pet picture and place your order."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "fallback_asset": "plc-step-2.jpg",
+            "step_label": "STEP 2",
+            "title": "We Create Your Artwork",
+            "text": "Our artists transform your photo into a custom embroidery design."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "fallback_asset": "plc-step-3.png",
+            "step_label": "STEP 3",
+            "title": "Expertly Embroidered",
+            "text": "Your design is stitched onto premium apparel with precision and care."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "fallback_asset": "plc-step-4.png",
+            "step_label": "STEP 4",
+            "title": "Quality Checked & Shipped",
+            "text": "Every order is carefully inspected before being packaged and shipped to your door."
+          }
+        }
       },
       "block_order": ["s1", "s2", "s3", "s4"],
-      "settings": {}
+      "settings": {
+        "heading": "How It Works - 4 Simple Steps",
+        "subheading": "From your pet's photo to a custom embroidered keepsake delivered to your door."
+      }
     },
     "proof": {
       "type": "likeness-proof",
       "blocks": {
-        "p1": { "type": "pair", "settings": { "title": "Ginger Cat Coffee Emblem", "spec": "14,200 Stitches • 84mm" } },
-        "p2": { "type": "pair", "settings": { "title": "Sunday Ritual Collage", "spec": "28,400 Stitches • 180mm" } },
-        "p3": { "type": "pair", "settings": { "title": "Studio Crest Badge", "spec": "16,800 Stitches • 95mm" } }
+        "p1": {
+          "type": "pair",
+          "settings": {
+            "before_fallback": "plc-stitch-before.jpg",
+            "after_fallback": "plc-stitch-after.jpg",
+            "before_label": "Pet Photo",
+            "after_label": "Embroidery",
+            "title": "Custom Pet Portrait Stitch",
+            "spec": "14,200 stitches, 84 mm"
+          }
+        },
+        "p2": {
+          "type": "pair",
+          "settings": {
+            "before_fallback": "plc-step-1.jpg",
+            "after_fallback": "plc-step-3.png",
+            "before_label": "Original Photo",
+            "after_label": "3D Stitch",
+            "title": "Multi-Tone Thread Shading",
+            "spec": "28,400 stitches, 180 mm"
+          }
+        },
+        "p3": {
+          "type": "pair",
+          "settings": {
+            "before_fallback": "plc-step-2.jpg",
+            "after_fallback": "plc-step-4.png",
+            "before_label": "Artist Proof",
+            "after_label": "Finished Piece",
+            "title": "Inspected Studio Finish",
+            "spec": "16,800 stitches, 95 mm"
+          }
+        }
       },
       "block_order": ["p1", "p2", "p3"],
-      "settings": {}
+      "settings": {
+        "heading": "Looks Just Like Your Pet",
+        "subheading": "Drag the handle to compare the original pet photo against our actual 3D embroidery output.",
+        "show_feature_icons": true
+      }
     },
     "reviews": {
       "type": "reviews-carousel",
       "blocks": {
-        "r1": { "type": "review", "settings": { "author": "Hannah M.", "quote": "Thick 240 GSM cotton and super crisp stitch edges." } },
-        "r2": { "type": "review", "settings": { "author": "Marcus D.", "quote": "Bought 3 tees for the bundle discount — zero fade after washes." } },
-        "r3": { "type": "review", "settings": { "author": "Chloe R.", "quote": "The vintage cream colorway is gorgeous and fits true to the size chart." } },
-        "r4": { "type": "review", "settings": { "author": "Devon T.", "quote": "Arrived 2 days earlier than estimated with full tracking." } }
+        "r1": { "type": "review", "settings": { "photo_fallback": "plc-rev-pdp-1-1.jpg", "author": "Devin Coley", "review_date": "Jul 4, 2026", "quote": "I was nervous about custom artwork, they executed it flawlessly." } },
+        "r2": { "type": "review", "settings": { "photo_fallback": "plc-rev-pdp-2-1.jpg", "author": "Rowan Callahan", "review_date": "Jul 1, 2026", "quote": "Great weight fabric, not too thin, not overly heavy. Ideal all-season sweatshirt." } },
+        "r3": { "type": "review", "settings": { "photo_fallback": "plc-rev-pdp-3-1.jpg", "author": "Jordan M.", "review_date": "Jun 27, 2026", "quote": "The EST year detail makes this design extra special and meaningful." } },
+        "r4": { "type": "review", "settings": { "photo_fallback": "plc-rev-pdp-4-1.jpg", "author": "Morgan Carrington", "review_date": "Jun 20, 2026", "quote": "Communication was clear during the whole custom process. Very smooth order." } },
+        "r5": { "type": "review", "settings": { "photo_fallback": "plc-rev-pdp-5-1.png", "author": "Sydney Hollowell", "review_date": "Jun 13, 2026", "quote": "Colors match exactly what I saw on the listing, no weird surprises." } },
+        "r6": { "type": "review", "settings": { "photo_fallback": "plc-rev-pdp-6-1.png", "author": "Paige Winslow", "review_date": "Jun 11, 2026", "quote": "Unique personalized gift you cannot buy anywhere else." } },
+        "r7": { "type": "review", "settings": { "photo_fallback": "plc-rev-pdp-7-1.png", "author": "Shawn Whitfield", "review_date": "Jun 3, 2026", "quote": "This sweatshirt holds so much sentimental value for me and my fur baby." } },
+        "r8": { "type": "review", "settings": { "photo_fallback": "plc-rev-pdp-8-1.png", "author": "Emily R.", "review_date": "May 31, 2026", "quote": "True to size, comfy for everyday wear. Cannot stop wearing it." } }
       },
-      "block_order": ["r1", "r2", "r3", "r4"],
-      "settings": { "heading": "Customer Reviews" }
+      "block_order": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
+      "settings": {
+        "heading": "Customer Reviews With Photos",
+        "score": "4.9",
+        "count": "93 verified reviews"
+      }
     }
   },
   "order": ["main", "how_it_works", "proof", "reviews"]
