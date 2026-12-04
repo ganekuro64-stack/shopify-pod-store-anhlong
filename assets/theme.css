@@ -413,7 +413,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(90deg, rgba(251, 248, 243, 0.94) 0%, rgba(251, 248, 243, 0.78) 42%, rgba(251, 248, 243, 0) 68%);
+  background: linear-gradient(90deg, color-mix(in oklab, var(--color-paper) 94%, transparent) 0%, color-mix(in oklab, var(--color-paper) 78%, transparent) 42%, transparent 68%);
   pointer-events: none;
 }
 .hero-slide__bg {
