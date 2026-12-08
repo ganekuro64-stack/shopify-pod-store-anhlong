@@ -1,9 +1,11 @@
+{%- assign b_name = settings.brand_name | strip -%}
+{%- if b_name == blank or b_name == 'LOOM & INK' or b_name == 'Loom & Ink' -%}{%- assign b_name = 'customdear' -%}{%- endif -%}
 {%- if settings.logo != blank -%}
-  <a href="{{ routes.root_url }}" class="brand-logo" aria-label="{{ settings.brand_name | default: 'customdear' }}">
-    {{ settings.logo | image_url: width: 360 | image_tag: width: settings.logo_width, alt: settings.brand_name | default: 'customdear', loading: 'eager' }}
+  <a href="{{ routes.root_url }}" class="brand-logo" aria-label="{{ b_name }}">
+    {{ settings.logo | image_url: width: 360 | image_tag: width: settings.logo_width, alt: b_name, loading: 'eager' }}
   </a>
 {%- else -%}
-  <a href="{{ routes.root_url }}" class="brand-logo" aria-label="{{ settings.brand_name | default: 'customdear' }}">
-    <img src="{{ 'customdear-logo-horizontal.svg' | asset_url }}" width="168" height="42" alt="{{ settings.brand_name | default: 'customdear' }}" loading="eager">
+  <a href="{{ routes.root_url }}" class="brand-logo" aria-label="{{ b_name }}">
+    <img src="{{ 'customdear-logo-horizontal.svg' | asset_url }}" width="168" height="42" alt="{{ b_name }}" loading="eager">
   </a>
 {%- endif -%}

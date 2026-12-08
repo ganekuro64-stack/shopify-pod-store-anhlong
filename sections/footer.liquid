@@ -16,8 +16,10 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-col">
-        <a href="{{ routes.root_url }}" aria-label="{{ settings.brand_name | default: 'customdear' }}" style="display:inline-block;margin-bottom:var(--space-sm);">
-          <img src="{{ 'customdear-logo-white.svg' | asset_url }}" width="152" height="38" alt="{{ settings.brand_name | default: 'customdear' }}" loading="lazy">
+        {%- assign f_brand = settings.brand_name | strip -%}
+        {%- if f_brand == blank or f_brand == 'LOOM & INK' or f_brand == 'Loom & Ink' -%}{%- assign f_brand = 'customdear' -%}{%- endif -%}
+        <a href="{{ routes.root_url }}" aria-label="{{ f_brand }}" style="display:inline-block;margin-bottom:var(--space-sm);">
+          <img src="{{ 'customdear-logo-white.svg' | asset_url }}" width="152" height="38" alt="{{ f_brand }}" loading="lazy">
         </a>
         <p>{{ section.settings.about_text | default: 'Custom pet portrait apparel and keepsakes embroidered and printed to order on heavyweight cotton blanks.' }}</p>
       </div>
@@ -26,11 +28,13 @@
         <h4>Shop</h4>
         <ul>
           <li><a href="/collections/best-sellers">Best sellers</a></li>
-          <li><a href="/collections/whats-new">What's new</a></li>
           <li><a href="/collections/embroidery">Embroidery</a></li>
           <li><a href="/collections/printing">Printing</a></li>
-          <li><a href="/collections/sweatshirts">Sweatshirts &amp; hoodies</a></li>
+          <li><a href="/collections/sweatshirts">Sweatshirts</a></li>
+          <li><a href="/collections/hoodies">Hoodies</a></li>
           <li><a href="/collections/t-shirts">T-Shirts</a></li>
+          <li><a href="/collections/knitwear">Knitwear</a></li>
+          <li><a href="/collections/mock-neck">Mock Neck &amp; Denim</a></li>
         </ul>
       </div>
 
@@ -40,7 +44,7 @@
           <li><a href="/pages/how-it-works">How it works</a></li>
           <li><a href="/pages/faq">FAQs</a></li>
           <li><a href="/pages/contact">Contact us</a></li>
-          <li><a href="/collections/hats">Hats &amp; gifts</a></li>
+          <li><a href="/collections/pajamas">Pajamas &amp; gifts</a></li>
         </ul>
       </div>
 

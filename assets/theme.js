@@ -312,6 +312,7 @@
     const isNoChoice = (name) => /^no([.,]?\s*thanks?)?$/i.test(String(name || '').trim());
     const inferTemplateKey = (title, cols, templates) => {
       const t = `${title || ''} ${cols || ''}`.toLowerCase();
+      if (/(tote bag|blanket|pillow|ornament|decoration|canvas frame|light frame|mirror light)/i.test(t) && templates.accessories) return 'accessories';
       if (t.includes('pajama')) return 'pajamas';
       if (t.includes('cardigan') && (t.includes('breed') || t.includes('pattern') || t.includes('cute dog'))) return 'knit-cardigans-breed';
       if (t.includes('cardigan')) return 'knit-cardigans-portrait';
