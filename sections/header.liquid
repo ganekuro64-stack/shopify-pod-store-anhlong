@@ -33,7 +33,57 @@
   <nav class="header-nav" aria-label="Main navigation">
     <div class="container">
       <ul class="header-nav__list">
-        {%- if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
+        {%- if section.settings.use_catalog_nav -%}
+          <li><a href="/collections/best-sellers" class="header-nav__link">Best sellers</a></li>
+          <li class="header-nav__item--mega">
+            <a href="/collections/all" class="header-nav__link header-nav__trigger">Shop by style {% render 'icon', name: 'chevron' %}</a>
+            <div class="header-mega header-mega--style" role="region" aria-label="Shop by style">
+              <div class="header-mega__grid header-mega__grid--4">
+                <div class="header-mega__col">
+                  <a href="/collections/t-shirts" class="header-mega__head">T-Shirts</a>
+                  <a href="/collections/jackets" class="header-mega__head">Jackets</a>
+                  <a href="/collections/pajamas" class="header-mega__head">Pajamas</a>
+                </div>
+                <div class="header-mega__col">
+                  <a href="/collections/sweatshirts" class="header-mega__head">Sweatshirts</a>
+                  <a href="/collections/mock-neck" class="header-mega__head">Mock Neck</a>
+                </div>
+                <div class="header-mega__col">
+                  <a href="/collections/hoodies" class="header-mega__head">Hoodies</a>
+                  <a href="/collections/zip-up-hoodies" class="header-mega__head">Zip-Up</a>
+                </div>
+                <div class="header-mega__col">
+                  <a href="/collections/knitwear" class="header-mega__head">Knitwear</a>
+                  <a href="/collections/knit-sweaters" class="header-mega__sub">Knit Sweaters</a>
+                  <a href="/collections/knit-cardigans" class="header-mega__sub">Knit Cardigans</a>
+                  <a href="/collections/denim" class="header-mega__head">Denim</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="header-nav__item--mega">
+            <a href="/collections/embroidery" class="header-nav__link header-nav__trigger">Shop by technique {% render 'icon', name: 'chevron' %}</a>
+            <div class="header-mega header-mega--technique" role="region" aria-label="Shop by technique">
+              <div class="header-mega__grid header-mega__grid--2">
+                <div class="header-mega__col">
+                  <a href="/collections/embroidery" class="header-mega__head">Embroidery</a>
+                  <a href="/collections/full-color-embroidery" class="header-mega__sub">Full-Color Embroidery</a>
+                  <a href="/collections/outline-embroidery" class="header-mega__sub">Outline Embroidery</a>
+                </div>
+                <div class="header-mega__col">
+                  <a href="/collections/printing" class="header-mega__head">Printing</a>
+                  <a href="/collections/vintage-pet-t-shirts" class="header-mega__sub">Vintage Pet T-Shirts</a>
+                  <a href="/collections/printed-sweatshirts-hoodies" class="header-mega__sub">Printed Sweatshirts &amp; Hoodies</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li><a href="/collections/sweatshirts" class="header-nav__link">Sweatshirts</a></li>
+          <li><a href="/collections/hoodies" class="header-nav__link">Hoodies</a></li>
+          <li><a href="/collections/t-shirts" class="header-nav__link">T-Shirts</a></li>
+          <li><a href="/collections/pajamas" class="header-nav__link">Pajamas</a></li>
+          <li><a href="/pages/how-it-works" class="header-nav__link">How it works</a></li>
+        {%- elsif section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
           {%- for link in linklists[section.settings.menu].links -%}
             <li>
               <a href="{{ link.url }}" class="header-nav__link{% if link.active %} is-active{% endif %}">{{ link.title }}</a>
@@ -47,7 +97,6 @@
           <li><a href="/collections/sweatshirts" class="header-nav__link">Sweatshirts</a></li>
           <li><a href="/collections/hoodies" class="header-nav__link">Hoodies</a></li>
           <li><a href="/collections/t-shirts" class="header-nav__link">T-Shirts</a></li>
-          <li><a href="/collections/christmas" class="header-nav__link header-nav__link--accent">Christmas</a></li>
           <li><a href="/pages/how-it-works" class="header-nav__link">How it works</a></li>
         {%- endif -%}
       </ul>
@@ -76,7 +125,26 @@
     </button>
   </div>
   <nav class="mobile-drawer__links">
-    {%- if section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
+    {%- if section.settings.use_catalog_nav -%}
+      <a href="/collections/best-sellers">Best sellers</a>
+      <span class="mobile-drawer__group">Shop by style</span>
+      <a href="/collections/t-shirts">T-Shirts</a>
+      <a href="/collections/sweatshirts">Sweatshirts</a>
+      <a href="/collections/hoodies">Hoodies</a>
+      <a href="/collections/knit-sweaters">Knit Sweaters</a>
+      <a href="/collections/knit-cardigans">Knit Cardigans</a>
+      <a href="/collections/jackets">Jackets</a>
+      <a href="/collections/mock-neck">Mock Neck</a>
+      <a href="/collections/zip-up-hoodies">Zip-Up</a>
+      <a href="/collections/denim">Denim</a>
+      <a href="/collections/pajamas">Pajamas</a>
+      <span class="mobile-drawer__group">Shop by technique</span>
+      <a href="/collections/full-color-embroidery">Full-Color Embroidery</a>
+      <a href="/collections/outline-embroidery">Outline Embroidery</a>
+      <a href="/collections/vintage-pet-t-shirts">Vintage Pet T-Shirts</a>
+      <a href="/collections/printed-sweatshirts-hoodies">Printed Sweatshirts &amp; Hoodies</a>
+      <a href="/pages/how-it-works">How it works</a>
+    {%- elsif section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
       {%- for link in linklists[section.settings.menu].links -%}
         <a href="{{ link.url }}">{{ link.title }}</a>
       {%- endfor -%}
@@ -88,8 +156,7 @@
       <a href="/collections/sweatshirts">Sweatshirts</a>
       <a href="/collections/hoodies">Hoodies</a>
       <a href="/collections/t-shirts">T-Shirts</a>
-      <a href="/collections/hats">Hats &amp; accessories</a>
-      <a href="/collections/christmas">Christmas</a>
+      <a href="/collections/pajamas">Pajamas</a>
       <a href="/pages/how-it-works">How it works</a>
     {%- endif -%}
   </nav>
@@ -100,9 +167,15 @@
   "name": "Header",
   "settings": [
     {
+      "type": "checkbox",
+      "id": "use_catalog_nav",
+      "label": "Show 14-section Style & Technique mega menu",
+      "default": true
+    },
+    {
       "type": "link_list",
       "id": "menu",
-      "label": "Main navigation menu",
+      "label": "Fallback navigation menu",
       "default": "main-menu"
     }
   ]

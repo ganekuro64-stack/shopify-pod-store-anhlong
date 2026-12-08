@@ -11,12 +11,18 @@
   <div class="collection-toolbar">
     <div class="filter-chips">
       <a href="{{ collection.url }}" class="filter-chip{% if current_tags == blank %} is-active{% endif %}">All ({{ collection.products_count }})</a>
-      {%- for tag in collection.all_tags limit: 8 -%}
-        {%- if current_tags contains tag -%}
-          <a href="{{ collection.url }}" class="filter-chip is-active">{{ tag }} &times;</a>
-        {%- else -%}
-          <a href="{{ collection.url }}/{{ tag | handle }}" class="filter-chip">{{ tag }}</a>
-        {%- endif -%}
+      {%- assign shown_tags = 0 -%}
+      {%- for tag in collection.all_tags -%}
+        {%- unless tag contains 'tpl:' -%}
+          {%- if shown_tags < 8 -%}
+            {%- if current_tags contains tag -%}
+              <a href="{{ collection.url }}" class="filter-chip is-active">{{ tag }} &times;</a>
+            {%- else -%}
+              <a href="{{ collection.url }}/{{ tag | handle }}" class="filter-chip">{{ tag }}</a>
+            {%- endif -%}
+            {%- assign shown_tags = shown_tags | plus: 1 -%}
+          {%- endif -%}
+        {%- endunless -%}
       {%- endfor -%}
     </div>
 
