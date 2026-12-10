@@ -95,6 +95,7 @@
     mobileDrawer?.classList.remove('is-open');
     cartDrawer?.classList.remove('is-open');
     backdrop?.classList.remove('is-open');
+    document.body.classList.remove('is-drawer-open');
     document.body.style.overflow = '';
   }
 
@@ -102,9 +103,22 @@
     btn.addEventListener('click', () => {
       mobileDrawer?.classList.add('is-open');
       backdrop?.classList.add('is-open');
+      document.body.classList.add('is-drawer-open');
+      document.querySelector('[data-order-toast]')?.classList.remove('is-visible');
       document.body.style.overflow = 'hidden';
     })
   );
+  document.querySelectorAll('[data-mobile-acc-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const acc = btn.closest('[data-mobile-acc]');
+      const panel = acc?.querySelector(':scope > [data-mobile-acc-panel]');
+      if (!acc || !panel) return;
+      const open = !acc.classList.contains('is-open');
+      acc.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    });
+  });
   document.querySelectorAll('[data-close-drawer]').forEach((btn) =>
     btn.addEventListener('click', closeAllDrawers)
   );
@@ -1094,6 +1108,8 @@
     mobileDrawer?.classList.remove('is-open');
     cartDrawer?.classList.add('is-open');
     backdrop?.classList.add('is-open');
+    document.body.classList.add('is-drawer-open');
+    document.querySelector('[data-order-toast]')?.classList.remove('is-visible');
     document.body.style.overflow = 'hidden';
   }
 
@@ -1347,8 +1363,13 @@
 
       function showPopup() {
         if (stopped || !products.length) return;
-        // Skip if a drawer/modal is open
-        if (cartDrawer?.classList.contains('is-open') || sizeModal?.classList.contains('is-open')) {
+        // Skip if any drawer/sidebar/modal is open
+        if (
+          mobileDrawer?.classList.contains('is-open') ||
+          cartDrawer?.classList.contains('is-open') ||
+          sizeModal?.classList.contains('is-open') ||
+          document.body.classList.contains('is-drawer-open')
+        ) {
           scheduleNext(false);
           return;
         }

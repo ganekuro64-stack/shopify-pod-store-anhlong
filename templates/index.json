@@ -7,6 +7,7 @@
           "type": "slide",
           "settings": {
             "fallback_asset": "plc-hero-1.jpg",
+            "mobile_fallback_asset": "plc-hero-mobile-1.jpg",
             "heading": "Custom pet portraits, stitched to order.",
             "subheading": "Heavyweight cotton sweatshirts, hoodies, and tees made from your pet's photo.",
             "cta_label": "Shop best sellers",

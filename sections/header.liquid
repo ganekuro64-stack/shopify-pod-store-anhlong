@@ -126,24 +126,52 @@
   </div>
   <nav class="mobile-drawer__links">
     {%- if section.settings.use_catalog_nav -%}
-      <a href="/collections/best-sellers">Best sellers</a>
-      <span class="mobile-drawer__group">Shop by style</span>
-      <a href="/collections/t-shirts">T-Shirts</a>
-      <a href="/collections/sweatshirts">Sweatshirts</a>
-      <a href="/collections/hoodies">Hoodies</a>
-      <a href="/collections/knit-sweaters">Knit Sweaters</a>
-      <a href="/collections/knit-cardigans">Knit Cardigans</a>
-      <a href="/collections/jackets">Jackets</a>
-      <a href="/collections/mock-neck">Mock Neck</a>
-      <a href="/collections/zip-up-hoodies">Zip-Up</a>
-      <a href="/collections/denim">Denim</a>
-      <a href="/collections/pajamas">Pajamas</a>
-      <span class="mobile-drawer__group">Shop by technique</span>
-      <a href="/collections/full-color-embroidery">Full-Color Embroidery</a>
-      <a href="/collections/outline-embroidery">Outline Embroidery</a>
-      <a href="/collections/vintage-pet-t-shirts">Vintage Pet T-Shirts</a>
-      <a href="/collections/printed-sweatshirts-hoodies">Printed Sweatshirts &amp; Hoodies</a>
-      <a href="/pages/how-it-works">How it works</a>
+      <a href="/collections/best-sellers" class="mobile-drawer__top-link">Best sellers</a>
+
+      <div class="mobile-acc" data-mobile-acc>
+        <button type="button" class="mobile-acc__btn" data-mobile-acc-btn aria-expanded="false">
+          <span>Shop by style</span>
+          {% render 'icon', name: 'chevron' %}
+        </button>
+        <div class="mobile-acc__panel" data-mobile-acc-panel hidden>
+          <a href="/collections/t-shirts">T-Shirts</a>
+          <a href="/collections/sweatshirts">Sweatshirts</a>
+          <a href="/collections/hoodies">Hoodies</a>
+          <div class="mobile-acc mobile-acc--sub" data-mobile-acc>
+            <button type="button" class="mobile-acc__btn mobile-acc__btn--sub" data-mobile-acc-btn aria-expanded="false">
+              <span>Knitwear</span>
+              {% render 'icon', name: 'chevron' %}
+            </button>
+            <div class="mobile-acc__panel mobile-acc__panel--sub" data-mobile-acc-panel hidden>
+              <a href="/collections/knit-sweaters">Knit Sweaters</a>
+              <a href="/collections/knit-cardigans">Knit Cardigans</a>
+              <a href="/collections/knitwear">All Knitwear</a>
+            </div>
+          </div>
+          <a href="/collections/jackets">Jackets</a>
+          <a href="/collections/mock-neck">Mock Neck</a>
+          <a href="/collections/zip-up-hoodies">Zip-Up</a>
+          <a href="/collections/denim">Denim</a>
+          <a href="/collections/pajamas">Pajamas</a>
+        </div>
+      </div>
+
+      <div class="mobile-acc" data-mobile-acc>
+        <button type="button" class="mobile-acc__btn" data-mobile-acc-btn aria-expanded="false">
+          <span>Shop by technique</span>
+          {% render 'icon', name: 'chevron' %}
+        </button>
+        <div class="mobile-acc__panel" data-mobile-acc-panel hidden>
+          <a href="/collections/full-color-embroidery">Full-Color Embroidery</a>
+          <a href="/collections/outline-embroidery">Outline Embroidery</a>
+          <a href="/collections/vintage-pet-t-shirts">Vintage Pet T-Shirts</a>
+          <a href="/collections/printed-sweatshirts-hoodies">Printed Sweatshirts &amp; Hoodies</a>
+        </div>
+      </div>
+
+      <a href="/pages/how-it-works" class="mobile-drawer__top-link">How it works</a>
+      <a href="/pages/faq" class="mobile-drawer__top-link">FAQs</a>
+      <a href="/pages/contact" class="mobile-drawer__top-link">Contact us</a>
     {%- elsif section.settings.menu != blank and linklists[section.settings.menu].links.size > 0 -%}
       {%- for link in linklists[section.settings.menu].links -%}
         <a href="{{ link.url }}">{{ link.title }}</a>

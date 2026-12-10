@@ -1,4 +1,27 @@
 <section class="hero-slideshow" data-hero-slideshow aria-label="Featured apparel drops">
+  {%- assign first_slide = section.blocks.first -%}
+  {%- if first_slide -%}
+    <div class="hero-mobile-banner">
+      <a href="{{ first_slide.settings.cta_link | default: '/collections/best-sellers' }}" class="hero-mobile-banner__link" aria-label="Create yours — shop custom embroidered pet apparel">
+        {%- if first_slide.settings.mobile_image != blank -%}
+          {{ first_slide.settings.mobile_image | image_url: width: 1080 | image_tag: class: 'hero-mobile-banner__img', loading: 'eager', fetchpriority: 'high', alt: 'A Little Bloom of Love — Custom Embroidered Pet Apparel' }}
+        {%- else -%}
+          {%- assign m_asset = first_slide.settings.mobile_fallback_asset | default: 'plc-hero-mobile-1.jpg' -%}
+          <img src="{{ m_asset | asset_url }}" class="hero-mobile-banner__img" loading="eager" fetchpriority="high" alt="A Little Bloom of Love — Custom Embroidered Pet Apparel" width="960" height="1280">
+        {%- endif -%}
+        {%- if section.settings.show_tier_bar -%}
+          <div class="hero-mobile-tier">
+            <span>Buy 2 get 15% off</span>
+            <span aria-hidden="true">|</span>
+            <span>Buy 3 get 18% off</span>
+            <span aria-hidden="true">|</span>
+            <span>Buy 4 get 20% off</span>
+          </div>
+        {%- endif -%}
+      </a>
+    </div>
+  {%- endif -%}
+
   <div class="hero-slides">
     {%- for block in section.blocks -%}
       <div class="hero-slide{% if forloop.first %} is-active{% endif %}" data-hero-slide {{ block.shopify_attributes }}>
@@ -63,6 +86,8 @@
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Background banner image (1600x760 recommended)" },
         { "type": "text", "id": "fallback_asset", "label": "Theme asset filename fallback" },
+        { "type": "image_picker", "id": "mobile_image", "label": "Mobile portrait banner image (960x1280 recommended)" },
+        { "type": "text", "id": "mobile_fallback_asset", "label": "Mobile banner asset fallback" },
         { "type": "text", "id": "heading", "label": "Display heading", "default": "Heavyweight tees, stitched to order" },
         { "type": "textarea", "id": "subheading", "label": "Description", "default": "240 GSM combed cotton tees, fleece hoodies, and 3D embroidery printed on demand." },
         { "type": "text", "id": "cta_label", "label": "Primary button label", "default": "Shop new drop" },

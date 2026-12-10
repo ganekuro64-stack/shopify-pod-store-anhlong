@@ -444,12 +444,86 @@
   padding-bottom: var(--space-md);
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
-.mobile-drawer__links { display: flex; flex-direction: column; padding-block: var(--space-sm); }
-.mobile-drawer__links a {
+.mobile-drawer__links {
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--space-sm);
+  overflow-y: auto;
+  flex: 1;
+}
+.mobile-drawer__links > a,
+.mobile-drawer__top-link {
   padding: var(--space-sm) var(--space-2xs);
   border-bottom: var(--rule-hair) solid var(--color-rule);
   font-size: var(--text-md);
   font-weight: 600;
+  color: var(--color-ink);
+}
+.mobile-acc {
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.mobile-acc__btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-2xs);
+  background: transparent;
+  border: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.mobile-acc__btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-muted);
+  flex-shrink: 0;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.mobile-acc.is-open > .mobile-acc__btn {
+  color: var(--color-accent);
+}
+.mobile-acc.is-open > .mobile-acc__btn svg {
+  transform: rotate(180deg);
+  color: var(--color-accent);
+}
+.mobile-acc__panel {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 var(--space-xs) var(--space-md);
+}
+.mobile-acc__panel[hidden] {
+  display: none;
+}
+.mobile-acc__panel > a {
+  padding: var(--space-xs) var(--space-2xs);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink-2);
+  border-bottom: var(--rule-hair) solid var(--color-paper-2);
+}
+.mobile-acc__panel > a:last-child {
+  border-bottom: 0;
+}
+.mobile-acc--sub {
+  border-bottom: var(--rule-hair) solid var(--color-paper-2);
+}
+.mobile-acc__btn--sub {
+  padding: var(--space-xs) var(--space-2xs);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-2);
+}
+.mobile-acc__panel--sub {
+  padding: 0 0 var(--space-2xs) var(--space-md);
+}
+.hero-mobile-banner {
+  display: none;
 }
 
 /* ==========================================================================
@@ -1965,6 +2039,7 @@
 }
 .order-toast__close:hover { background: var(--color-paper-2); color: var(--color-ink); }
 body.has-sticky-atc .order-toast { bottom: 84px; }
+body.is-drawer-open .order-toast { display: none; }
 
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
@@ -2001,11 +2076,31 @@ body.has-sticky-atc .order-toast { bottom: 84px; }
   .announcement-bar__inner { padding: var(--space-xs) var(--space-xl); }
   .announcement-slide { font-size: var(--text-xs); }
   .brand-logo__mark { font-size: var(--text-md); }
-  .hero-slide { min-height: 0; flex-direction: column; align-items: stretch; }
-  .hero-slide__bg { position: relative; height: 270px; object-position: 96% center; }
-  .hero-slide .container { width: 100%; }
-  .hero-slide__content { max-width: 100%; padding: var(--space-lg) 0 var(--space-xl); }
-  .hero-actions .btn { flex: 1 1 auto; }
+  .hero-slides,
+  .hero-dots { display: none; }
+  .hero-mobile-banner { display: block; position: relative; }
+  .hero-mobile-banner__link { display: block; position: relative; line-height: 0; }
+  .hero-mobile-banner__img { width: 100%; height: auto; display: block; }
+  .hero-mobile-tier {
+    position: absolute;
+    left: var(--space-sm);
+    right: var(--space-sm);
+    bottom: var(--space-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-pill);
+    background: color-mix(in oklab, var(--color-surface) 90%, transparent);
+    border: var(--rule-hair) solid var(--color-rule);
+    backdrop-filter: blur(8px);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
   .product-card__quickbar { display: none; }
   .carousel-track { grid-auto-columns: calc(74% - 12px); }
   .compare-grid,
