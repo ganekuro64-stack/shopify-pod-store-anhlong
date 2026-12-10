@@ -1573,6 +1573,18 @@
   margin-bottom: var(--space-xs);
 }
 .payment-badges { display: flex; align-items: center; justify-content: center; gap: var(--space-xs); flex-wrap: wrap; }
+.pay-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+.pay-icon__svg {
+  height: 24px;
+  width: auto;
+  display: block;
+  border-radius: var(--radius-xs);
+}
 .pay-chip {
   padding: var(--space-2xs) var(--space-xs);
   border-radius: var(--radius-sm);

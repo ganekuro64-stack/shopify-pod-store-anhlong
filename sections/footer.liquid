@@ -87,13 +87,17 @@
 
     <div class="footer-bottom">
       <span>&copy; {{ 'now' | date: '%Y' }} {{ f_brand }}. Operated by {{ section.settings.company_name | default: 'Legends Nova LLC' }}. All rights reserved.</span>
-      <div class="payment-badges">
-        <span class="pay-chip">Visa</span>
-        <span class="pay-chip">Mastercard</span>
-        <span class="pay-chip">Amex</span>
-        <span class="pay-chip">PayPal</span>
-        <span class="pay-chip">Apple Pay</span>
-        <span class="pay-chip">Shop Pay</span>
+      <div class="payment-badges" aria-label="Accepted payment methods">
+        {%- if shop.enabled_payment_types.size > 0 -%}
+          {%- for type in shop.enabled_payment_types -%}
+            <span class="pay-icon">{{ type | payment_type_svg_tag: class: 'pay-icon__svg' }}</span>
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign fallback_payments = 'visa,master,american_express,paypal,apple_pay,google_pay,shopify_pay' | split: ',' -%}
+          {%- for type in fallback_payments -%}
+            <span class="pay-icon">{{ type | payment_type_svg_tag: class: 'pay-icon__svg' }}</span>
+          {%- endfor -%}
+        {%- endif -%}
       </div>
     </div>
   </div>
