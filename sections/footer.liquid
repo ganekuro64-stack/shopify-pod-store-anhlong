@@ -1,63 +1,92 @@
 <footer class="site-footer">
-  <div class="footer-newsletter">
+  <div class="footer-newsletter footer-newsletter--band">
     <div class="container footer-newsletter__inner">
-      <div class="footer-newsletter__text">
-        <h3>{{ section.settings.newsletter_heading | default: 'Get 10% off your first drop' }}</h3>
-        <p>{{ section.settings.newsletter_sub | default: 'Early notice on limited graphic runs, 3D embroidery releases, and seasonal bundles.' }}</p>
-      </div>
+      <p class="footer-newsletter__line">{{ section.settings.newsletter_heading | default: 'Subscribe today to get 10% off your first order and hear first about new drops. We never spam.' }}</p>
       {%- form 'customer', class: 'footer-newsletter__form' -%}
         <input type="hidden" name="contact[tags]" value="newsletter">
-        <input type="email" name="contact[email]" placeholder="Your email address" required aria-label="Email address">
+        <input type="email" name="contact[email]" placeholder="Enter your email" required aria-label="Email address">
         <button type="submit">Subscribe</button>
       {%- endform -%}
     </div>
   </div>
 
   <div class="container">
-    <div class="footer-grid">
-      <div class="footer-col">
-        {%- assign f_brand = settings.brand_name | strip -%}
-        {%- if f_brand == blank or f_brand == 'LOOM & INK' or f_brand == 'Loom & Ink' -%}{%- assign f_brand = 'customdear' -%}{%- endif -%}
-        <a href="{{ routes.root_url }}" aria-label="{{ f_brand }}" style="display:inline-block;margin-bottom:var(--space-sm);">
-          <img src="{{ 'customdear-logo-white.svg' | asset_url }}" width="152" height="38" alt="{{ f_brand }}" loading="lazy">
-        </a>
-        <p>{{ section.settings.about_text | default: 'Custom pet portrait apparel and keepsakes embroidered and printed to order on heavyweight cotton blanks.' }}</p>
-      </div>
+    <div class="footer-grid footer-grid--5">
+      {%- liquid
+        assign f_brand = settings.brand_name | strip
+        if f_brand == blank or f_brand == 'LOOM & INK' or f_brand == 'Loom & Ink'
+          assign f_brand = 'customdear'
+        endif
+        assign m1 = linklists[section.settings.menu_1] | default: linklists['footer-shop']
+        assign m2 = linklists[section.settings.menu_2] | default: linklists['footer-policies']
+        assign m3 = linklists[section.settings.menu_3] | default: linklists['footer-discover']
+        assign m4 = linklists[section.settings.menu_4] | default: linklists['footer-help']
+      -%}
 
+      {%- for i in (1..4) -%}
+        {%- case i -%}
+          {%- when 1 -%}{%- assign m = m1 -%}{%- assign m_title = section.settings.menu_1_heading | default: 'Featured collection' -%}
+          {%- when 2 -%}{%- assign m = m2 -%}{%- assign m_title = section.settings.menu_2_heading | default: 'Support' -%}
+          {%- when 3 -%}{%- assign m = m3 -%}{%- assign m_title = section.settings.menu_3_heading | default: 'Discover CustomDear' -%}
+          {%- else -%}{%- assign m = m4 -%}{%- assign m_title = section.settings.menu_4_heading | default: 'Help center' -%}
+        {%- endcase -%}
+        {%- if m.links.size > 0 -%}
+          <nav class="footer-col" aria-label="{{ m_title | escape }}">
+            <h4>{{ m_title }}</h4>
+            <ul>
+              {%- for link in m.links -%}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- assign f_email = section.settings.support_email | default: 'support@customdear.com' -%}
       <div class="footer-col">
-        <h4>Shop</h4>
-        <ul>
-          <li><a href="/collections/best-sellers">Best sellers</a></li>
-          <li><a href="/collections/embroidery">Embroidery</a></li>
-          <li><a href="/collections/printing">Printing</a></li>
-          <li><a href="/collections/sweatshirts">Sweatshirts</a></li>
-          <li><a href="/collections/hoodies">Hoodies</a></li>
-          <li><a href="/collections/t-shirts">T-Shirts</a></li>
-          <li><a href="/collections/knitwear">Knitwear</a></li>
-          <li><a href="/collections/mock-neck">Mock Neck &amp; Denim</a></li>
+        <h4>{{ section.settings.contact_heading | default: 'Get in touch' }}</h4>
+        <ul class="footer-contact">
+          <li>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <a href="mailto:{{ f_email }}">{{ f_email }}</a>
+          </li>
+          <li>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <span>{{ section.settings.company_name | default: 'Legends Nova LLC' }}<br>{{ section.settings.company_address | default: '17041 E 107th Ave, Commerce City, CO 80022, United States' | newline_to_br }}</span>
+          </li>
+          {%- if section.settings.phone != blank -%}
+            <li>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              <a href="tel:{{ section.settings.phone | remove: ' ' }}">{{ section.settings.phone }}</a>
+            </li>
+          {%- endif -%}
+          {%- if section.settings.support_hours != blank -%}
+            <li>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>{{ section.settings.support_hours }}</span>
+            </li>
+          {%- endif -%}
         </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Support</h4>
-        <ul>
-          <li><a href="/pages/how-it-works">How it works</a></li>
-          <li><a href="/pages/faq">FAQs</a></li>
-          <li><a href="/pages/contact">Contact us</a></li>
-          <li><a href="/collections/pajamas">Pajamas &amp; gifts</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Studio</h4>
-        <p>{{ section.settings.support_email | default: 'support@customdear.com' }}<br>Mon to Fri, 9:00 AM to 6:00 PM EST<br>Printed &amp; stitched in USA and UK facilities</p>
       </div>
     </div>
 
+      <div class="footer-social">
+        {%- if settings.social_facebook != blank or settings.social_instagram != blank or settings.social_tiktok != blank or settings.social_pinterest != blank -%}
+        <p class="footer-social__title">{{ section.settings.social_heading | default: 'Follow us' }}</p>
+        <ul>
+          {%- if settings.social_facebook != blank -%}<li><a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.7-.6z"/></svg></a></li>{%- endif -%}
+          {%- if settings.social_instagram != blank -%}<li><a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></li>{%- endif -%}
+          {%- if settings.social_tiktok != blank -%}<li><a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="TikTok"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3c.4 2.4 1.9 4 4 4.3v3.2a7.5 7.5 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3.3a2.8 2.8 0 1 0 2.8 2.7V3z"/></svg></a></li>{%- endif -%}
+          {%- if settings.social_pinterest != blank -%}<li><a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener" aria-label="Pinterest"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.7 2-2.7.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.6 2 1.7 2 2 0 3.5-2.1 3.5-5.2 0-2.7-2-4.6-4.8-4.6-3.3 0-5.2 2.5-5.2 5 0 1 .4 2.1.9 2.7l.1.4-.3 1.3c0 .2-.2.3-.4.2-1.4-.7-2.3-2.7-2.3-4.4 0-3.6 2.6-6.9 7.5-6.9 3.9 0 7 2.8 7 6.6 0 3.9-2.5 7.1-5.9 7.1-1.2 0-2.2-.6-2.6-1.3l-.7 2.7c-.3 1-1 2.2-1.4 2.9A10 10 0 1 0 12 2z"/></svg></a></li>{%- endif -%}
+        </ul>
+        {%- endif -%}
+        <a class="footer-social__logo" href="{{ routes.root_url }}" aria-label="{{ f_brand }}">
+          <img src="{{ 'customdear-logo-white.svg' | asset_url }}" width="152" height="38" alt="{{ f_brand }}" loading="lazy">
+        </a>
+      </div>
+
     <div class="footer-bottom">
-      {%- assign f_brand = settings.brand_name | strip -%}
-      {%- if f_brand == blank or f_brand == 'LOOM & INK' or f_brand == 'Loom & Ink' -%}{%- assign f_brand = 'customdear' -%}{%- endif -%}
-      <span>&copy; {{ 'now' | date: '%Y' }} {{ f_brand }}.</span>
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ f_brand }}. Operated by {{ section.settings.company_name | default: 'Legends Nova LLC' }}. All rights reserved.</span>
       <div class="payment-badges">
         <span class="pay-chip">Visa</span>
         <span class="pay-chip">Mastercard</span>
@@ -74,30 +103,24 @@
 {
   "name": "Footer",
   "settings": [
-    {
-      "type": "text",
-      "id": "newsletter_heading",
-      "label": "Newsletter heading",
-      "default": "Get 10% off your first drop"
-    },
-    {
-      "type": "text",
-      "id": "newsletter_sub",
-      "label": "Newsletter subheading",
-      "default": "Early notice on limited graphic runs, 3D embroidery releases, and seasonal bundles."
-    },
-    {
-      "type": "textarea",
-      "id": "about_text",
-      "label": "Brand summary",
-      "default": "Custom pet portrait apparel and keepsakes embroidered and printed to order on heavyweight cotton blanks."
-    },
-    {
-      "type": "text",
-      "id": "support_email",
-      "label": "Support email",
-      "default": "support@customdear.com"
-    }
+    { "type": "text", "id": "newsletter_heading", "label": "Newsletter text", "default": "Subscribe today to get 10% off your first order and hear first about new drops. We never spam." },
+    { "type": "header", "content": "Menu columns" },
+    { "type": "text", "id": "menu_1_heading", "label": "Column 1 heading", "default": "Featured collection" },
+    { "type": "link_list", "id": "menu_1", "label": "Column 1 menu" },
+    { "type": "text", "id": "menu_2_heading", "label": "Column 2 heading", "default": "Support" },
+    { "type": "link_list", "id": "menu_2", "label": "Column 2 menu" },
+    { "type": "text", "id": "menu_3_heading", "label": "Column 3 heading", "default": "Discover CustomDear" },
+    { "type": "link_list", "id": "menu_3", "label": "Column 3 menu" },
+    { "type": "text", "id": "menu_4_heading", "label": "Column 4 heading", "default": "Help center" },
+    { "type": "link_list", "id": "menu_4", "label": "Column 4 menu" },
+    { "type": "header", "content": "Get in touch" },
+    { "type": "text", "id": "contact_heading", "label": "Heading", "default": "Get in touch" },
+    { "type": "text", "id": "support_email", "label": "Support email", "default": "support@customdear.com" },
+    { "type": "text", "id": "company_name", "label": "Legal business name", "default": "Legends Nova LLC" },
+    { "type": "textarea", "id": "company_address", "label": "Business address", "default": "17041 E 107th Ave, Commerce City, CO 80022, United States" },
+    { "type": "text", "id": "phone", "label": "Phone number" },
+    { "type": "text", "id": "support_hours", "label": "Support hours", "default": "Mon to Fri, 9:00 AM to 6:00 PM EST" },
+    { "type": "text", "id": "social_heading", "label": "Social heading", "default": "Follow us", "info": "Social links are set in Theme settings > Social Links" }
   ]
 }
 {% endschema %}
